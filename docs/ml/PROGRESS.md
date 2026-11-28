@@ -4,7 +4,7 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 
 ## Milestone status
 - M0: complete. 83 backend tests pass (57 original + 26 golden cases), all baseline frontend/lint/build checks pass, 11 Chromium journeys pass.
-- M1: next — shared fields, signed vision boundary, overlay and actual evaluation.
+- M1: core capture slice complete; optional scene artifacts/export execution, real-photo calibration and Linux/container acceptance remain pending. 157 backend + 3 vision tests pass; 12 Chromium pass, 0 skipped.
 - M2–M8: not started.
 - M9: optional, not started.
 
@@ -22,3 +22,18 @@ Golden JSON first commit: fc48177, 26 pre-ML seeded vehicles with fixed seed tim
 
 ## Steps for the team
 No deployment needed for M0. At later milestones configure private vision HMAC keys, durable upload storage and a team-owned service. Do not publish test-server QR links as ongoing reports.
+
+## M1 core acceptance checkpoint
+Built: shared geometric/text field rules; local RapidOCR with pinned offline models; signed, size-limited team vision service; provider fallback; persisted dealer-scoped analysis/audit; compatible /extract; accessible image overlays and editable field actions; 300-image synthetic evaluator; local Docker/deployment instructions. Inference cannot confirm readings. Existing manual capture remains usable without any provider.
+
+Visual review at 390/768/1440 found a step badge inheriting number-marker sizing; fixed the selector and reran browser screenshots/axe. Concurrent local inference exhausted the original browser-test timeout; the disposable harness now gives OCR 60 seconds and those journeys 120 seconds. Application default remains 20 seconds. Serial Chromium execution verifies the actual ONNX provider with no skips.
+
+Scene encoder runtime and offline export script are prepared, but weights/text embeddings have not been generated or evaluated. Real-photo calibration, Docker/Linux execution and optional second OCR provider/probe are not completed. They are not represented as active capabilities. The model card calls for in-domain testing before deployment. No trained detector exists yet (M5).
+
+Additional decisions taken without asking:
+- RapidOCR's declared cv2 dependency is pinned as opencv-python 4.11.0.86; no heavy package was added to API requirements. Disable RapidOCR runtime font/model downloads and require a local font, since its default initialization attempted a remote font fetch during initial testing.
+- The service uses a killable subprocess with one aggregate timeout for requested tasks. This bounds total inference rather than leaving per-task workers running after timeout.
+- A percentage geometrically associated with a charge label cannot also fill an adjacent health label. Service candidates are recomputed from validated OCR; barcode VINs are independently check-digit validated.
+- Generated test uploads now live in disposable test storage, leaving the working uploads untouched.
+
+Final M1 synthetic evaluation: 300 images, 240 held-out; health exact match on health-positive held-out images 90.83%; SOC false-health 0/100. See vision-eval.json (includes raw per-image results), m1-checks.json. Blur threshold 35 selected only on calibration rows; quality held-out precision 66.67%, recall 93.33%. Synthetic only. Next: M2 image reuse, private integrity review, capture-time and VIN guards.

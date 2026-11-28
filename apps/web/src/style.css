@@ -3369,7 +3369,7 @@ main .capture-methods button.selected {
   gap: 10px;
   flex-wrap: wrap;
 }
-.step-title > span {
+.step-title > span:not(.badge) {
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -4188,5 +4188,92 @@ main .card > .badge {
     justify-content: center;
     border: 1px solid var(--line);
     border-radius: 8px;
+  }
+}
+
+/* VoltLens: every located field also has a keyboard-accessible textual control. */
+.vision-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.vision-image {
+  position: relative;
+  min-width: 0;
+}
+.vision-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.vision-image svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.vision-box rect {
+  fill: transparent;
+  stroke: #52635e;
+  stroke-width: 2;
+}
+.vision-box.health rect {
+  stroke: #007468;
+  fill: #00c3b414;
+}
+.vision-box.charge rect {
+  stroke: #92400e;
+  fill: #f59e0b18;
+}
+.vision-box text {
+  fill: #0c1f1a;
+  stroke: white;
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-weight: 700;
+}
+.vision-box.selected rect,
+.vision-box:focus rect {
+  stroke-width: 4;
+}
+.vision-field-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.vision-field-list li {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.vision-field-list li.selected {
+  border-color: #007468;
+  background: #f0faf6;
+}
+.vision-field-list button,
+.vision-fields > button {
+  min-height: 44px;
+}
+.vision-fields {
+  min-width: 0;
+}
+.vision-fields small {
+  color: #52635e;
+  font-size: 12px;
+}
+.vision-flags {
+  padding-left: 20px;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .vision-review {
+    grid-template-columns: 1fr;
   }
 }

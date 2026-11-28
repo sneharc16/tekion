@@ -1,3 +1,4 @@
+import { EvidenceOverlay, photoHint, type VisionRun } from "./EvidenceOverlay";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -2515,11 +2516,13 @@ function Capture() {
     url: string;
     message: string;
     transcript?: string;
+    analysis?: VisionRun;
   } | null>(() => readLocalDraft(key + "-attachment"));
   const [captureMethod, setCaptureMethod] = useState<"manual" | "photo">(() =>
     readLocalDraft(key + "-attachment") ? "photo" : "manual",
   );
   const [success, setSuccess] = useState(false);
+  const [qualityHint, setQualityHint] = useState("");
   function change(k: string, value: string) {
     const n = { ...f, [k]: value };
     setF(n);
@@ -2691,6 +2694,7 @@ function Capture() {
                   const form = new FormData();
                   form.append("file", e.target.files[0]);
                   try {
+                    setQualityHint(await photoHint(e.target.files[0]));
                     const uploaded = await api("/uploads", form);
                     setUpload(uploaded);
                     localStorage.setItem(
@@ -2717,11 +2721,40 @@ function Capture() {
             )}
             {upload && (
               <>
-                <img
-                  className="uploaded"
+                <EvidenceOverlay
                   src={API_BASE + upload.url}
-                  alt="Original uploaded diagnostic evidence"
+                  run={upload.analysis}
+                  onRetake={() =>
+                    document
+                      .querySelector<HTMLInputElement>(
+                        '[aria-label="Upload diagnostic image"]',
+                      )
+                      ?.click()
+                  }
+                  onUse={(field) => {
+                    let next = { ...f };
+                    if (field.name === "health" || field.name === "charge")
+                      next = {
+                        ...next,
+                        value: String(field.value),
+                        measurement: field.name,
+                      };
+                    if (field.name === "odometer")
+                      next = {
+                        ...next,
+                        odometer: String(field.value),
+                        unit: field.unit || next.unit,
+                      };
+                    if (field.name === "date") next.date = String(field.value);
+                    setF(next);
+                    localStorage.setItem(key, JSON.stringify(next));
+                  }}
                 />
+                {qualityHint && (
+                  <p className="warning" role="status">
+                    {qualityHint}
+                  </p>
+                )}
                 <p className="warning">{upload.message}</p>
                 {upload.transcript && (
                   <details>
@@ -2739,8 +2772,12 @@ function Capture() {
                         "/attachments/" + upload.id + "/extract",
                         {},
                       );
+                      const analysis = await api(
+                        "/attachments/" + upload.id + "/analysis",
+                      );
                       const reviewed = {
                         ...upload,
+                        analysis,
                         message: x.message,
                         transcript: x.transcript,
                       };

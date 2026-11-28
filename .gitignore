@@ -17,3 +17,14 @@ playwright-report/
 
 scripts/native/battery-vision
 /Battery-Timeline-PRD.pdf
+
+# Intelligence: no weights, generated evaluation images or private capture sets.
+apps/vision/models/*
+!apps/vision/models/.gitkeep
+ml/**/*.onnx
+ml/**/*.pt
+ml/**/*.pth
+data/vision-eval/synthetic/
+data/vision-eval/real/*
+!data/vision-eval/real/README.md
+.venv-ml/

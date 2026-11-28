@@ -26,6 +26,7 @@ if _test_url:
     ).render_as_string(hide_password=False)
 else:
     os.environ["DATABASE_URL"] = "sqlite:///" + _directory.name + "/test.db"
+os.environ["UPLOAD_ROOT"] = _directory.name + "/uploads"
 os.environ["DEMO_MODE"] = "true"
 os.environ["DATA_MODE"] = "fixture"
 os.environ["ASSESSMENT_DATE"] = "2026-11-16"

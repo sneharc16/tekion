@@ -154,3 +154,17 @@ PYTHONPATH=/private/tmp/voltvault-docx-tools .venv/bin/python scripts/build_volt
 ### Earlier detailed PRD
 
 The [50-page PDF](docs/Battery-Timeline-PRD.pdf) and [editable PRD](docs/Battery-Timeline-PRD.md) are preserved. They describe baseline `2ab252f`, before this upstream update; they are historical documentation, not an up-to-date specification of the new dashboards or projections. Rebuild with `.venv/bin/python scripts/build_prd.py` only when intentionally regenerating the document.
+
+## VoltLens capture (Intelligence M1)
+
+Photo analysis now saves a dealer-scoped proposal run and shows detected fields with image locations when the OCR provider supplies them. A person still confirms through the existing reading form. Charge stays charge/ambiguous; analysis never changes an appraisal or report. Native text-only OCR shows the same field list without invented boxes.
+
+```sh
+.venv/bin/pip install -r apps/vision/requirements.txt
+.venv/bin/python scripts/ml/prepare_ocr.py
+VISION_PROVIDER=inprocess ./scripts/start.sh
+```
+
+The main API dependency files remain light. For team-hosted Docker inference, exact HMAC configuration and host instructions, see [vision service README](apps/vision/README.md). `DATA_MODE=fixture` disables remote vision calls; local OCR still works. Every provider unavailable leaves manual capture usable. Optional scene/detector weights are explicitly not installed.
+
+Run the offline synthetic evaluation with `scripts/ml/make_vision_eval.py --n 300 --seed 7` and `scripts/ml/eval_vision.py --provider inprocess` using `.venv/bin/python`. The generated image set is ignored; only ten small watermarked fixtures are retained. Scores live in [vision-eval.json](docs/ml/vision-eval.json); they do not establish real-photo accuracy. [Progress](docs/ml/PROGRESS.md) records exact completed and outstanding milestones.

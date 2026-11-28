@@ -77,7 +77,9 @@ def uid():
 
 def db(request: Request):
     with Session(engine) as s:
-        if request.method not in ("GET", "HEAD") and not request.url.path.endswith("/extract"):
+        if request.method not in ("GET", "HEAD") and not request.url.path.endswith(
+            ("/extract", "/analyze")
+        ):
             serialize_write(s)
         yield s
         s.commit()
@@ -478,7 +480,7 @@ async def upload(file: UploadFile = File(...), a=Depends(actor), s=Depends(db)):
         fail("image", "Upload a readable PNG, JPEG or WebP image")
     id = hashlib.sha256(content).hexdigest()
     images.save(id, im)
-    from .adapters.extraction import configured
+    from .adapters.vision import configured
 
     put(s, "attachment", id, {"id": id, "created_at": now()}, a["dealer"])
     return {
@@ -818,19 +820,60 @@ def external(id: str, provider: Literal["vin", "recalls", "epa"], a=Depends(acto
     return result
 
 
-@app.post("/api/attachments/{id}/extract")
-def extract_attachment(id: str, a=Depends(actor), s=Depends(db)):
-    from .adapters.extraction import extract
+class AnalysisRequest(BaseModel):
+    operation_id: str | None = Field(default=None, min_length=8, max_length=100)
+
+
+def run_analysis(id, b, a, s):
+    from .adapters.vision import analyze
 
     permit(a, ["manager", "technician"])
-    if not get(s, "attachment", id, a["dealer"]):
-        fail("not_found", "Attachment not found", 404)
-    result = extract(images.path(id))
     source = get(s, "attachment", id, a["dealer"])
-    source["extraction"] = result
+    if not source:
+        fail("not_found", "Attachment not found", 404)
+    run_id = b.operation_id if b and b.operation_id else uid()
+    prior = get(s, "vision_run", run_id, a["dealer"])
+    if prior:
+        if prior["attachment"] != id:
+            fail("operation_conflict", "Analysis identifier belongs to another image", 409)
+        return prior
+    result = analyze(images.path(id), input_id=id)
+    serialize_write(s)
+    prior = get(s, "vision_run", run_id, a["dealer"])
+    if prior:
+        if prior["attachment"] != id:
+            fail("operation_conflict", "Analysis identifier belongs to another image", 409)
+        return prior
+    source = get(s, "attachment", id, a["dealer"])
+    result.update(id=run_id, attachment=id, actor=a["role"])
+    source.update(extraction=result["candidate"], latest_analysis=run_id)
+    put(s, "vision_run", run_id, result, a["dealer"])
     put(s, "attachment", id, source, a["dealer"])
-    audit(s, a, id, "OCR review requested; no reading confirmed")
+    audit(s, a, id, "VoltLens analysis requested; no reading confirmed")
     return result
+
+
+@app.post("/api/attachments/{id}/analyze")
+def analyze_attachment(id: str, b: AnalysisRequest | None = None, a=Depends(actor), s=Depends(db)):
+    return run_analysis(id, b, a, s)
+
+
+@app.post("/api/attachments/{id}/extract")
+def extract_attachment(id: str, a=Depends(actor), s=Depends(db)):
+    return run_analysis(id, None, a, s)["candidate"]
+
+
+@app.get("/api/attachments/{id}/analysis")
+def latest_analysis(id: str, a=Depends(actor), s=Depends(db)):
+    permit(a, ["manager", "technician"])
+    source = get(s, "attachment", id, a["dealer"])
+    if not source:
+        fail("not_found", "Attachment not found", 404)
+    return (
+        get(s, "vision_run", source["latest_analysis"], a["dealer"])
+        if source.get("latest_analysis")
+        else {"status": "not_analyzed"}
+    )
 
 
 class PolicyInput(BaseModel):
