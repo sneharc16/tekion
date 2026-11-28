@@ -1,0 +1,12 @@
+{
+  "pages": 2,
+  "matched_readings": 4,
+  "snapshot_values_match": true,
+  "illustrative_reference_labels": true,
+  "internal_pricing_absent": true,
+  "qr_decoded": true,
+  "pdf_sha256": "bc1ec5d7dd03a518356687f4320fd0f93bf282defe1d37cb2abc706275b175a3",
+  "qr_exact_version": true,
+  "rounding_matches_web": true,
+  "visually_reviewed": true
+}

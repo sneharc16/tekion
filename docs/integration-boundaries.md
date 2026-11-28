@@ -25,3 +25,7 @@ QR and PDF use PUBLIC_BASE_URL. Loopback links cannot be opened by another phone
 ## Public design references
 
 Tekion's [home](https://www.tekion.com/), [DSE](https://www.tekion.com/products/arc/dse) and [about](https://www.tekion.com/about-us) informed the original charcoal/teal workflow design. The products index and specified 2026 blog were unavailable in the initial research pass. No proprietary wordmark or font is bundled.
+
+## VoltVault synchronization (Nov 28, 2026)
+
+The updated frontend includes a Vercel same-origin proxy to the separately deployed upstream API. This is not a Tekion integration. See [upstream sync](upstream-sync.md) for the exact revision, local corrections and deployment prerequisites. Signed demo sessions require an explicit private `SESSION_SECRET` for hosted use; local blank-key mode generates a process key. Production identity remains out of scope. Serverless startup now fails clearly instead of silently storing records in `/tmp`.

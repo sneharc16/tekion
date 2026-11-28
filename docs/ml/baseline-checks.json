@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "command": ".venv/bin/ruff check apps/api scripts",
+      "exit_code": 0,
+      "elapsed_s": 0.06,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": ".venv/bin/ruff format --check apps/api scripts",
+      "exit_code": 0,
+      "elapsed_s": 0.01,
+      "output": "25 files already formatted\n"
+    },
+    {
+      "command": ".venv/bin/python -m pytest apps/api/tests -q",
+      "exit_code": 0,
+      "elapsed_s": 5.23,
+      "output": ".........................................................                [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.13/site-packages/starlette/testclient.py:37\n  /Users/sneharoychowdhury/Desktop/tekion/.venv/lib/python3.13/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n57 passed, 1 warning in 4.52s\n"
+    },
+    {
+      "command": "npm run format:check",
+      "exit_code": 0,
+      "elapsed_s": 1.48,
+      "output": "\n> battery-timeline@0.1.0 format:check\n> prettier --check apps/web/src vite.config.ts playwright.config.ts tests package.json tsconfig.json\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "elapsed_s": 2.95,
+      "output": "\n> battery-timeline@0.1.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "elapsed_s": 7.48,
+      "output": "\n> battery-timeline@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v6.4.6 building for production...\ntransforming...\n\u2713 2102 modules transformed.\nrendering chunks...\ncomputing gzip size...\n../../dist/index.html                   0.67 kB \u2502 gzip:   0.39 kB\n../../dist/assets/index-cPLtUW8M.css   58.31 kB \u2502 gzip:  11.85 kB\n../../dist/assets/icons-BvP0_Srp.js    20.15 kB \u2502 gzip:   6.10 kB\n../../dist/assets/index-wpjAxMiM.js   353.51 kB \u2502 gzip: 107.23 kB\n../../dist/assets/charts-COwq2pxW.js  438.41 kB \u2502 gzip: 117.69 kB\n\u2713 built in 4.03s\n"
+    }
+  ],
+  "golden_check": {
+    "output": "........................................................................ [ 86%]\n...........                                                              [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.13/site-packages/starlette/testclient.py:37\n  /Users/sneharoychowdhury/Desktop/tekion/.venv/lib/python3.13/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n83 passed, 1 warning in 4.48s\n",
+    "cases": 26
+  }
+}

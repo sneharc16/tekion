@@ -1,0 +1,24 @@
+{
+  "file": "docs/VoltVault-PRD.docx",
+  "sha256": "cacff4f1ad69c2aa702444fdb029578a6f7567cee3d9f412a80c3cf2d5cc0645",
+  "source_words": 16314,
+  "sections": 50,
+  "contents_links": 47,
+  "embedded_screenshots": 4,
+  "tables_including_layout": 25,
+  "checks": [
+    "ZIP integrity",
+    "reopen with python-docx",
+    "50 section bookmarks",
+    "47 contents targets",
+    "four embedded screenshot relationships",
+    "current-baseline text assertions",
+    "no unexpanded source markers",
+    "macOS textutil successful DOCX text extraction",
+    "297 narrative paragraphs compared with source"
+  ],
+  "word_rendered": false,
+  "limitation": "No Microsoft Word or LibreOffice renderer is installed. Word pagination and visual print layout have not been verified; page fields update in Word.",
+  "application_tests": "Recorded Nov 28 integration results documented; not rerun for this documentation-only change.",
+  "narrative_paragraphs_checked": 297
+}

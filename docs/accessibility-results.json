@@ -7,7 +7,9 @@
   {
     "name": "work queue / desktop",
     "violations": [],
-    "incomplete": []
+    "incomplete": [
+      "color-contrast"
+    ]
   },
   {
     "name": "Timeline and appraisal / desktop",
@@ -19,14 +21,14 @@
   {
     "name": "sources and policy / desktop",
     "violations": [],
-    "incomplete": []
+    "incomplete": [
+      "link-in-text-block"
+    ]
   },
   {
     "name": "service capture / mobile",
     "violations": [],
-    "incomplete": [
-      "color-contrast"
-    ]
+    "incomplete": []
   },
   {
     "name": "work queue / mobile",

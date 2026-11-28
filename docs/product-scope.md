@@ -4,7 +4,7 @@ Independent Tek-Qubit hackathon concept: a battery history that service writes a
 
 ## Delivered
 
-- Responsive light/teal staff workspace with 26 synthetic vehicles, actionable filters/search, evidence context, role-specific screens and desktop/mobile capture. The supplied UI references informed the white desktop sidebar, focused health cards, mobile bottom navigation and manual/photo input selector.
+- VoltVault forest/cream staff workspace with 26 synthetic vehicles, actionable filters/search, evidence context, role-specific screens and desktop/mobile capture. The Nov 28 upstream version adds a dark sidebar, landing page, role dashboards, health gauges and acquisition-intake capture. Mobile bottom navigation and manual/photo input remain.
 - Python/FastAPI backend, SQLAlchemy persistence, explicit migrations, durable uploads, deterministic seed/reset and optional PostgreSQL. Backend calculations are authoritative.
 - Server-validated local demo sessions, dealer-scoped authorization, private attachments, expiring sessions and capture recovery after sign-in. No production identity provider is implied.
 - Manual capture and actual local macOS Vision OCR; configured Tesseract alternative. Extracted proposals remain editable drafts. SOC, dates, units, odometer, VIN mismatch, duplicate evidence, pack identity and method/reference are checked.
@@ -26,3 +26,7 @@ Excluded: lease forecasts, general pricing engine, connected-car accounts, hardw
 ## Architecture choices
 
 Records use explicitly migrated dealer-scoped JSON aggregates and typed contracts, with dedicated token/rate-limit tables. PostgreSQL mutations use one transaction advisory lock to preserve the same serialized-write semantics as SQLite; this is a modest local workflow architecture, not a high-throughput system. The UI uses scoped CSS rather than Tailwind. No private Tekion design system, proprietary font, endpoint or certification is claimed.
+
+## Nov 28 upstream scope changes
+
+Imported the VoltVault landing page and role dashboards, acquisition baseline versus service-history distinction, and long-horizon capacity-reference crossing scenarios. The dashboard and long-horizon scenarios expand the earlier focused-queue brief; their product suitability is a follow-up discussion. Illustrative 80/70 levels are not warranty promises. The root Vercel config proxies to an existing separate backend; deployment and production durability are not verified by this local import.

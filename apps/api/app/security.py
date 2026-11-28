@@ -15,8 +15,11 @@ SUMMARY_FIELDS = {
     "identification_status",
     "epa_match",
     "assessment",
+    "life",
     "warranty",
     "packs",
+    "evidence_state",
+    "baseline",
 }
 READING_FIELDS = {
     "id",
@@ -31,6 +34,7 @@ READING_FIELDS = {
     "method",
     "reference_basis",
     "provenance",
+    "origin",
 }
 
 
@@ -48,6 +52,8 @@ def staff_summary(payload, role):
         out["events"] = payload.get("events", [])
         out["activity"] = payload.get("activity", [])
     else:
+        if out.get("baseline"):
+            out["baseline"] = {k: v for k, v in out["baseline"].items() if k in READING_FIELDS}
         out["vin"] = "•••••••••••" + out["vin"][-6:]
         out["readings"] = [
             {k: v for k, v in r.items() if k in READING_FIELDS} for r in payload.get("readings", [])

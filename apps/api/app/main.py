@@ -2,8 +2,13 @@ import os
 import uuid
 import secrets
 import hashlib
+import hmac
+import base64
 import json
 import io
+import math
+import time
+from fastapi.middleware.cors import CORSMiddleware
 from datetime import date, timedelta
 from typing import Literal
 from fastapi import FastAPI, Depends, HTTPException, Response, Request, UploadFile, File
@@ -13,7 +18,7 @@ from sqlalchemy.orm import Session
 from PIL import Image
 import qrcode
 from .store import engine, migrate, seed, put, get, all_records, now, today
-from .domain import assess, appraisal, POLICY
+from .domain import assess, appraisal, remaining_life, POLICY
 from .warranty import coverage, RULES, US_STATES
 from .store import seed_warranty_examples, seed_metadata
 from .store import serialize_write, consume_public_request
@@ -29,6 +34,26 @@ seed()
 seed_warranty_examples()
 seed_metadata()
 app = FastAPI(title="Battery Timeline", version="0.1.0")
+
+_allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+if os.getenv("PUBLIC_BASE_URL"):
+    _allowed_origins.append(os.environ["PUBLIC_BASE_URL"].rstrip("/"))
+_allowed_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in os.getenv("ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allowed_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(OperationalError)
@@ -62,20 +87,65 @@ def fail(code, msg, status=422):
     raise HTTPException(status, detail={"code": code, "message": msg})
 
 
+# Sessions are signed rather than stored: serverless instances do not share a
+# filesystem, so a database-backed token would not survive the next request.
+_configured_secret = os.getenv("SESSION_SECRET", "").strip()
+if _configured_secret and len(_configured_secret) < 32:
+    raise RuntimeError("SESSION_SECRET must contain at least 32 characters")
+if not _configured_secret and (
+    os.getenv("VERCEL") == "1" or os.getenv("DEMO_MODE", "true") != "true"
+):
+    raise RuntimeError("Set SESSION_SECRET to a private random value before deployment")
+# Local demo sessions expire on restart unless an explicit private key is configured.
+_SESSION_SECRET = (_configured_secret or secrets.token_urlsafe(48)).encode()
+
+
+def _b64(raw: bytes) -> bytes:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=")
+
+
+def _sign_session(payload: dict) -> str:
+    body = _b64(json.dumps(payload, separators=(",", ":"), sort_keys=True).encode())
+    sig = _b64(hmac.new(_SESSION_SECRET, body, hashlib.sha256).digest())
+    return (body + b"." + sig).decode()
+
+
+def _verify_session(token: str):
+    if len(token) > 4096:
+        return None
+    try:
+        body, sig = token.encode().split(b".", 1)
+    except ValueError:
+        return None
+    expected = _b64(hmac.new(_SESSION_SECRET, body, hashlib.sha256).digest())
+    if not hmac.compare_digest(sig, expected):
+        return None
+    try:
+        payload = json.loads(base64.urlsafe_b64decode(body + b"=" * (-len(body) % 4)))
+        if not isinstance(payload, dict):
+            return None
+        expiry = payload.get("expires_at")
+        if (
+            payload.get("role") not in ("manager", "technician", "sales")
+            or not isinstance(payload.get("dealer"), str)
+            or not payload["dealer"]
+            or isinstance(expiry, bool)
+            or not isinstance(expiry, (float, int))
+            or not math.isfinite(expiry)
+            or expiry <= time.time()
+        ):
+            return None
+        return payload
+    except Exception:
+        return None
+
+
 def actor(request: Request, s=Depends(db)):
-    a = get(s, "session", request.cookies.get("bt_session", ""))
+    a = _verify_session(request.cookies.get("bt_session", ""))
     if not a or a.get("expires_at", 0) <= __import__("time").time():
         fail("session_required", "Choose a demo role to continue", 401)
-    if (
-        request.method not in ("GET", "HEAD")
-        and request.headers.get("origin")
-        and request.headers["origin"]
-        not in (
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            os.getenv("PUBLIC_BASE_URL", "http://localhost:5173"),
-        )
-    ):
+    origin = request.headers.get("origin", "")
+    if request.method not in ("GET", "HEAD") and origin and origin not in _allowed_origins:
         fail("origin", "Untrusted request origin", 403)
     return a
 
@@ -94,6 +164,17 @@ def vehicle(s, id, a):
 
 def readings(s, id, a):
     return [r for r in all_records(s, "reading", a["dealer"]) if r["vehicle"] == id]
+
+
+def evidence_state(s, v, a):
+    """Distinguish a fresh trade-in baseline from an actual service history."""
+    confirmed = [
+        r for r in readings(s, v["id"], a) if r["state"] == "confirmed" and r["pack"] == v["pack"]
+    ]
+    if not confirmed:
+        return "none"
+    service = [r for r in confirmed if r.get("origin", "service") != "intake"]
+    return "history" if service else "baseline_only"
 
 
 def assessment(s, v, a):
@@ -118,12 +199,17 @@ def current_policy(s, a):
 
 def detail(s, v, a):
     h = assessment(s, v, a)
+    p = current_policy(s, a)
     return dict(
         v,
         assessment=h,
+        life=remaining_life(h, p["reference_health"] if a["role"] == "manager" else None),
         warranty=coverage(v, today()),
-        recommendation=appraisal(h, v["base"], v["included"], current_policy(s, a)),
-        policy=current_policy(s, a),
+        recommendation=appraisal(h, v["base"], v["included"], p),
+        policy=p,
+        readings=readings(s, v["id"], a),
+        evidence_state=evidence_state(s, v, a),
+        baseline=v.get("baseline"),
     )
 
 
@@ -135,16 +221,16 @@ class Login(BaseModel):
 def login(body: Login, response: Response, s=Depends(db)):
     if os.getenv("DEMO_MODE", "true") != "true":
         fail("demo_disabled", "Demo sessions are disabled", 403)
-    token = secrets.token_urlsafe(32)
     a = {"role": body.role, "dealer": "demo", "expires_at": __import__("time").time() + 28800}
-    put(s, "session", token, a)
+    token = _sign_session(a)
+    _secure = os.getenv("COOKIE_SECURE", "false").lower() == "true"
     response.set_cookie(
         "bt_session",
         token,
         httponly=True,
-        samesite="strict",
+        samesite="lax",
         max_age=28800,
-        secure=os.getenv("COOKIE_SECURE") == "true",
+        secure=_secure,
     )
     return a
 
@@ -186,6 +272,33 @@ def one(id: str, a=Depends(actor), s=Depends(db)):
         activity=[e for e in all_records(s, "audit", a["dealer"]) if e["entity"] == id],
     )
     return staff_summary(result, a["role"])
+
+
+@app.post("/api/vehicles/{id}/intake-visit")
+def intake_visit(id: str, a=Depends(actor), s=Depends(db)):
+    """Open the acquisition baseline for a vehicle that has no service history yet."""
+    permit(a, ["manager", "technician"])
+    v = vehicle(s, id, a)
+    vid = "intake-" + id
+    existing = get(s, "visit", vid, a["dealer"])
+    if existing:
+        return existing
+    if evidence_state(s, v, a) == "history":
+        fail(
+            "history_exists",
+            "This vehicle already has service history. Capture a service reading instead.",
+            409,
+        )
+    visit = {
+        "id": vid,
+        "vehicle": id,
+        "ro": "INTAKE-" + v["stock"],
+        "state": "Acquisition intake",
+        "kind": "intake",
+    }
+    put(s, "visit", vid, visit, a["dealer"])
+    audit(s, a, id, "Acquisition intake opened")
+    return visit
 
 
 class Reading(BaseModel):
@@ -235,7 +348,14 @@ def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
                 "vehicle_mismatch",
                 "The image identifies another VIN. Review the source before confirming.",
             )
-    d = dict(b.model_dump(mode="json"), id=uid(), vehicle=v["id"], visit=id, state="draft")
+    d = dict(
+        b.model_dump(mode="json"),
+        id=uid(),
+        vehicle=v["id"],
+        visit=id,
+        state="draft",
+        origin="intake" if visit.get("kind") == "intake" else "service",
+    )
     put(s, "draft", d["id"], d, a["dealer"])
     return d
 
@@ -277,6 +397,7 @@ def confirm(id: str, a=Depends(actor), s=Depends(db)):
             fail(
                 "odometer", "Odometer conflicts with recorded history. Review the original reading."
             )
+    origin = d.get("origin", "service")
     r = dict(
         d,
         state="confirmed",
@@ -285,12 +406,16 @@ def confirm(id: str, a=Depends(actor), s=Depends(db)):
         raw_value=d["value"],
         actor=a["role"],
         created_at=now(),
-        provenance="Dealer-entered observation",
+        provenance="Acquisition baseline test"
+        if origin == "intake"
+        else "Dealer-entered observation",
     )
     source = SourceRecord(
         id=id,
         vehicle=v["id"],
-        title="Confirmed capacity observation",
+        title="Acquisition baseline observation"
+        if origin == "intake"
+        else "Confirmed capacity observation",
         provider=r["source"],
         provenance="dealer entered",
         retrieved_at=now(),
@@ -300,16 +425,39 @@ def confirm(id: str, a=Depends(actor), s=Depends(db)):
     put(s, "reading", id, r, a["dealer"])
     visit = get(s, "visit", d.get("visit", v["id"]), a["dealer"])
     if visit:
-        visit.update(state="Battery evidence confirmed", latest_reading=id)
+        visit.update(
+            state="Acquisition baseline recorded"
+            if origin == "intake"
+            else "Battery evidence confirmed",
+            latest_reading=id,
+        )
         put(s, "visit", visit["id"], visit, a["dealer"])
     d["state"] = "confirmed"
     put(s, "draft", id, d, a["dealer"])
     v["miles"] = max(v["miles"], miles)
+    if origin == "intake":
+        v["baseline"] = {
+            "reading_id": id,
+            "date": d["date"],
+            "value": d["value"],
+            "source": d["source"],
+            "method": d.get("method"),
+            "reference_basis": d.get("reference_basis"),
+            "attachment": d.get("attachment"),
+            "recorded_at": now(),
+        }
     v["revision"] += 1
     put(s, "vehicle", v["id"], v, a["dealer"])
     h = assessment(s, v, a)
     put(s, "assessment", uid(), h, a["dealer"])
-    audit(s, a, v["id"], "Reading confirmed; assessment completed")
+    audit(
+        s,
+        a,
+        v["id"],
+        "Acquisition baseline confirmed; assessment completed"
+        if origin == "intake"
+        else "Reading confirmed; assessment completed",
+    )
     return {"reading": r, "assessment": h, "status": "completed"}
 
 
@@ -462,6 +610,21 @@ def report(id: str, b: ReportOptions | None = None, a=Depends(actor), s=Depends(
         for r in readings(s, id, a)
         if r["id"] in h["input_ids"]
     ]
+    state = evidence_state(s, v, a)
+    confirmed_current = [
+        r for r in readings(s, id, a) if r["state"] == "confirmed" and r["pack"] == v["pack"]
+    ]
+    intake_count = sum(1 for r in confirmed_current if r.get("origin") == "intake")
+    service_count = len(confirmed_current) - intake_count
+    limitations = (
+        "Illustrative estimate from available capacity readings. Not independent certification or a "
+        "guarantee of future performance. Current pack only."
+    )
+    if state == "baseline_only":
+        limitations += (
+            " This version relies on an acquisition baseline test; no dealer service history is "
+            "recorded yet."
+        )
     payload = {
         "title": "Battery Health Report",
         "subtitle": "Dealer-issued evidence summary",
@@ -473,6 +636,7 @@ def report(id: str, b: ReportOptions | None = None, a=Depends(actor), s=Depends(
         "quality": h["quality"],
         "reason": h["reason"],
         "warnings": h["warnings"],
+        "life": remaining_life(h),
         "readings": rs,
         "pack": v["pack"],
         "pack_context": {k: segment.get(k) for k in ["start_date", "verification"]}
@@ -484,7 +648,12 @@ def report(id: str, b: ReportOptions | None = None, a=Depends(actor), s=Depends(
         "as_of": str(today()),
         "expires_on": str(today() + timedelta(days=b.valid_days)),
         "generated_at": now(),
-        "limitations": "Illustrative estimate from available capacity readings. Not independent certification or a guarantee of future performance. Current pack only.",
+        "evidence_basis": {
+            "state": state,
+            "intake_readings": intake_count,
+            "service_readings": service_count,
+        },
+        "limitations": limitations,
     }
     rid = uid()
     version = 1 + sum(r["vehicle"] == id for r in all_records(s, "report", a["dealer"]))

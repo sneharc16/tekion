@@ -1,8 +1,59 @@
+# VoltVault — upstream update complete
+
+Updated Nov 28, 2026. **This synchronization task is 100% complete; no import/verification work remains.** This is not a percentage claim about production readiness or every requirement in the original brief.
+
+## Current baseline
+
+Imported `itsvamz/VoltVault-Tekion` main at `75ef2d140d42151a84a256ded357cbf21ed8485c`, including the VoltVault landing page, role dashboards, acquisition intake, illustrative capacity-reference scenarios, branding assets and deployment configuration. [Sync details](upstream-sync.md) document the complete file manifest and deliberate integration corrections. No push or deployment was performed; `origin` remains `sneharc16/tekion` and changes remain in the working tree.
+
+Preserved local `.env`, data/uploads, working SQLite records, PRD Markdown/PDF and its generator. Compatibility was checked against an isolated copy: all 412 records unchanged on startup, 26 vehicles and existing reports readable. The earlier PRD is byte-for-byte unchanged and documents baseline `2ab252f`, not the newly imported product additions.
+
+## Current Word PRD — Nov 28, 2026
+
+Documentation task complete: `docs/VoltVault-PRD.docx` and its editable source cover the current build in 50 sections, with linked contents, requirements tables and four actual interface captures. The historical Battery Timeline PRD is unchanged. `scripts/build_voltvault_prd.py` regenerates the file using isolated python-docx 1.2.0 dependencies. ZIP/XML, contents targets, embedded images, current-baseline text and text extraction were checked. Microsoft Word/LibreOffice is not installed, so Word-rendered pagination/print layout is not claimed. No application changes, new application test run, push or deployment were performed for this documentation task. Remaining product work is listed in sections 46–47 of the PRD.
+
+## Verification actually run
+
+- **57 backend tests passed** on isolated SQLite (final run: 5.03 seconds); covers imported intake/life cases and added session/origin/privacy regressions. One Starlette/anyio deprecation warning remains.
+- **11 Chromium browser journeys passed** in the final full run (30.6 seconds). Covers the service → appraisal → report/PDF loop, actual Apple Vision OCR and SOC rejection, role privacy, recovery, governance, plus new landing/dashboard/intake coverage at 1440/768/390 px.
+- **1 WebKit touch journey passed** (9.0-second run) during integration, before the final dashboard-table/ARIA-only fixes. No physical iPhone test is claimed.
+- Seven-screen axe scans have zero enabled-rule violations in the final run. Incomplete chart contrast/link checks remain listed in `accessibility-results.json`; this is not full WCAG certification.
+- TypeScript, production Vite build, Prettier, Ruff lint/format and `git diff --check` passed. No dependencies were added; existing locks match upstream.
+- Actual desktop/mobile/tablet screenshots inspected, including the new landing page, dashboard, capture and vehicle workspace. Fixed animation-empty charts, narrow tables, summary stacking, appraisal inputs and navigation accessibility issues found during this review.
+- Basic two-page PDF verification passed against the captured snapshot, including exact-version QR, reading values, privacy and warranty pagination. A separate two-page strong-evidence projection PDF was rendered and inspected; all four readings, reference labels and QR match its snapshot. Corrected Python/JavaScript half-value year rounding so the PDF and web agree. See `voltvault-projection-verification.json`.
+- Initial imported lint errors and a subsequent missing pie-segment accessible label were fixed and the affected checks rerun successfully. One sandbox-denied browser/PDF invocation was rerun with approved access.
+
+## Run locally
+
+```sh
+./scripts/start.sh
+```
+
+Open http://localhost:5173. The script loads local `.env`; API docs are at http://localhost:8000/docs. Local blank `SESSION_SECRET` generates a process key, so sign in again after backend restart. The existing database is retained; do not run the reset command to upgrade. See README for first installation and exact optional environment configuration.
+
+## Next discussion
+
+No new feature work was started beyond integration repairs. Decide what to add next and whether the inherited dashboard-first entry and long-horizon capacity-reference scenarios should remain. Production identity, durable hosted storage, manufacturer clarification, and physical-device/screen-reader acceptance remain separate follow-up work. The current Word PRD now documents this baseline; the historical PDF is retained. Hosted backend/Vercel state was not changed or certified. PostgreSQL/Docker/live external-data probes were not repeated for this import.
+
+---
+
+# Historical upstream build notes (before synchronization)
+
+The following notes were supplied by upstream and describe earlier runs; the results above are the checks performed for this local update.
+
 # Battery Timeline — resumed build, approximately 99% complete
 
 Updated Nov 17, 2026. This is an engineering progress estimate, not a validation or certification score. The user lifted the earlier 95% stop after their usage reset. The core capture → Timeline → appraisal → buyer report workflow is implemented and persistent.
 
-## Latest build — reference-led frontend refresh
+## Latest build — remaining usable life and a complete workspace
+
+- Added the missing half of the trade-in problem: a deterministic, evidence-gated **remaining usable life** projection. It reuses the same trend gate as the health estimate (≥3 comparable reading dates over 183 days, no conflicts), projects the 80% retail-confidence and 70% warranty-floor crossings from both interval bounds, converts them to miles using observed annual mileage, and reports "insufficient evidence" instead of extrapolating when the gate fails. The dealer 90% pricing reference is manager-only; the buyer report, public API and PDF carry only 80/70 and no valuation data. The projection is stored inside the immutable report snapshot.
+- Rendered the projection in the vehicle workspace (with a plain-language rationale), the appraisal desk, the buyer web report and the PDF, backed by 8 new domain/privacy/immutability tests.
+- Completed the workspace stylesheet: the queue, dashboard, vehicle workspace, capture, appraisal, sources, reports, preview and public report previously rendered largely unstyled (95 class names had no rules). All screens now use the existing forest/cream/mint tokens, with a fixed mobile dock and capture confirm bar, report paper, and a summary panel that shows the evidence basis rather than empty space.
+- Fixed the session-expiry journey: an expired staff session now returns to the sign-in panel and back to the interrupted capture with its draft restored, instead of dropping to the marketing page; role switching starts from a clean cache so no previous role's data can be shown.
+- Verification: **47 backend tests**, **10 Chromium browser journeys** including the real Apple Vision photo-extraction path, the WebKit touch journey, axe scans with **zero violations on seven screens**, Ruff, Prettier, TypeScript and production build. The regenerated report passes `scripts/verify_pdf.py` (snapshot values, exact-version QR, no internal valuation labels). The checked-in sample report deliberately uses the limited-evidence vehicle, so it shows the "insufficient evidence" state; the projected strong-evidence case is visible in `warranty-desktop.png` and `sources-desktop.png`. The report's QR, link and integrity block now stays together, so the strong report is two pages instead of a nearly blank third page.
+
+## Previous build — reference-led frontend refresh
 
 The requested interface refresh is implemented. Overall completion remains approximately **99%**, with the human/environment acceptance work below comprising the remaining approximately **1%**. The three user-supplied desktop/mobile banking screenshots guided spacing, navigation and visual hierarchy; no banking content or third-party logos were added.
 

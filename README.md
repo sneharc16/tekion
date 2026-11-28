@@ -1,6 +1,10 @@
-# Battery Timeline · Tek-Qubit concept
+# VoltVault · Tek-Qubit concept
 
 A working local dealership application: service capture → pack-aware evidence Timeline → appraised offer → dealer-issued buyer report. Independent hackathon concept; no Tekion endorsement, certification, or private-system integration.
+
+## Remaining usable life
+
+The appraisal and buyer report also project how long the pack is expected to stay above **80% and 70% illustrative capacity references**, with a mileage range from the observed annual mileage. The projection uses only the gated capacity trend — at least three comparable reading dates spanning six months, with no evidence conflicts — and says "insufficient evidence" rather than extrapolating when the gate is not met. A dealer-only 90% pricing reference appears solely in the manager appraisal, never in the buyer report or PDF. It is an illustrative estimate, not a failure prediction or warranty determination.
 
 ## Setup and start
 
@@ -17,13 +21,10 @@ Open **http://localhost:5173** and choose a seeded manager, technician or sales 
 
 SQLite records persist in `data/battery.db`; server-managed images persist in `data/uploads`. Migrations preserve existing records. The 26-vehicle synthetic inventory is deterministic, with two additive warranty examples. No destructive reset occurs on startup.
 
-Configuration is read from environment variables. To load the shell-compatible example:
+`scripts/start.sh` loads the shell-compatible local `.env` automatically. Existing exported variables can also configure direct API startup. To use the example:
 
 ```sh
 cp .env.example .env
-set -a
-. ./.env
-set +a
 ./scripts/start.sh
 ```
 
@@ -130,3 +131,26 @@ WEB_HOST=0.0.0.0 PUBLIC_BASE_URL=http://YOUR_LAN_IP:5173 ./scripts/start.sh
 ```
 
 The API remains on loopback and Vite proxies its requests. Open the same URL on the phone; publish a new report so its QR uses the reachable base URL. This exposes the explicitly labeled demo role login to that LAN. Defaults remain loopback-only. Do not reuse test-server QR artifacts for the demonstration.
+
+## Updated upstream baseline — Nov 28, 2026
+
+This workspace imports [itsvamz/VoltVault-Tekion](https://github.com/itsvamz/VoltVault-Tekion) at `75ef2d140d42151a84a256ded357cbf21ed8485c`. It adds the forest/cream VoltVault landing page, role dashboards, acquisition-intake baseline flow and conditional capacity-reference projections. Local integration corrections and verification are documented in [upstream sync](docs/upstream-sync.md). Existing database/upload files were retained; do not run reset to upgrade.
+
+The root Vercel configuration is **frontend-only**: `/api/*` proxies to the existing upstream backend URL. Local Vite uses the local backend instead. Deploying this repository does not provision a database, upload storage or a backend. Review that backend destination and configure `PUBLIC_BASE_URL`, `COOKIE_SECURE=true`, an explicit private `SESSION_SECRET` of at least 32 characters, exact `ALLOWED_ORIGINS` if needed, durable PostgreSQL and durable upload storage before hosting a separate backend. The automatic serverless `/tmp` database fallback was removed to prevent loss of confirmed records. A Vercel function without durable filesystem storage needs an object-store adapter before photo capture can be hosted reliably. No deployment was performed during this synchronization.
+
+Local demo sessions use a random process key when `SESSION_SECRET` is blank and require sign-in again after a backend restart. Configure a private persistent key for multiple workers. Signing keys are server-only; never use a `VITE_` variable for a secret. Logout clears the browser cookie; signed tokens remain valid until their eight-hour expiry (server-side token revocation is not implemented).
+
+### Current editable Word PRD
+
+[Download/open the current VoltVault PRD](docs/VoltVault-PRD.docx). This Nov 28 edition has 50 sections covering the as-built product, problem statement, company/hackathon context, screenshots, workflows, calculations, architecture, verification and gaps. [Editable source](docs/VoltVault-PRD.md) and [document verification](docs/voltvault-prd-verification.json) are included. Section numbers do not promise a fixed Word page count.
+
+To regenerate the Word file without adding document dependencies to the application:
+
+```sh
+.venv/bin/pip install --target /private/tmp/voltvault-docx-tools python-docx==1.2.0
+PYTHONPATH=/private/tmp/voltvault-docx-tools .venv/bin/python scripts/build_voltvault_prd.py
+```
+
+### Earlier detailed PRD
+
+The [50-page PDF](docs/Battery-Timeline-PRD.pdf) and [editable PRD](docs/Battery-Timeline-PRD.md) are preserved. They describe baseline `2ab252f`, before this upstream update; they are historical documentation, not an up-to-date specification of the new dashboards or projections. Rebuild with `.venv/bin/python scripts/build_prd.py` only when intentionally regenerating the document.
