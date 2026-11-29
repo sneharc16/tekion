@@ -168,3 +168,16 @@ VISION_PROVIDER=inprocess ./scripts/start.sh
 The main API dependency files remain light. For team-hosted Docker inference, exact HMAC configuration and host instructions, see [vision service README](apps/vision/README.md). `DATA_MODE=fixture` disables remote vision calls; local OCR still works. Every provider unavailable leaves manual capture usable. Optional scene/detector weights are explicitly not installed.
 
 Run the offline synthetic evaluation with `scripts/ml/make_vision_eval.py --n 300 --seed 7` and `scripts/ml/eval_vision.py --provider inprocess` using `.venv/bin/python`. The generated image set is ignored; only ten small watermarked fixtures are retained. Scores live in [vision-eval.json](docs/ml/vision-eval.json); they do not establish real-photo accuracy. [Progress](docs/ml/PROGRESS.md) records exact completed and outstanding milestones.
+
+### Shadow health tracker
+
+`ML_SHADOW_ENABLED=true` (default) adds a staff-only Bayesian comparison to vehicle evidence and stores it with new manager decisions. Interval-v1 remains authoritative for pricing and buyer reports. No paid provider or heavy runtime dependency is used.
+
+Reproduce the executed synthetic backtest (CPU):
+
+```sh
+.venv/bin/pip install matplotlib==3.10.7
+.venv/bin/python scripts/ml/backtest_health.py --n 2000 --seed 11
+```
+
+Outputs: docs/ml/backtest.json, docs/ml/backtest.png and the compact runtime summary apps/api/app/ml/artifacts/backtest_summary.json. Offline model-building requirements remain separate in requirements-ml.txt; do not add them to the API deployment. The synthetic study is not real-world calibration. See docs/methodology.md for priors, robust updates and the real-data promotion gate.

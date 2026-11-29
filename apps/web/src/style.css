@@ -4277,3 +4277,55 @@ main .card > .badge {
     grid-template-columns: 1fr;
   }
 }
+
+.shadow-model h2 {
+  margin: 8px 0 12px;
+}
+.shadow-model > p {
+  margin: 12px 0;
+}
+.shadow-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 14px;
+}
+.shadow-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.shadow-track {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 6px;
+  position: relative;
+  background: #eef1ed;
+}
+.shadow-track i {
+  position: absolute;
+  height: 12px;
+  border-radius: 6px;
+  min-width: 2px;
+}
+.shadow-track .decision {
+  background: #394c44;
+}
+.shadow-track .outer {
+  background: #b5e5d2;
+}
+.shadow-track .inner {
+  background: #14644d;
+}
+.shadow-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.shadow-model details {
+  margin-top: 16px;
+}
+.shadow-model details p,
+.shadow-model li {
+  margin-top: 8px;
+}

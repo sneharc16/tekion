@@ -26,3 +26,7 @@ Package metadata is evidence of declared licensing, not proof that every optiona
 ## Optional scene export
 
 [OpenCLIP](https://github.com/mlfoundations/open_clip) and [LAION ViT-B/32 laion2B-s34B-b79K weights](https://huggingface.co/laion/CLIP-ViT-B-32-laion2B-s34B-b79K) identify MIT licenses (reviewed Nov 29, 2026). No scene weights are shipped or downloaded in this build. Model-card deployment limitations require fixed-taxonomy in-domain evaluation. The offline requirements list uninstalled PyTorch/torchvision (BSD-style), OpenCLIP (MIT), ONNX (Apache-2.0), and ONNX Runtime (MIT); verify their complete transitive license notices on the training machine. No installed-license or export-success claim is made for these optional packages.
+
+## M3 synthetic backtest and plotting
+
+Kalman rules and the synthetic trajectory generator are original project code; no external training dataset or learned weights are used. Matplotlib 3.10.7 (Matplotlib/PSF-style license) is an offline plotting dependency only. Its installed dependency metadata and bundled notice locations are recorded in dependency-licenses.json; neither Matplotlib nor NumPy is added to the main API requirements. The script-generated comparison figure and JSON are synthetic results, not manufacturer evidence.

@@ -1,0 +1,25 @@
+{
+  "backend_passed": 176,
+  "backend_before_intelligence": 57,
+  "browser": {
+    "startTime": "2026-11-29T04:02:06.798Z",
+    "duration": 37273.749,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "golden_snapshot": "26 cases pass, JSON unchanged",
+  "backtest_command": ".venv/bin/python scripts/ml/backtest_health.py --n 2000 --seed 11",
+  "backtest_output": [
+    "docs/ml/backtest.json",
+    "docs/ml/backtest.png"
+  ],
+  "visual_review": "Backtest PNG and staff shadow comparison at 390/768/1440 via Chromium screenshots; axe passes.",
+  "initial_failure_fixed": "New snapshot test originally reused a shared vehicle; isolated its records to avoid changing another test's decision revision."
+}

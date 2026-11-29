@@ -32,7 +32,9 @@ LIFE_DISCLAIMER = (
 )
 
 
-def assess(readings, pack, today):
+def eligible_points(readings, pack, today):
+    """Shared v1 eligibility and correlated-day grouping, with unchanged ordering."""
+
     def valid_date(r):
         try:
             return date(2000, 1, 1) <= date.fromisoformat(r.get("date", "")) <= today
@@ -99,6 +101,21 @@ def assess(readings, pack, today):
     for a, b in zip(points, points[1:]):
         if b["value"] - a["value"] > 4 or abs(b["value"] - a["value"]) > 10:
             warnings.append("Unexplained change needs review")
+    return {
+        "usable": usable,
+        "points": points,
+        "method": method,
+        "reference": reference,
+        "exclusions": exclusions,
+        "warnings": warnings,
+    }
+
+
+def assess(readings, pack, today):
+    eligible = eligible_points(readings, pack, today)
+    usable, points = eligible["usable"], eligible["points"]
+    method, reference = eligible["method"], eligible["reference"]
+    exclusions, warnings = eligible["exclusions"], eligible["warnings"]
     mileage = sorted(
         (
             (date.fromisoformat(r["date"]), float(r["miles"]))

@@ -1,3 +1,4 @@
+import { ShadowModel, type Shadow } from "./ShadowModel";
 import { IntegrityReview, type IntegrityResult } from "./IntegrityReview";
 import { EvidenceOverlay, photoHint, type VisionRun } from "./EvidenceOverlay";
 import React, { useEffect, useState } from "react";
@@ -139,6 +140,7 @@ type Assessment = {
   scenarios: { months: number; interval: number[] }[];
 };
 type Vehicle = GovernanceVehicle & {
+  shadow?: Shadow;
   id: string;
   year: number;
   make: string;
@@ -2268,6 +2270,15 @@ function Detail() {
                       {role !== "sales" && (
                         <IntegrityReview result={r.integrity} />
                       )}
+                      {role !== "sales" &&
+                        v.shadow?.innovations?.some(
+                          (i) => i.id === r.id && i.flagged,
+                        ) && (
+                          <p className="warning">
+                            Inconsistent with this pack’s history · shadow model
+                            signal; reading remains included.
+                          </p>
+                        )}
                       {r.state === "confirmed" && role === "manager" ? (
                         <ExcludeReading
                           id={r.id}
@@ -2334,6 +2345,9 @@ function Detail() {
                 <p>No dealer actions recorded yet.</p>
               )}
             </section>
+          )}
+          {role !== "sales" && v.shadow && (
+            <ShadowModel shadow={v.shadow} decision={h.interval} api={api} />
           )}
         </div>
         {role === "manager" ? (

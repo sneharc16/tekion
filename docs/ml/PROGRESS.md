@@ -6,7 +6,8 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 - M0: complete. 83 backend tests pass (57 original + 26 golden cases), all baseline frontend/lint/build checks pass, 11 Chromium journeys pass.
 - M1: core capture slice complete; optional scene artifacts/export execution, real-photo calibration and Linux/container acceptance remain pending. 157 backend + 3 vision tests pass; 12 Chromium pass, 0 skipped.
 - M2: complete. 170 backend tests pass; 13 Chromium pass, 0 skipped. Private image review and manager override inspected at 390px.
-- M3–M8: not started.
+- M3: complete. 176 backend tests pass; 14 Chromium pass, 0 skipped; synthetic 2,000-trajectory backtest executed.
+- M4–M8: not started.
 - M9: optional, not started.
 
 ## Baseline
@@ -49,3 +50,16 @@ Decisions taken without asking:
 - Update the existing VIN-mismatch test to a check-digit-valid VIN, matching the requested invalid-VIN warning behavior, and update the browser inventory count to 27. Golden JSON remains untouched.
 
 M2 checks: Ruff lint/format, Prettier, TypeScript, production build passed; 170 backend, 13 Chromium. See m2-checks.json. Next concrete task: shared eligibility seam and kalman-v2-shadow, preserving all golden outputs.
+
+## M3 checkpoint
+Shared eligibility preserves the frozen decision-engine outputs. Added pure-Python two-state Kalman shadow, Joseph updates, robust innovations, 80/95% bands, conditional 24-month probability, private API/UI comparison and decision snapshots. Sales/buyer payloads remain unchanged. Shadow context follows the primary Timeline to keep evidence and appraisal actions prominent. A compact saved synthetic backtest is available through a staff-only endpoint. See m3-checks.json, backtest.json, backtest.png and model-cards/kalman-v2-shadow.md.
+
+Executed 2,000 parametric synthetic trajectories, seed 11: 4,924 next-reading opportunities; 4,858 estimates scored per method, 66 omitted under shared eligibility. Nominal 80% shadow band achieved 78.47% truth coverage; nominal 95% achieved 90.22%. The 95% band undercovers. Real-dealer and lab-cell evaluations remain Not yet evaluated; the model stays in shadow.
+
+Decisions taken without asking:
+- Preserve existing function outputs by moving only eligibility/grouping into a shared helper; golden JSON was not regenerated.
+- Keep model operation timestamps at the API boundary; pure numerical estimates are deterministic and independently testable.
+- Use a separate vehicle in snapshot tests to avoid altering an existing test's appraisal revision.
+- Plotting uses Matplotlib only in the offline script; API requirement files remain unchanged. Synthetic backtest omits invalid physical source observations through the original eligibility rules and records omission counts.
+
+Next concrete milestone: M4. Inspect the installed BLAST-Lite 1.1.3 API in a separate Python 3.12 environment; build attributable climate inputs and an actually simulated cohort artifact. No placeholder cohort health numbers may be supplied.

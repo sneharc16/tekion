@@ -23,6 +23,7 @@ from .warranty import coverage, RULES, US_STATES
 from .store import seed_warranty_examples, seed_metadata, seed_vision_example
 from .ml import integrity
 from .ml.vin import valid as valid_vin
+from .ml.kalman import estimate as shadow_estimate
 from .store import serialize_write, consume_public_request
 from sqlalchemy.exc import OperationalError
 from .security import staff_summary
@@ -205,7 +206,7 @@ def current_policy(s, a):
 def detail(s, v, a):
     h = assessment(s, v, a)
     p = current_policy(s, a)
-    return dict(
+    result = dict(
         v,
         assessment=h,
         life=remaining_life(h, p["reference_health"] if a["role"] == "manager" else None),
@@ -216,6 +217,38 @@ def detail(s, v, a):
         evidence_state=evidence_state(s, v, a),
         baseline=v.get("baseline"),
     )
+    if (
+        a["role"] in ("manager", "technician")
+        and os.getenv("ML_SHADOW_ENABLED", "true").lower() == "true"
+    ):
+        result["shadow"] = shadow_for(s, v, a, h)
+    return result
+
+
+def shadow_for(s, v, a, assessment):
+    pack = get(s, "pack", v["id"] + ":" + v["pack"], a["dealer"]) or {}
+    start = pack.get("start_date") or (v.get("in_service") if v["pack"] == "original" else None)
+    result = shadow_estimate(readings(s, v["id"], a), v["pack"], today(), assessment, start)
+    result["provenance"] = {
+        "model_id": result["method"],
+        "version": result["config_version"],
+        "rule_version": result["config_version"],
+        "provider": "local-python",
+        "timestamp": now(),
+        "input_id": result["input_ids"],
+        "vehicle": v["id"],
+        "pack": v["pack"],
+    }
+    return result
+
+
+@app.get("/api/health-model/backtest")
+def shadow_backtest(a=Depends(actor)):
+    permit(a, ["manager", "technician"])
+    from pathlib import Path
+
+    path = Path(__file__).parent / "ml/artifacts/backtest_summary.json"
+    return json.loads(path.read_text()) if path.is_file() else {"status": "Not yet evaluated"}
 
 
 class Login(BaseModel):
@@ -647,6 +680,8 @@ def decide(id: str, b: Decision, a=Depends(actor), s=Depends(db)):
         "actor": a["role"],
         "at": now(),
     }
+    if os.getenv("ML_SHADOW_ENABLED", "true").lower() == "true":
+        d["shadow"] = shadow_for(s, v, a, h)
     v["decision_revision"] = v.get("decision_revision", 0) + 1
     put(s, "vehicle", id, v, a["dealer"])
     put(s, "decision", d["id"], d, a["dealer"])

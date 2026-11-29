@@ -28,3 +28,4 @@ data/vision-eval/synthetic/
 data/vision-eval/real/*
 !data/vision-eval/real/README.md
 .venv-ml/
+.matplotlib-cache/

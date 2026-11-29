@@ -48,6 +48,8 @@ def staff_summary(payload, role):
             k: v for k, v in out["assessment"]["last"].items() if k in READING_FIELDS
         }
     if role == "technician":
+        if "shadow" in payload:
+            out["shadow"] = payload["shadow"]
         out["readings"] = payload.get("readings", [])
         out["events"] = payload.get("events", [])
         out["activity"] = payload.get("activity", [])

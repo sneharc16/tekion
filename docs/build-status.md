@@ -111,3 +111,5 @@ The source checkpoint is prepared for the configured GitHub repository, `sneharc
 
 ## Intelligence continuation — Nov 29, 2026
 Branch feature/voltvault-intelligence. See docs/ml/PROGRESS.md for authoritative milestone state and docs/ml/RESULTS.md for measured results. M0 golden guardrails and M1 core OCR/overlay are locally committed. M2 image-integrity checks pass: 170 backend tests, 13 Chromium journeys. Next: M3 shared eligibility and shadow estimator. No push/deployment/reset. Local optional OCR: install apps/vision/requirements.txt, run scripts/ml/prepare_ocr.py, then VISION_PROVIDER=inprocess ./scripts/start.sh. Main API requirement files remain light and unchanged.
+
+M3 complete: 176 backend tests, 14 Chromium journeys, real executed synthetic backtest. Next: M4 physics-informed context. Intelligence models remain outside prices and public buyer payloads.
