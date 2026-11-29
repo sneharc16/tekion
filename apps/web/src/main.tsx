@@ -1,3 +1,4 @@
+import { ScanLogImport, type ScanLog } from "./ScanLogImport";
 import { CohortContext, type Cohort } from "./CohortContext";
 import { ShadowModel, type Shadow } from "./ShadowModel";
 import { IntegrityReview, type IntegrityResult } from "./IntegrityReview";
@@ -105,6 +106,7 @@ type Reading = {
   exclusion_reason?: string;
   amendment_reason?: string;
   integrity?: IntegrityResult;
+  scan_provenance?: { flags: string[] };
 };
 type LifeThreshold = {
   percent: number;
@@ -2272,6 +2274,13 @@ function Detail() {
                       {role !== "sales" && (
                         <IntegrityReview result={r.integrity} />
                       )}
+                      {role !== "sales" && r.scan_provenance && (
+                        <ul className="warning">
+                          {r.scan_provenance.flags.map((flag) => (
+                            <li key={flag}>{flag}</li>
+                          ))}
+                        </ul>
+                      )}
                       {role !== "sales" &&
                         v.shadow?.innovations?.some(
                           (i) => i.id === r.id && i.flagged,
@@ -2540,8 +2549,17 @@ function Capture() {
     transcript?: string;
     analysis?: VisionRun;
   } | null>(() => readLocalDraft(key + "-attachment"));
-  const [captureMethod, setCaptureMethod] = useState<"manual" | "photo">(() =>
-    readLocalDraft(key + "-attachment") ? "photo" : "manual",
+  const [captureMethod, setCaptureMethod] = useState<
+    "manual" | "photo" | "log"
+  >(() =>
+    readLocalDraft(key + "-attachment")
+      ? "photo"
+      : readLocalDraft(key + "-scan")
+        ? "log"
+        : "manual",
+  );
+  const [scanLog, setScanLog] = useState<ScanLog | null>(() =>
+    readLocalDraft(key + "-scan"),
   );
   const [success, setSuccess] = useState(false);
   const [qualityHint, setQualityHint] = useState("");
@@ -2587,6 +2605,7 @@ function Capture() {
             : Number(f.soc_at_measurement),
         pack: q.data?.pack,
         attachment: upload?.id || null,
+        scan_log: f.scan_log || null,
       };
       const fingerprint = JSON.stringify(body);
       const pending = readLocalDraft(key + "-confirmation");
@@ -2603,6 +2622,7 @@ function Capture() {
       });
       localStorage.removeItem(key);
       localStorage.removeItem(key + "-attachment");
+      localStorage.removeItem(key + "-scan");
       localStorage.removeItem(key + "-confirmation");
       await qc.invalidateQueries();
       setSuccess(true);
@@ -2710,7 +2730,44 @@ function Capture() {
             >
               <Upload size={19} /> Upload photo
             </button>
+            <button
+              type="button"
+              aria-pressed={captureMethod === "log"}
+              className={captureMethod === "log" ? "selected" : ""}
+              onClick={() => setCaptureMethod("log")}
+            >
+              <FileText size={19} /> Import scan-tool log
+            </button>
           </div>
+          {(captureMethod === "log" || scanLog) && (
+            <ScanLogImport
+              vehicleId={vehicleId || ""}
+              api={api}
+              disabled={busy || uploading || extracting}
+              result={scanLog}
+              onResult={(result) => {
+                setScanLog(result);
+                localStorage.setItem(key + "-scan", JSON.stringify(result));
+              }}
+              onUse={(result) => {
+                const next = {
+                  ...f,
+                  scan_log: result.id,
+                  source: "Third-party scan tool log",
+                  method: "BMS capacity estimate",
+                  measurement: "health",
+                  value: String(result.candidate.value),
+                };
+                for (const name of ["date", "odometer", "unit"])
+                  if (result.candidate[name] !== undefined)
+                    next[name] = String(result.candidate[name]);
+                setF(next);
+                localStorage.setItem(key, JSON.stringify(next));
+                setUpload(null);
+                localStorage.removeItem(key + "-attachment");
+              }}
+            />
+          )}
           <section
             className="card"
             hidden={captureMethod !== "photo" && !upload}
@@ -2743,7 +2800,12 @@ function Capture() {
                       key + "-attachment",
                       JSON.stringify(uploaded),
                     );
-                    const next = { ...f, measurement: "ambiguous", value: "" };
+                    const next = {
+                      ...f,
+                      measurement: "ambiguous",
+                      value: "",
+                      scan_log: "",
+                    };
                     setF(next);
                     localStorage.setItem(key, JSON.stringify(next));
                   } catch (err) {
@@ -2894,7 +2956,9 @@ function Capture() {
           </section>
           <section className="card">
             <div className="step-title">
-              <span>{captureMethod === "photo" || upload ? "2" : "1"}</span>
+              <span>
+                {captureMethod === "photo" || upload || scanLog ? "2" : "1"}
+              </span>
               <h2>Review the reading</h2>
             </div>
             <div className="info">
@@ -2971,6 +3035,7 @@ function Capture() {
                     "OEM dashboard",
                     "Independent test",
                     "Manual transcription",
+                    "Third-party scan tool log",
                   ].map((x) => (
                     <option key={x}>{x}</option>
                   ))}

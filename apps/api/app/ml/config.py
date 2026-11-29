@@ -12,3 +12,14 @@ KALMAN = {
     "innovation_limit": 3.0,
     "source_allowance_divisor": 2.0,
 }
+
+SCAN_VERSION = "scan-log-v1"
+SCAN = {
+    "stable_window_max": 10,
+    "stable_window_min": 3,
+    "stable_spread_pp": 0.5,
+    "rest_current_a": 2.0,
+    "cell_spread_v": 0.05,
+    "temperature_spread_c": 5.0,
+    "energy_min_soc_change_pp": 30.0,
+}

@@ -9,7 +9,8 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 - M3: complete. 176 backend tests pass; 14 Chromium pass, 0 skipped; synthetic 2,000-trajectory backtest executed.
 - M4: complete. 96 BLAST-Lite simulations, 183 backend tests, 15 Chromium journeys passed.
 - M5: tooling/integration complete; real training/export/evaluation and raw TRODO conversion blocked on team data/GPU/archive inspection. 190 backend + 4 vision tests, 15 Chromium pass.
-- M6–M8: not started.
+- M6: complete. 203 backend tests, 16 Chromium journeys passed; focused tab-recovery rerun passed.
+- M7–M8: not started.
 - M9: optional, not started.
 
 ## Baseline
@@ -94,3 +95,16 @@ Decisions taken without asking:
 - Custom training uses contiguous zero-based classes and an explicit final background slot. Other layouts fail safely. EV recall activation is recorded-positive, not a claimed safety threshold; domain acceptance remains separate.
 
 Next: M6 scan-log proposals and capture form handoff.
+
+## M6 checkpoint
+
+Implemented private bounded CSV import, two labelled presets, manual column mapping, final stable BMS-SOH window, SOC-derived energy context, illustrative at-rest flags, persistent original CSV/provenance and editable form handoff. Import creates no reading or draft. Confirmed logs cannot be reused as independent evidence. Charge-labelled columns cannot map to health. The reference-capacity table remains deliberately empty.
+
+Checks: 203 backend tests (13 new), 16 Chromium journeys, all lint/format/type/build checks pass. Capture screenshots inspected at desktop/mobile; corrected tab recovery and three-button arrangement, then reran the focused journey. See m6-checks.json.
+
+Decisions taken without asking:
+- Preserve original CSV in dealer-scoped database records rather than creating an unprotected file download; staff GET returns proposal summaries only. No CSV re-export exists.
+- Require explicit units and timezone-bearing chronological ISO timestamps before proposing those fields. The existing form remains editable; missing dates are not invented.
+- No reviewed EPA-variant capacity denominator exists, so derived energy never becomes SOH. Vendor export compatibility remains Not yet evaluated; sample logs explicitly identify synthetic data.
+
+Next: M7 model ledger, assist provenance/counts and buyer-safe capture labels.

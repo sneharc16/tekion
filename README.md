@@ -197,3 +197,9 @@ DATA_MODE=live .venv/bin/python scripts/ml/fetch_cohort_inputs.py
 ```
 
 The fetch script reuses hash-checked committed inputs. Fixture mode makes no calls. Backtest plotting requires the offline Matplotlib pin from `requirements-ml.txt`; do not add it to API deployment requirements. `--generator parametric` selects the original synthetic generator; the default selects the cohort artifact when present. See `docs/ml/RESULTS.md` for measured outputs and limits.
+
+### Scan-tool CSV capture (M6)
+
+Open a vehicle's service capture and choose **Import scan-tool log**. Upload a UTF-8 CSV (5 MB / 200,000 rows maximum), review the named preset or map columns, then choose **Use as draft values**. This only fills the editable form; **Confirm and add to Timeline** remains required. `data/seed/logs/` contains labelled synthetic examples.
+
+Unknown units/dates are not invented. A SOC/charge column cannot become health. Partial charge-session energy remains SOC-derived context because no reviewed EPA-variant capacity references are configured. The original CSV and proposal are private, persisted and dealer-scoped. No external OBD, EVNotify or EV-diagnostic connection is claimed. See `docs/ml/model-cards/scan-log-parser.md` for rules and unsupported formats.

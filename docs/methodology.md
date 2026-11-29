@@ -83,3 +83,9 @@ The offline builder records input hashes, climate retrieval, raw extrema, bounde
 Latest eligible evidence is compared with the scenario band widened by its source allowance, as an advisory expectation check only. Cold-start vehicles retain “Insufficient vehicle evidence” in assessment, appraisal and reports. No cohort data enters buyer payloads. The published Geotab aggregate is separately attributed, not a dataset used to train this vehicle's estimator.
 
 The new default synthetic backtest uses cohort curves when present. The earlier parametric run remains in `ml/backtest-parametric.json`; `ml/backtest.json` identifies the current generator and artifact fingerprint. Both are synthetic internal-consistency experiments. Nominal shadow coverage is not real-world calibration, and promotion still requires real dealer validation within five percentage points of nominal coverage.
+
+## Scan-log proposals
+
+The final stable reported-SOH window uses 3–10 consecutive nonmissing rows with at most 0.5 pp spread. Its median is a proposal for one observation; sample count does not increase independent evidence quality. Charge/SOC-labelled columns cannot map to SOH, even through manual mapping. CSV parsing never evaluates formulas. Date/unit omissions remain visible. The source label uses interval-v1's unchanged ±4 fallback allowance. Reusing a confirmed log is a duplicate, not a second independent test.
+
+SOC-derived session energy needs at least 30 points of monotonic SOC increase and a monotonic cumulative-energy counter. It remains an energy illustration with measurement/charging-loss limitations, never SOH without a reviewed variant reference; that reference table is deliberately empty. At-rest current and cell/temperature spread thresholds are illustrative review rules in config. Private flags survive confirmation and stay out of buyer payloads. See the scan-log model card for storage, assumptions and current format limits.

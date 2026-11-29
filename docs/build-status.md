@@ -1,3 +1,7 @@
+# Intelligence update: M6 checkpoint
+
+Core capture, integrity, shadow, cohort and CSV workflows are implemented; detector tooling is prepared with training pending. 203 backend tests / 16 Chromium journeys pass, with focused scan-tab recovery verified after visual correction. Next: M7 ledger/provenance/buyer disclosure, then M8 final docs/demo. See docs/ml/PROGRESS.md for unresolved model/data acceptance.
+
 # Intelligence update: M5 checkpoint
 
 M0–M4 core work and M5 detector tooling/integration are committed locally. Latest: 190 backend + 4 vision tests and 15 Chromium journeys pass; lint/format/type/build pass. Detector training, raw TRODO conversion, M1 scene artifacts and real-photo/container acceptance remain pending. Next: M6 scan-log import, then M7 ledger/provenance and M8 final handoff. See docs/ml/PROGRESS.md.

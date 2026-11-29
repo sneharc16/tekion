@@ -11,7 +11,7 @@ import time
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import date, timedelta
 from typing import Literal
-from fastapi import FastAPI, Depends, HTTPException, Response, Request, UploadFile, File
+from fastapi import FastAPI, Depends, HTTPException, Response, Request, UploadFile, File, Form
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -365,7 +365,11 @@ class Reading(BaseModel):
     odometer: float = Field(ge=0, le=2000000, allow_inf_nan=False)
     unit: Literal["mi", "km"]
     source: Literal[
-        "OEM diagnostic tool", "OEM dashboard", "Independent test", "Manual transcription"
+        "OEM diagnostic tool",
+        "OEM dashboard",
+        "Independent test",
+        "Manual transcription",
+        "Third-party scan tool log",
     ]
     basis: Literal["usable capacity", "unknown"] = "usable capacity"
     pack: str
@@ -379,6 +383,7 @@ class Reading(BaseModel):
     soc_at_measurement: float | None = Field(default=None, ge=0, le=100, allow_inf_nan=False)
     notes: str = Field(default="", max_length=2000)
     attachment: str | None = None
+    scan_log: str | None = None
 
 
 def integrity_for(s, a, attachment, draft):
@@ -419,6 +424,12 @@ def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
         fail("reading_date", "Reading date must be between Jan 1, 2000 and the assessment date")
     if b.pack != v["pack"]:
         fail("pack", "Select the current verified pack segment")
+    if b.scan_log:
+        log = get(s, "scan_log", b.scan_log, a["dealer"])
+        if not log or log["vehicle"] != v["id"] or log["result"]["status"] != "review":
+            fail("scan_log", "Reviewed scan log not found for this vehicle", 404)
+        if b.attachment:
+            fail("capture_source", "Select one original source for this reading")
     if b.attachment:
         attachment = get(s, "attachment", b.attachment, a["dealer"])
         if not attachment:
@@ -437,11 +448,82 @@ def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
         state="draft",
         origin="intake" if visit.get("kind") == "intake" else "service",
     )
+    if b.scan_log:
+        d["scan_provenance"] = {
+            "run_id": b.scan_log,
+            "provenance": log["provenance"],
+            "flags": log["result"]["flags"],
+            "proposed_fields": log["result"]["candidate"],
+        }
     if b.attachment:
         d["integrity"] = integrity_for(s, a, attachment, d)
     put(s, "draft", d["id"], d, a["dealer"])
     audit(s, a, v["id"], "Capture draft saved; no reading confirmed")
     return d
+
+
+@app.post("/api/vehicles/{id}/scan-logs")
+async def import_scan_log(
+    id: str,
+    file: UploadFile = File(...),
+    mapping: str | None = Form(None),
+    odometer_unit: str | None = Form(None),
+    a=Depends(actor),
+    s=Depends(db),
+):
+    from .ml.scan_logs import parse
+    from .ml.config import SCAN_VERSION
+
+    permit(a, ["manager", "technician"])
+    vehicle(s, id, a)
+    if not (file.filename or "").lower().endswith(".csv"):
+        fail("scan_type", "Upload a CSV scan-tool export")
+    content = await file.read(5 * 1024 * 1024 + 1)
+    if len(content) > 5 * 1024 * 1024:
+        fail("scan_size", "CSV must be under 5 MB", 413)
+    try:
+        columns = json.loads(mapping) if mapping else None
+        result = parse(content, columns, odometer_unit)
+    except (ValueError, TypeError) as exc:
+        fail("scan_parse", str(exc))
+    fingerprint = hashlib.sha256(
+        content
+        + json.dumps(
+            {"vehicle": id, "mapping": columns, "unit": odometer_unit}, sort_keys=True
+        ).encode()
+    ).hexdigest()
+    existing = get(s, "scan_log", fingerprint, a["dealer"])
+    if existing:
+        return {"id": fingerprint, **existing["result"], "provenance": existing["provenance"]}
+    provenance = {
+        "model_id": "scan-log-parser",
+        "version": SCAN_VERSION,
+        "rule_version": SCAN_VERSION,
+        "provider": "local-csv",
+        "timestamp": now(),
+        "input_id": hashlib.sha256(content).hexdigest(),
+    }
+    record = {
+        "id": fingerprint,
+        "vehicle": id,
+        "result": result,
+        "provenance": provenance,
+        "original_csv": content.decode("utf-8-sig"),
+        "actor": a["role"],
+    }
+    put(s, "scan_log", fingerprint, record, a["dealer"])
+    audit(s, a, id, "Scan-tool log reviewed; no draft or reading created")
+    return {"id": fingerprint, **result, "provenance": provenance}
+
+
+@app.get("/api/vehicles/{id}/scan-logs/{log_id}")
+def saved_scan_log(id: str, log_id: str, a=Depends(actor), s=Depends(db)):
+    permit(a, ["manager", "technician"])
+    vehicle(s, id, a)
+    record = get(s, "scan_log", log_id, a["dealer"])
+    if not record or record["vehicle"] != id:
+        fail("not_found", "Scan log not found", 404)
+    return {"id": log_id, **record["result"], "provenance": record["provenance"]}
 
 
 class ConfirmReview(BaseModel):
@@ -503,8 +585,10 @@ def confirm(id: str, a=Depends(actor), s=Depends(db), b: ConfirmReview | None = 
     for r in rs:
         if r["state"] == "superseded":
             continue
-        if (r["date"] == d["date"] and r["pack"] == d["pack"] and r["value"] == d["value"]) or (
-            d["attachment"] and r.get("attachment") == d["attachment"]
+        if (
+            (r["date"] == d["date"] and r["pack"] == d["pack"] and r["value"] == d["value"])
+            or (d["attachment"] and r.get("attachment") == d["attachment"])
+            or (d.get("scan_log") and r.get("scan_log") == d["scan_log"])
         ):
             fail("duplicate", "This test is already recorded", 409)
         if (r["date"] < d["date"] and r["miles"] > miles) or (

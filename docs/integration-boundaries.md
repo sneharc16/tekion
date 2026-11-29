@@ -29,3 +29,9 @@ Tekion's [home](https://www.tekion.com/), [DSE](https://www.tekion.com/products/
 ## VoltVault synchronization (Nov 28, 2026)
 
 The updated frontend includes a Vercel same-origin proxy to the separately deployed upstream API. This is not a Tekion integration. See [upstream sync](upstream-sync.md) for the exact revision, local corrections and deployment prerequisites. Signed demo sessions require an explicit private `SESSION_SECRET` for hosted use; local blank-key mode generates a process key. Production identity remains out of scope. Serverless startup now fails clearly instead of silently storing records in `/tmp`.
+
+## Scan-log boundary
+
+`POST /api/vehicles/{id}/scan-logs` accepts private CSV only, with optional explicit column mapping. No hardware/DMS connection is created. Original file text, proposal and provenance are retained in the existing dealer-scoped database; GET returns only the staff summary. Imports never create a draft automatically. Fixtures are synthetic, not actual vendor outputs. The source allowance remains the deterministic engine's unknown-source fallback.
+
+Useful future export/column references (documentation only): [JejuSoul Hyundai/Kia PIDs](https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs), [OVMS Ioniq 5 documentation](https://docs.openvehicles.com/en/latest/components/vehicle_hyundai_ioniq5/docs/index.html), [EVNotify](https://github.com/EVNotify/EVNotify) and [evDash](https://github.com/nickn17/evDash). These projects are not installed, connected, endorsed or advertised as tested presets. No code or dataset is imported from them.
