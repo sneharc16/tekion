@@ -12,6 +12,7 @@ import httpx
 from pydantic import BaseModel, Field, ConfigDict
 from ..ml.fields import extract_fields, VERSION
 from ..ml.signing import signature
+from ..ml.cluster import validated_task
 from ..ml.vin import valid as valid_vin
 from . import extraction
 
@@ -172,8 +173,8 @@ def normalize(raw, provider, input_id, attempts):
         "quality": quality,
         "scene": scene,
         "vin": vin,
-        "odometer": raw.get("odometer", {"status": "model_not_installed"}),
-        "lamps": raw.get("lamps", {"status": "model_not_installed"}),
+        "odometer": validated_task(raw.get("odometer", {"status": "model_not_installed"})),
+        "lamps": validated_task(raw.get("lamps", {"status": "model_not_installed"})),
         "attempts": attempts,
         "provenance": {
             "model_id": "voltlens-fields",

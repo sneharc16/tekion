@@ -74,6 +74,9 @@ def healthz():
 
     paths = ocr_paths()
     scene = artifacts(MODEL_DIR)
+    from .detectors import artifact
+
+    detectors = {task: artifact(MODEL_DIR, task) for task in ("odometer", "lamps")}
     return {
         "status": "ok",
         "provider": "team-hosted-vision",
@@ -94,13 +97,24 @@ def healthz():
                 "status": "experimental" if scene else "not_installed",
                 "artifact_sha256": scene["encoder"]["sha256"] if scene else None,
             },
+        ]
+        + [
+            {
+                "id": task,
+                "version": data.get("version") if data else None,
+                "status": "experimental" if data else "not_installed",
+                "artifact_sha256": data.get("sha256") if data else None,
+            }
+            for task, data in detectors.items()
         ],
         "tasks": {
             "quality": "active" if importlib.util.find_spec("cv2") else "not_installed",
             "ocr": "active" if ready() else "not_installed",
             "scene": "experimental" if scene else "model_not_installed",
-            "odometer": "model_not_installed",
-            "lamps": "model_not_installed",
+            **{
+                task: "experimental" if data else "model_not_installed"
+                for task, data in detectors.items()
+            },
         },
     }
 
@@ -265,4 +279,11 @@ def analyze_bytes(content, tasks=None):
         }
         if len(set(found)) == 1:
             result["candidate"]["detected_vin"] = found[0]
+    for task in tasks & {"odometer", "lamps"}:
+        from .detectors import detect
+
+        try:
+            result[task] = detect(im, MODEL_DIR, task, ocr_engine() if ready() else None)
+        except (ValueError, ImportError, OSError, RuntimeError):
+            result[task] = {"status": "unavailable", "detections": []}
     return result

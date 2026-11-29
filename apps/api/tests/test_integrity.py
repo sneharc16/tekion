@@ -247,3 +247,35 @@ def test_additive_vin_seed_is_valid_synthetic_and_does_not_overwrite():
     with Session(engine) as s:
         assert get(s, "vehicle", "vision-27") == before
         assert len(all_records(s, "vehicle")) == count
+
+
+def test_cluster_flags_persist_without_blocking_confirmation_or_leaking_to_sales():
+    c = client()
+    first, _ = vehicle_pair()
+    attachment = upload(c, encoded(picture(3813)))
+    with Session(engine) as s:
+        source = get(s, "attachment", attachment)
+        source["latest_analysis"] = "cluster-test-run"
+        put(s, "attachment", attachment, source)
+        put(
+            s,
+            "vision_run",
+            "cluster-test-run",
+            {
+                "lamps": {
+                    "detections": [
+                        {"label": "master_warning", "score": 0.9, "bbox": [0, 0, 0.1, 0.1]}
+                    ],
+                    "provenance": {"rule_version": "synthetic-test"},
+                },
+                "odometer": {"value": 100, "unit": "mi"},
+            },
+        )
+        s.commit()
+    proposed = draft(c, first, attachment).json()
+    assert {f["code"] for f in proposed["integrity"]["flags"]} == {"lamp_visible", "cluster_typed"}
+    saved = c.post("/api/capture-drafts/" + proposed["id"] + "/confirm")
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["reading"]["integrity"]["flags"] == proposed["integrity"]["flags"]
+    c.post("/api/session", json={"role": "sales"})
+    assert "lamp_visible" not in c.get("/api/vehicles/" + first).text

@@ -1,3 +1,7 @@
+# Intelligence update: M5 checkpoint
+
+M0–M4 core work and M5 detector tooling/integration are committed locally. Latest: 190 backend + 4 vision tests and 15 Chromium journeys pass; lint/format/type/build pass. Detector training, raw TRODO conversion, M1 scene artifacts and real-photo/container acceptance remain pending. Next: M6 scan-log import, then M7 ledger/provenance and M8 final handoff. See docs/ml/PROGRESS.md.
+
 # Current intelligence build — Nov 29, 2026
 
 M0–M4 core slices implemented locally on feature/voltvault-intelligence. Latest: 183 backend tests and 15 Chromium journeys pass, all lint/format/type/build checks pass. M1 scene artifacts, real-photo and Linux/container verification remain pending. M5–M8 are next; no push or deployment. Detailed checkpoint: [ml/PROGRESS.md](ml/PROGRESS.md). Run `./scripts/start.sh`; existing data is preserved.

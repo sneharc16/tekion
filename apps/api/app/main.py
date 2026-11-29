@@ -390,6 +390,10 @@ def integrity_for(s, a, attachment, draft):
         {v["id"]: v for v in all_records(s, "vehicle", a["dealer"])},
         attachment["id"],
     )
+    from .ml.cluster import review_flags
+
+    run = get(s, "vision_run", attachment.get("latest_analysis", ""), a["dealer"]) or {}
+    result["flags"].extend(review_flags(run, draft, readings(s, draft["vehicle"], a)))
     vin = attachment.get("extraction", {}).get("detected_vin")
     if vin and not valid_vin(vin):
         result["flags"].append(

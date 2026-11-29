@@ -29,3 +29,5 @@ data/vision-eval/real/*
 !data/vision-eval/real/README.md
 .venv-ml/
 .matplotlib-cache/
+ml/detectors/datasets/
+ml/detectors/runs/

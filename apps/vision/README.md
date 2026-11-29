@@ -51,3 +51,7 @@ OCR returns normalized boxes, text and scores. Shared pure-Python rules create f
 Scene classification and detector weights are not installed in M1. They return model_not_installed. Optional scene export and real-photo evaluation remain explicit follow-up; no scene accuracy is claimed. Quality thresholds are provisional; see docs/ml/vision-eval.json for actual synthetic evaluation and calibration candidate scores.
 
 RapidOCR declares an opencv-python dependency, so this service pins that wheel (rather than installing overlapping headless/full cv2 distributions). Linux runtime libraries are installed in the Dockerfile; no GPU/display server is needed. Other optional model families remain outside the main API environment.
+
+### Optional cluster detectors
+
+The odometer/lamp tasks remain `model_not_installed` until a team-reviewed Nano/Small ONNX manifest and hash-matching weights are installed. See `ml/detectors/README.md` for GPU training, COCO conversion, held-out predictions, evaluation and explicit hash-verified fetching. No training package runs in this service. EV-specific lamp classes have data/evaluation gates. Detector flags stay private and never confirm or exclude readings. All trained detector metrics are currently Not yet evaluated.

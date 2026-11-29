@@ -1,0 +1,2 @@
+# Separate GPU environment; never install in main API or vision runtime.
+rfdetr[train,onnx]==1.12.1

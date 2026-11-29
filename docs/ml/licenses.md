@@ -40,3 +40,9 @@ Hourly 2025 ambient temperatures for San Francisco, Phoenix, Minneapolis and Chi
 [cohort-environment.json](cohort-environment.json) records the exact installed offline environment, declared licenses and bundled notice paths. The build used NumPy 1.26.4, pandas 2.3.3, SciPy 1.17.1 and BLAST-Lite 1.1.3. BLAST's h5pyd dependency required setuptools 75.6.0 for Python 3.12's removed distutils module. The installed plotting/Pillow versions in this isolated build differ from the optional full `requirements-ml.txt` pins; no claim is made that the full scene/training toolchain was installed. Preserve each wheel's notices when redistributing an offline environment.
 
 Geotab's [Jan 13, 2026 press release](https://www.geotab.com/uk/press-release/ev-battery-health-degradation-fast-charging-study/) is cited aggregate context only; no research dataset or trained VIN model is implied.
+
+## M5 optional detectors
+
+The prepared training pin is RF-DETR 1.12.1 (`ml/detectors/requirements-train.txt`), restricted to Apache-2.0 Nano/Small variants. It was not installed, trained or exported here; platform-licensed variants and Ultralytics remain excluded. The shipped inference path imports only existing ONNX Runtime/OpenCV/NumPy dependencies in the vision service. No RF-DETR package is added to either runtime.
+
+TRODO v1 ([DOI 10.17632/6y8m379mkt.1](https://data.mendeley.com/datasets/6y8m379mkt/1), authors Yürekli/Yılmazel/Mouheb) and [Car Dashboard Icons by Test](https://universe.roboflow.com/test-ogkz5/car-dashboard-icons) declare CC BY 4.0. Public descriptions/export formats were reviewed; no real image datasets were downloaded or distributed. Raw TRODO annotation conversion remains blocked until inspection. Team-labelled EV photos require the team's own rights and retention policy. Dataset/model licence provenance must accompany future training exports; no fictitious weight hashes are committed.

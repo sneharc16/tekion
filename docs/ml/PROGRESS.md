@@ -8,7 +8,8 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 - M2: complete. 170 backend tests pass; 13 Chromium pass, 0 skipped. Private image review and manager override inspected at 390px.
 - M3: complete. 176 backend tests pass; 14 Chromium pass, 0 skipped; synthetic 2,000-trajectory backtest executed.
 - M4: complete. 96 BLAST-Lite simulations, 183 backend tests, 15 Chromium journeys passed.
-- M5–M8: not started.
+- M5: tooling/integration complete; real training/export/evaluation and raw TRODO conversion blocked on team data/GPU/archive inspection. 190 backend + 4 vision tests, 15 Chromium pass.
+- M6–M8: not started.
 - M9: optional, not started.
 
 ## Baseline
@@ -80,3 +81,16 @@ Decisions taken without asking:
 - Preserve the earlier synthetic backtest as backtest-parametric.json/png; current backtest.json identifies BLAST scenario truth.
 
 Next: M5 detector converters, training/export/evaluation tools and optional runtime integration. No detector weights or team-labelled EV-lamp data are available; trained performance must stay Not yet evaluated.
+
+## M5 checkpoint
+
+Prepared COCO validation/conversion, explicit class mapping, Nano/Small-only GPU training and ONNX export, held-out prediction/evaluation scripts, Colab notebook, hash-verified team-weight download and optional vision runtime. Named output decoding avoids the three-class tensor-shape collision. EV-lamp classes stay gated behind labelled-image counts and recorded held-out recall. Private odometer/lamp flags persist through human confirmation without changing health eligibility; sales never receives them.
+
+Checks: 190 backend, 4 local vision, 15 Chromium, all lint/format/type/build checks passed (m5-checks.json). No trained detector metrics exist.
+
+Decisions taken without asking:
+- Public TRODO description/license and Roboflow COCO export were reviewed; the raw Mendeley annotations could not be accessed. The raw converter explicitly refuses uninspected input and supports only reviewed COCO exports. BLOCKED raw format conversion pending archive inspection.
+- No account-gated dataset, pretrained detector weights or GPU training was attempted. Team must supply exports, run training, native/ONNX parity and held-out evaluation, then fill actual hash pins. Runtime remains model_not_installed meanwhile.
+- Custom training uses contiguous zero-based classes and an explicit final background slot. Other layouts fail safely. EV recall activation is recorded-positive, not a claimed safety threshold; domain acceptance remains separate.
+
+Next: M6 scan-log proposals and capture form handoff.

@@ -1,0 +1,22 @@
+{
+  "milestone": "M5 tooling and integration; training pending",
+  "backend_before": 183,
+  "backend_passed": 190,
+  "vision_passed": 4,
+  "browser": {
+    "startTime": "2026-11-29T09:12:45.465Z",
+    "duration": 45079.197,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "detector_accuracy": "Not yet evaluated",
+  "raw_trodo_conversion": "BLOCKED: annotation archive not inspected",
+  "golden_json": "unchanged"
+}
