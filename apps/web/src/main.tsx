@@ -1,3 +1,4 @@
+import { CohortContext, type Cohort } from "./CohortContext";
 import { ShadowModel, type Shadow } from "./ShadowModel";
 import { IntegrityReview, type IntegrityResult } from "./IntegrityReview";
 import { EvidenceOverlay, photoHint, type VisionRun } from "./EvidenceOverlay";
@@ -141,6 +142,7 @@ type Assessment = {
 };
 type Vehicle = GovernanceVehicle & {
   shadow?: Shadow;
+  cohort?: Cohort;
   id: string;
   year: number;
   make: string;
@@ -2349,6 +2351,7 @@ function Detail() {
           {role !== "sales" && v.shadow && (
             <ShadowModel shadow={v.shadow} decision={h.interval} api={api} />
           )}
+          {role !== "sales" && v.cohort && <CohortContext context={v.cohort} />}
         </div>
         {role === "manager" ? (
           <div className="appraisal-column">

@@ -30,3 +30,13 @@ Package metadata is evidence of declared licensing, not proof that every optiona
 ## M3 synthetic backtest and plotting
 
 Kalman rules and the synthetic trajectory generator are original project code; no external training dataset or learned weights are used. Matplotlib 3.10.7 (Matplotlib/PSF-style license) is an offline plotting dependency only. Its installed dependency metadata and bundled notice locations are recorded in dependency-licenses.json; neither Matplotlib nor NumPy is added to the main API requirements. The script-generated comparison figure and JSON are synthetic results, not manufacturer evidence.
+
+## M4 physics scenarios and climate inputs
+
+BLAST-Lite 1.1.3 was installed in a separate Python 3.12 environment and its actual API inspected. The [upstream repository](https://github.com/NatLabRockies/BLAST-Lite) LICENSE is BSD-3-style, while PyPI metadata declares Apache; retain this discrepancy rather than treating them as interchangeable. The exact upstream LICENSE and NOTICE accompany the two example EV duty profiles in `ml/cohort/profiles/`. Input URLs, immutable upstream revision, download timestamps and SHA-256 values are in `ml/cohort/inputs.json`. No BLAST package is shipped in the main API.
+
+Hourly 2025 ambient temperatures for San Francisco, Phoenix, Minneapolis and Chicago come from [Open-Meteo Historical Weather](https://open-meteo.com/en/docs/historical-weather-api), with Open-Meteo/underlying reanalysis attribution. Open-Meteo data is CC BY 4.0; its free API is offered for non-commercial use. These files are attributed simulation inputs, not pack temperatures or lifetime vehicle histories. Runtime makes no weather calls. [Terms](https://open-meteo.com/en/terms).
+
+[cohort-environment.json](cohort-environment.json) records the exact installed offline environment, declared licenses and bundled notice paths. The build used NumPy 1.26.4, pandas 2.3.3, SciPy 1.17.1 and BLAST-Lite 1.1.3. BLAST's h5pyd dependency required setuptools 75.6.0 for Python 3.12's removed distutils module. The installed plotting/Pillow versions in this isolated build differ from the optional full `requirements-ml.txt` pins; no claim is made that the full scene/training toolchain was installed. Preserve each wheel's notices when redistributing an offline environment.
+
+Geotab's [Jan 13, 2026 press release](https://www.geotab.com/uk/press-release/ev-battery-health-degradation-fast-charging-study/) is cited aggregate context only; no research dataset or trained VIN model is implied.

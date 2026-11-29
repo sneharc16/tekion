@@ -3,8 +3,9 @@
   "status": "synthetic_evaluated",
   "seed": 11,
   "trajectories": 2000,
-  "samples": 4924,
-  "generator": "parametric h(t)=100-a*sqrt(t)-b*t; no cohort artifact used",
+  "samples": 5026,
+  "generator": "BLAST-Lite cohort-v1 p50 scenario curves",
+  "cohort_artifact_sha256": "18bc560dcebe510079dc15cf03b636199aea51e9a464650d7d77e889cbfc46bd",
   "generator_parameters": {
     "a": [
       1.5,
@@ -39,196 +40,196 @@
   },
   "overall": {
     "interval-v1": {
-      "n": 4858,
-      "coverage": 0.9553314121037464,
-      "coverage_noisy": 0.8662000823384108,
-      "mean_width": 10.426718814326884,
-      "mae_truth": 2.0709898017624946,
-      "mae_noisy": 3.3640080295542374
+      "n": 4936,
+      "coverage": 0.8861426256077796,
+      "coverage_noisy": 0.8051053484602917,
+      "mean_width": 10.390599675850892,
+      "mae_truth": 2.7842625524579088,
+      "mae_noisy": 3.939032598106484
     },
     "kalman-v2 80%": {
-      "n": 4858,
-      "coverage": 0.7846850555784274,
-      "coverage_noisy": 0.5893371757925072,
-      "mean_width": 4.4729621243310005,
-      "mae_truth": 1.7925329770956957,
-      "mae_noisy": 3.178120939856562
+      "n": 4936,
+      "coverage": 0.7309562398703403,
+      "coverage_noisy": 0.5634116693679092,
+      "mean_width": 4.411853727714749,
+      "mae_truth": 1.8357225172141813,
+      "mae_noisy": 3.121831065312879
     },
     "kalman-v2 95%": {
-      "n": 4858,
-      "coverage": 0.9022231370934541,
-      "coverage_noisy": 0.7509263071222725,
-      "mean_width": 6.776737340469329,
-      "mae_truth": 1.7925329770956957,
-      "mae_noisy": 3.178120939856562
+      "n": 4936,
+      "coverage": 0.8806726094003241,
+      "coverage_noisy": 0.7299432739059968,
+      "mean_width": 6.648512965964343,
+      "mae_truth": 1.8357225172141813,
+      "mae_noisy": 3.121831065312879
     }
   },
   "by_evidence_count": {
     "1": {
       "interval-v1": {
-        "n": 1603,
-        "coverage": 0.9538365564566438,
-        "coverage_noisy": 0.8490330630068621,
-        "mean_width": 9.465377417342483,
-        "mae_truth": 1.9195348066935782,
-        "mae_noisy": 3.228451372388852
+        "n": 1588,
+        "coverage": 0.8614609571788413,
+        "coverage_noisy": 0.7695214105793451,
+        "mean_width": 9.641687657430731,
+        "mae_truth": 2.6511062822296587,
+        "mae_noisy": 3.9279913512133624
       },
       "kalman-v2 80%": {
-        "n": 1603,
-        "coverage": 0.8209606986899564,
-        "coverage_noisy": 0.6200873362445415,
-        "mean_width": 4.999488459139114,
-        "mae_truth": 1.9520373043419894,
-        "mae_noisy": 3.3515125356279936
+        "n": 1588,
+        "coverage": 0.7474811083123426,
+        "coverage_noisy": 0.5919395465994962,
+        "mean_width": 4.906498740554156,
+        "mae_truth": 2.0282707705118987,
+        "mae_noisy": 3.4236234694969467
       },
       "kalman-v2 95%": {
-        "n": 1603,
-        "coverage": 0.9207735495945103,
-        "coverage_noisy": 0.7704304429195259,
-        "mean_width": 7.503711790393013,
-        "mae_truth": 1.9520373043419894,
-        "mae_noisy": 3.3515125356279936
+        "n": 1588,
+        "coverage": 0.8904282115869018,
+        "coverage_noisy": 0.7588161209068011,
+        "mean_width": 7.367821158690177,
+        "mae_truth": 2.0282707705118987,
+        "mae_noisy": 3.4236234694969467
       }
     },
     "2": {
       "interval-v1": {
-        "n": 1322,
-        "coverage": 0.953857791225416,
-        "coverage_noisy": 0.8661119515885023,
-        "mean_width": 10.433434190620272,
-        "mae_truth": 1.97371132847461,
-        "mae_noisy": 3.4254566536760516
+        "n": 1341,
+        "coverage": 0.8769574944071589,
+        "coverage_noisy": 0.7919463087248322,
+        "mean_width": 10.316181953765847,
+        "mae_truth": 3.1260094906035674,
+        "mae_noisy": 4.288329406033692
       },
       "kalman-v2 80%": {
-        "n": 1322,
-        "coverage": 0.7927382753403933,
-        "coverage_noisy": 0.6013615733736762,
-        "mean_width": 4.598305597579425,
-        "mae_truth": 1.9201238563898262,
-        "mae_noisy": 3.4403779134226258
+        "n": 1341,
+        "coverage": 0.7472035794183445,
+        "coverage_noisy": 0.5652498135719612,
+        "mean_width": 4.528016405667412,
+        "mae_truth": 1.8439167037991508,
+        "mae_noisy": 3.159836586138208
       },
       "kalman-v2 95%": {
-        "n": 1322,
-        "coverage": 0.9039334341906202,
-        "coverage_noisy": 0.7662632375189108,
-        "mean_width": 6.984712556732224,
-        "mae_truth": 1.9201238563898262,
-        "mae_noisy": 3.4403779134226258
+        "n": 1341,
+        "coverage": 0.889634601043997,
+        "coverage_noisy": 0.727069351230425,
+        "mean_width": 6.822371364653244,
+        "mae_truth": 1.8439167037991508,
+        "mae_noisy": 3.159836586138208
       }
     },
     "3": {
       "interval-v1": {
-        "n": 977,
-        "coverage": 0.9529170931422722,
-        "coverage_noisy": 0.872057318321392,
-        "mean_width": 10.985670419651996,
-        "mae_truth": 2.323055729049831,
-        "mae_noisy": 3.4615149041601203
+        "n": 998,
+        "coverage": 0.9048096192384769,
+        "coverage_noisy": 0.8356713426853707,
+        "mean_width": 10.847695390781563,
+        "mae_truth": 2.70937832543938,
+        "mae_noisy": 3.815575380713986
       },
       "kalman-v2 80%": {
-        "n": 977,
-        "coverage": 0.7543500511770727,
-        "coverage_noisy": 0.5649948822927329,
-        "mean_width": 4.183838280450358,
-        "mae_truth": 1.6518381703135494,
-        "mae_noisy": 2.9265395143047392
+        "n": 998,
+        "coverage": 0.7264529058116233,
+        "coverage_noisy": 0.5771543086172345,
+        "mean_width": 4.16185370741483,
+        "mae_truth": 1.7372809890828884,
+        "mae_noisy": 2.943902703169345
       },
       "kalman-v2 95%": {
-        "n": 977,
-        "coverage": 0.8945752302968271,
-        "coverage_noisy": 0.7420675537359263,
-        "mean_width": 6.385895598771751,
-        "mae_truth": 1.6518381703135494,
-        "mae_noisy": 2.9265395143047392
+        "n": 998,
+        "coverage": 0.875751503006012,
+        "coverage_noisy": 0.7334669338677354,
+        "mean_width": 6.279589178356713,
+        "mae_truth": 1.7372809890828884,
+        "mae_noisy": 2.943902703169345
       }
     },
     "4": {
       "interval-v1": {
-        "n": 640,
-        "coverage": 0.953125,
-        "coverage_noisy": 0.884375,
-        "mean_width": 11.3390625,
-        "mae_truth": 2.332517036903243,
-        "mae_noisy": 3.668213597633135
+        "n": 668,
+        "coverage": 0.9221556886227545,
+        "coverage_noisy": 0.8473053892215568,
+        "mean_width": 11.142215568862275,
+        "mae_truth": 2.663878352125318,
+        "mae_noisy": 3.680857069439991
       },
       "kalman-v2 80%": {
-        "n": 640,
-        "coverage": 0.74375,
-        "coverage_noisy": 0.5578125,
-        "mean_width": 3.8128125,
-        "mae_truth": 1.5543148227397914,
-        "mae_noisy": 2.8999269670075947
+        "n": 668,
+        "coverage": 0.7080838323353293,
+        "coverage_noisy": 0.5089820359281437,
+        "mean_width": 3.816362275449102,
+        "mae_truth": 1.6767358814199116,
+        "mae_noisy": 2.8101429896872903
       },
       "kalman-v2 95%": {
-        "n": 640,
-        "coverage": 0.8765625,
-        "coverage_noisy": 0.715625,
-        "mean_width": 5.823015625,
-        "mae_truth": 1.5543148227397914,
-        "mae_noisy": 2.8999269670075947
+        "n": 668,
+        "coverage": 0.8592814371257484,
+        "coverage_noisy": 0.6991017964071856,
+        "mean_width": 5.784056886227544,
+        "mae_truth": 1.6767358814199116,
+        "mae_noisy": 2.8101429896872903
       }
     },
     "5": {
       "interval-v1": {
-        "n": 316,
-        "coverage": 0.9810126582278481,
-        "coverage_noisy": 0.8987341772151899,
-        "mean_width": 11.699367088607595,
-        "mae_truth": 1.9372513755987262,
-        "mae_noisy": 2.877003157043584
+        "n": 341,
+        "coverage": 0.9120234604105572,
+        "coverage_noisy": 0.8504398826979472,
+        "mean_width": 11.360703812316716,
+        "mae_truth": 2.5154080581933798,
+        "mae_noisy": 3.483894875944669
       },
       "kalman-v2 80%": {
-        "n": 316,
-        "coverage": 0.7436708860759493,
-        "coverage_noisy": 0.5221518987341772,
-        "mean_width": 3.5085443037974686,
-        "mae_truth": 1.3670831859921704,
-        "mae_noisy": 2.542642295272793
+        "n": 341,
+        "coverage": 0.6480938416422287,
+        "coverage_noisy": 0.4897360703812317,
+        "mean_width": 3.5497360703812326,
+        "mae_truth": 1.5063755592622252,
+        "mae_noisy": 2.698277982222186
       },
       "kalman-v2 95%": {
-        "n": 316,
-        "coverage": 0.8765822784810127,
-        "coverage_noisy": 0.6867088607594937,
-        "mean_width": 5.358860759493671,
-        "mae_truth": 1.3670831859921704,
-        "mae_noisy": 2.542642295272793
+        "n": 341,
+        "coverage": 0.8563049853372434,
+        "coverage_noisy": 0.656891495601173,
+        "mean_width": 5.388211143695015,
+        "mae_truth": 1.5063755592622252,
+        "mae_noisy": 2.698277982222186
       }
     }
   },
   "trajectories_with_jumps": {
     "interval-v1": {
-      "n": 965,
-      "coverage": 0.9046632124352332,
-      "coverage_noisy": 0.778238341968912,
-      "mean_width": 10.59378238341969,
-      "mae_truth": 2.419716548094134,
-      "mae_noisy": 3.7934339714662557
+      "n": 995,
+      "coverage": 0.8331658291457287,
+      "coverage_noisy": 0.7095477386934673,
+      "mean_width": 10.653266331658292,
+      "mae_truth": 3.320447432233034,
+      "mae_noisy": 4.735006247658112
     },
     "kalman-v2 80%": {
-      "n": 965,
-      "coverage": 0.7067357512953368,
-      "coverage_noisy": 0.41865284974093264,
-      "mean_width": 4.514186528497409,
-      "mae_truth": 2.0469244048533572,
-      "mae_noisy": 3.8158215540318836
+      "n": 995,
+      "coverage": 0.6603015075376885,
+      "coverage_noisy": 0.44221105527638194,
+      "mean_width": 4.4569045226130655,
+      "mae_truth": 2.186337601766533,
+      "mae_noisy": 4.005095519323908
     },
     "kalman-v2 95%": {
-      "n": 965,
-      "coverage": 0.827979274611399,
-      "coverage_noisy": 0.5772020725388601,
-      "mean_width": 6.816704663212435,
-      "mae_truth": 2.0469244048533572,
-      "mae_noisy": 3.8158215540318836
+      "n": 995,
+      "coverage": 0.8150753768844221,
+      "coverage_noisy": 0.5778894472361809,
+      "mean_width": 6.672452261306533,
+      "mae_truth": 2.186337601766533,
+      "mae_noisy": 4.005095519323908
     }
   },
   "omitted_insufficient_evidence": {
-    "interval-v1": 66,
-    "kalman-v2 80%": 66,
-    "kalman-v2 95%": 66
+    "interval-v1": 90,
+    "kalman-v2 80%": 90,
+    "kalman-v2 95%": 90
   },
   "real_dealer_evaluation": "Not yet evaluated",
   "lab_cell_evaluation": "Not yet evaluated",
-  "generated_at": "2026-11-29T03:50:19.102959+00:00",
-  "script_sha256": "72a8a491ae6a3c813443b9f870e606bfab131593f1ff1ffd7a18f31def2a74d9",
-  "git_revision": "d2f56ef51ff042400939865bae0ab974663c1791"
+  "generated_at": "2026-11-29T09:03:18.250305+00:00",
+  "script_sha256": "0d9c84c8747532edc071a9f627b99d79681c1319ab91757d60e28926fb5bb426",
+  "git_revision": "901576c60c08b4bd576c55bf15975f716c7efdfd"
 }

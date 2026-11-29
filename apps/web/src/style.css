@@ -4329,3 +4329,15 @@ main .card > .badge {
 .shadow-model li {
   margin-top: 8px;
 }
+
+.cohort-context h2 {
+  margin: 8px 0 12px;
+}
+.cohort-context p,
+.cohort-context li {
+  margin: 10px 0;
+}
+.cohort-range strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}

@@ -28,17 +28,25 @@ SCALES = {
 }
 
 
-def trajectories(n, seed):
+def trajectories(n, seed, cohort=None):
     rng = random.Random(seed)
     origin = date(2020, 1, 1)
     for trajectory in range(n):
         a, b = rng.uniform(1.5, 3.0), rng.uniform(0.5, 1.8)
+        curve = rng.choice(list(cohort["rows"].values()))["p50"] if cohort else None
         age = rng.uniform(0.5, 3.0)
         rows, truth, jumps = [], [], False
         for index in range(rng.randint(1, 6)):
             when = origin + timedelta(days=round(age * 365.25))
             age = (when - origin).days / 365.25
-            health = max(0, 100 - a * math.sqrt(age) - b * age)
+            if curve is not None:
+                month = min(180, age * 12)
+                left = int(month)
+                health = 100 * (
+                    curve[left] + (month - left) * (curve[min(180, left + 1)] - curve[left])
+                )
+            else:
+                health = max(0, 100 - a * math.sqrt(age) - b * age)
             source = rng.choice(list(SCALES))
             student_t = rng.gauss(0, 1) / math.sqrt(rng.gammavariate(2, 2) / 4)
             observation = health + student_t * SCALES[source]
@@ -85,7 +93,7 @@ def summarize(rows):
     }
 
 
-def run(n, seed):
+def run(n, seed, cohort=None):
     overall, by_count, robustness = (
         defaultdict(list),
         defaultdict(lambda: defaultdict(list)),
@@ -93,7 +101,7 @@ def run(n, seed):
     )
     omitted = defaultdict(int)
     samples = 0
-    for origin, rows, truth, has_jump in trajectories(n, seed):
+    for origin, rows, truth, has_jump in trajectories(n, seed, cohort):
         for k in range(1, len(rows)):
             target = date.fromisoformat(rows[k]["date"])
             v1 = assess(rows[:k], "original", target)
@@ -126,7 +134,14 @@ def run(n, seed):
         "seed": seed,
         "trajectories": n,
         "samples": samples,
-        "generator": "parametric h(t)=100-a*sqrt(t)-b*t; no cohort artifact used",
+        "generator": "BLAST-Lite cohort-v1 p50 scenario curves"
+        if cohort
+        else "parametric h(t)=100-a*sqrt(t)-b*t; no cohort artifact used",
+        "cohort_artifact_sha256": hashlib.sha256(
+            json.dumps(cohort, sort_keys=True).encode()
+        ).hexdigest()
+        if cohort
+        else None,
         "generator_parameters": {
             "a": [1.5, 3.0],
             "b": [0.5, 1.8],
@@ -195,10 +210,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=11)
+    parser.add_argument("--generator", choices=["auto", "parametric", "cohort"], default="auto")
     args = parser.parse_args()
     if not 1 <= args.n <= 100000:
         parser.error("n must be between 1 and 100000")
-    result = run(args.n, args.seed)
+    cohort_path = ROOT / "apps/api/app/ml/artifacts/cohort_v1.json"
+    cohort = None
+    if args.generator != "parametric" and cohort_path.is_file():
+        cohort = json.loads(cohort_path.read_text())
+    elif args.generator == "cohort":
+        parser.error("Generate the cohort artifact first")
+    result = run(args.n, args.seed, cohort)
     result.update(
         generated_at=datetime.now(timezone.utc).isoformat(),
         script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

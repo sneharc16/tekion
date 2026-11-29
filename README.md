@@ -181,3 +181,19 @@ Reproduce the executed synthetic backtest (CPU):
 ```
 
 Outputs: docs/ml/backtest.json, docs/ml/backtest.png and the compact runtime summary apps/api/app/ml/artifacts/backtest_summary.json. Offline model-building requirements remain separate in requirements-ml.txt; do not add them to the API deployment. The synthetic study is not real-world calibration. See docs/methodology.md for priors, robust updates and the real-data promotion gate.
+
+### Offline cohort context (M4)
+
+The committed compact cohort table is already generated; runtime requires no scientific packages or network. Manager/technician context is controlled by `COHORT_ENABLED` and `COHORT_COLD_START_CONTEXT` (default true). It never supplies health or prices. Every current chemistry mapping is an unverified proxy.
+
+To reproduce on a networked Python 3.12 machine:
+
+```sh
+python3.12 -m venv .venv-ml
+.venv-ml/bin/pip install BLAST-Lite==1.1.3 setuptools==75.6.0 numpy==1.26.4 pandas==2.3.3 scipy==1.17.1
+DATA_MODE=live .venv/bin/python scripts/ml/fetch_cohort_inputs.py
+.venv-ml/bin/python scripts/ml/build_cohort_table.py
+.venv/bin/python scripts/ml/backtest_health.py --n 2000 --seed 11
+```
+
+The fetch script reuses hash-checked committed inputs. Fixture mode makes no calls. Backtest plotting requires the offline Matplotlib pin from `requirements-ml.txt`; do not add it to API deployment requirements. `--generator parametric` selects the original synthetic generator; the default selects the cohort artifact when present. See `docs/ml/RESULTS.md` for measured outputs and limits.

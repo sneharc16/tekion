@@ -24,6 +24,7 @@ from .store import seed_warranty_examples, seed_metadata, seed_vision_example
 from .ml import integrity
 from .ml.vin import valid as valid_vin
 from .ml.kalman import estimate as shadow_estimate
+from .ml.cohort import cohort_context
 from .store import serialize_write, consume_public_request
 from sqlalchemy.exc import OperationalError
 from .security import staff_summary
@@ -222,6 +223,24 @@ def detail(s, v, a):
         and os.getenv("ML_SHADOW_ENABLED", "true").lower() == "true"
     ):
         result["shadow"] = shadow_for(s, v, a, h)
+    if (
+        a["role"] in ("manager", "technician")
+        and os.getenv("COHORT_ENABLED", "true").lower() == "true"
+        and (h["count"] or os.getenv("COHORT_COLD_START_CONTEXT", "true").lower() == "true")
+    ):
+        pack = get(s, "pack", v["id"] + ":" + v["pack"], a["dealer"]) or {}
+        dealer = get(s, "dealer", a["dealer"], a["dealer"]) or {}
+        context = cohort_context(v, pack, h, dealer)
+        context["provenance"] = {
+            "model_id": "cohort-v1",
+            "version": "cohort-v1",
+            "rule_version": "cohort-v1",
+            "provider": "local-artifact",
+            "timestamp": now(),
+            "input_id": v["id"] + ":" + v["pack"],
+            "artifact_sha256": context.get("artifact_sha256"),
+        }
+        result["cohort"] = context
     return result
 
 

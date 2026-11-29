@@ -7,7 +7,8 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 - M1: core capture slice complete; optional scene artifacts/export execution, real-photo calibration and Linux/container acceptance remain pending. 157 backend + 3 vision tests pass; 12 Chromium pass, 0 skipped.
 - M2: complete. 170 backend tests pass; 13 Chromium pass, 0 skipped. Private image review and manager override inspected at 390px.
 - M3: complete. 176 backend tests pass; 14 Chromium pass, 0 skipped; synthetic 2,000-trajectory backtest executed.
-- M4–M8: not started.
+- M4: complete. 96 BLAST-Lite simulations, 183 backend tests, 15 Chromium journeys passed.
+- M5–M8: not started.
 - M9: optional, not started.
 
 ## Baseline
@@ -63,3 +64,19 @@ Decisions taken without asking:
 - Plotting uses Matplotlib only in the offline script; API requirement files remain unchanged. Synthetic backtest omits invalid physical source observations through the original eligibility rules and records omission counts.
 
 Next concrete milestone: M4. Inspect the installed BLAST-Lite 1.1.3 API in a separate Python 3.12 environment; build attributable climate inputs and an actually simulated cohort artifact. No placeholder cohort health numbers may be supplied.
+
+## M4 checkpoint
+
+Built attributable, hash-checked 2025 hourly climate inputs and two upstream duty profiles, a 96-simulation BLAST-Lite builder, a 185,987-byte runtime artifact, pure-Python lookup and staff-only cohort cards including cold-start context. Unknown chemistry is explicitly unverified; unknown pack age yields no numbers. Sales, buyer reports, deterministic assessment and appraisal remain separate.
+
+Executed the new cohort-based synthetic backtest (2,000 trajectories); retained original parametric JSON/figure. Shadow 80% truth coverage is 73.10%, nominal 95% is 88.07% on this generator. Both undercover; no promotion. See RESULTS.md and saved JSON.
+
+Checks: 183 backend tests, 15 Chromium journeys, no browser skips; Ruff/format, Prettier, TypeScript and production build passed. Desktop/mobile cohort and updated figure inspected. See m4-checks.json.
+
+Decisions taken without asking:
+- Isolate BLAST in Python 3.12 `.venv-ml`; public PyPI worked after the configured mirror failed. Pin setuptools for h5pyd's distutils compatibility. Actual offline dependency versions/notices are in cohort-environment.json.
+- Use explicit 365-day interpolation instead of the installed helper's 360-day resampling; avoid sample-index-based distribution interpolation. Record achieved rather than merely targeted EFC.
+- Use spread across two duty scenarios, explicitly not calibrated population percentiles. Store raw extrema and monotone-envelope adjustments. All model mappings stay unverified generic proxies.
+- Preserve the earlier synthetic backtest as backtest-parametric.json/png; current backtest.json identifies BLAST scenario truth.
+
+Next: M5 detector converters, training/export/evaluation tools and optional runtime integration. No detector weights or team-labelled EV-lamp data are available; trained performance must stay Not yet evaluated.

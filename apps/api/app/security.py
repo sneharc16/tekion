@@ -50,6 +50,8 @@ def staff_summary(payload, role):
     if role == "technician":
         if "shadow" in payload:
             out["shadow"] = payload["shadow"]
+        if "cohort" in payload:
+            out["cohort"] = payload["cohort"]
         out["readings"] = payload.get("readings", [])
         out["events"] = payload.get("events", [])
         out["activity"] = payload.get("activity", [])

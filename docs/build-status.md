@@ -1,3 +1,7 @@
+# Current intelligence build — Nov 29, 2026
+
+M0–M4 core slices implemented locally on feature/voltvault-intelligence. Latest: 183 backend tests and 15 Chromium journeys pass, all lint/format/type/build checks pass. M1 scene artifacts, real-photo and Linux/container verification remain pending. M5–M8 are next; no push or deployment. Detailed checkpoint: [ml/PROGRESS.md](ml/PROGRESS.md). Run `./scripts/start.sh`; existing data is preserved.
+
 # VoltVault — upstream update complete
 
 Updated Nov 28, 2026. **This synchronization task is 100% complete; no import/verification work remains.** This is not a percentage claim about production readiness or every requirement in the original brief.
