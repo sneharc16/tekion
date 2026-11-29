@@ -1,3 +1,4 @@
+import { IntegrityReview, type IntegrityResult } from "./IntegrityReview";
 import { EvidenceOverlay, photoHint, type VisionRun } from "./EvidenceOverlay";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -101,6 +102,7 @@ type Reading = {
   reference_basis?: string;
   exclusion_reason?: string;
   amendment_reason?: string;
+  integrity?: IntegrityResult;
 };
 type LifeThreshold = {
   percent: number;
@@ -2263,6 +2265,9 @@ function Detail() {
                         {r.provenance} · {r.state} ·{" "}
                         {r.actor || "Source confirmed"}
                       </small>
+                      {role !== "sales" && (
+                        <IntegrityReview result={r.integrity} />
+                      )}
                       {r.state === "confirmed" && role === "manager" ? (
                         <ExcludeReading
                           id={r.id}
@@ -2523,6 +2528,24 @@ function Capture() {
   );
   const [success, setSuccess] = useState(false);
   const [qualityHint, setQualityHint] = useState("");
+  const [imageReviewReason, setImageReviewReason] = useState("");
+  useEffect(() => setImageReviewReason(""), [upload?.id]);
+  const imageReview = useQuery({
+    queryKey: ["image-integrity", upload?.id, id, f.date, upload?.analysis?.id],
+    queryFn: () =>
+      api<IntegrityResult>(
+        `/attachments/${upload?.id}/integrity?visit_id=${encodeURIComponent(id || "")}&reading_date=${encodeURIComponent(f.date)}`,
+      ),
+    enabled:
+      !!upload?.id &&
+      !!visit.data &&
+      /^\d{4}-\d{2}-\d{2}$/.test(f.date) &&
+      role !== "sales",
+    retry: 1,
+  });
+  const crossVehicleImage = imageReview.data?.flags.some(
+    (f) => f.code === "cross_vehicle_image",
+  );
   function change(k: string, value: string) {
     const n = { ...f, [k]: value };
     setF(n);
@@ -2558,7 +2581,9 @@ function Capture() {
         key + "-confirmation",
         JSON.stringify({ id: d.id, fingerprint }),
       );
-      await api("/capture-drafts/" + d.id + "/confirm", {});
+      await api("/capture-drafts/" + d.id + "/confirm", {
+        override_reason: imageReviewReason || undefined,
+      });
       localStorage.removeItem(key);
       localStorage.removeItem(key + "-attachment");
       localStorage.removeItem(key + "-confirmation");
@@ -2756,6 +2781,39 @@ function Capture() {
                   </p>
                 )}
                 <p className="warning">{upload.message}</p>
+                <IntegrityReview result={imageReview.data} />
+                {imageReview.isFetching && (
+                  <p role="status">Checking image history…</p>
+                )}
+                {imageReview.error && (
+                  <div className="warning">
+                    <p>
+                      Image review could not load. Confirmation will check
+                      again.
+                    </p>
+                    <button type="button" onClick={() => imageReview.refetch()}>
+                      Retry image review
+                    </button>
+                  </div>
+                )}
+                {crossVehicleImage &&
+                  (role === "manager" ? (
+                    <label>
+                      Image review reason
+                      <textarea
+                        minLength={10}
+                        required
+                        value={imageReviewReason}
+                        onChange={(e) => setImageReviewReason(e.target.value)}
+                        placeholder="Explain why this evidence can be used for this vehicle"
+                      />
+                    </label>
+                  ) : (
+                    <p className="warning">
+                      A manager must review the matching image before
+                      confirmation.
+                    </p>
+                  ))}
                 {upload.transcript && (
                   <details>
                     <summary>Review extracted text</summary>

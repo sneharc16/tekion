@@ -636,7 +636,7 @@ def test_extracted_vehicle_mismatch_blocks_confirmation_draft():
             s,
             "attachment",
             attachment,
-            {"id": attachment, "extraction": {"detected_vin": "1G1FY6S08L4100001"}},
+            {"id": attachment, "extraction": {"detected_vin": "1M8GDM9AXKP042788"}},
         )
         s.commit()
     result = draft(attachment=attachment)

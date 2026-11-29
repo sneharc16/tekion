@@ -51,3 +51,11 @@ Reports are sanitized, immutable dealer-issued summaries, normally expiring 90 d
 No fleet curve, NASA/CALCE training, inferred fast charging, lifetime climate history, universal resale premium, universal 70% failure point or exact remaining lifetime is claimed. EPA range is original rated range only. NHTSA recalls are model context only.
 
 The Nov 28 upstream import adds long-horizon crossing scenarios beyond the original brief's 12/24-month scenarios. This is an inherited scope expansion, not a validated remaining-life model. The 80/70 reference levels have no universal retail or warranty meaning. Uncertainty in the trend itself is not calibrated; the displayed crossing interval only propagates the current health bounds. Revisit this feature in the next product discussion.
+
+## Private image integrity review (image-integrity-v1)
+
+Uploads are orientation-normalized and fingerprinted with 64-bit dHash and aHash before RGB JPEG storage. dHash Hamming distance at most 6 (configurable) raises a possible-reuse review when same-dealer evidence belongs to another vehicle, or another test date for the same vehicle. It is not proof of fraud. Hashes can collide on simple or similar images. The confirmation transaction rechecks current references; cross-vehicle reuse requires a manager and a meaningful reason of at least 10 characters. The flags and reason remain on the confirmed record, outside sales summaries and public report allowlists. Same-vehicle, different-date matches are advisory; exact duplicate-test checks continue to apply.
+
+Only EXIF DateTimeOriginal is retained, as camera-local time with an explicitly unknown timezone. GPS, maker notes and serial identifiers are discarded from stored images and metadata. More than one calendar day before the declared test date or more than 30 days after it raises a review signal; missing EXIF is neutral. A valid VIN check digit does not verify a vehicle. A valid detected VIN differing from the record blocks the draft and confirmation; an invalid check digit warns the reviewer rather than asserting a mismatch.
+
+EV-2427 / vision-27 is an additive, clearly synthetic VIN capture example. Its check-digit-valid SYNTH-prefixed VIN and sample label do not represent a manufacturer-assigned identity.

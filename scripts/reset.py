@@ -3,7 +3,14 @@
 import os
 import sys
 from sqlalchemy import text
-from apps.api.app.store import engine, migrate, seed, seed_warranty_examples, seed_metadata
+from apps.api.app.store import (
+    engine,
+    migrate,
+    seed,
+    seed_warranty_examples,
+    seed_metadata,
+    seed_vision_example,
+)
 
 if "--confirm-demo-reset" not in sys.argv or os.getenv("DEMO_MODE", "true") != "true":
     raise SystemExit("Use --confirm-demo-reset with DEMO_MODE=true. This deletes all demo records.")
@@ -14,5 +21,6 @@ with engine.begin() as c:
     c.execute(text("DELETE FROM rate_limits"))
 seed()
 seed_warranty_examples()
+seed_vision_example()
 seed_metadata()
-print("Demo database reset to 26 synthetic vehicles. Upload files are retained.")
+print("Demo database reset to 27 synthetic vehicles. Upload files are retained.")

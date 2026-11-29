@@ -5,7 +5,8 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 ## Milestone status
 - M0: complete. 83 backend tests pass (57 original + 26 golden cases), all baseline frontend/lint/build checks pass, 11 Chromium journeys pass.
 - M1: core capture slice complete; optional scene artifacts/export execution, real-photo calibration and Linux/container acceptance remain pending. 157 backend + 3 vision tests pass; 12 Chromium pass, 0 skipped.
-- M2–M8: not started.
+- M2: complete. 170 backend tests pass; 13 Chromium pass, 0 skipped. Private image review and manager override inspected at 390px.
+- M3–M8: not started.
 - M9: optional, not started.
 
 ## Baseline
@@ -37,3 +38,14 @@ Additional decisions taken without asking:
 - Generated test uploads now live in disposable test storage, leaving the working uploads untouched.
 
 Final M1 synthetic evaluation: 300 images, 240 held-out; health exact match on health-positive held-out images 90.83%; SOC false-health 0/100. See vision-eval.json (includes raw per-image results), m1-checks.json. Blur threshold 35 selected only on calibration rows; quality held-out precision 66.67%, recall 93.33%. Synthetic only. Next: M2 image reuse, private integrity review, capture-time and VIN guards.
+
+## M2 implementation
+Implemented private dHash/aHash metadata and camera timestamp retention; EXIF/GPS stripping; scoped image-history preview; serialized confirmation-time recheck; manager-only reasoned cross-vehicle override; private flags in Capture and evidence records; valid/uncertain VIN handling; additive EV-2427 synthetic VIN example and watermarked QR label. Existing correction flow keeps its positional confirm-call compatibility. Re-uploading identical bytes now preserves previously saved extraction metadata.
+
+Decisions taken without asking:
+- Compare camera dates as local calendar dates and explicitly label the camera timezone unverified; do not fabricate UTC from EXIF without an offset.
+- Keep the new integrity structure separate from the existing public provenance string so sales and buyer allowlists remain unchanged.
+- Refresh image-match checks at confirmation to catch evidence added after the initial draft. A GET preview is advisory; it cannot authorize a later mutation.
+- Update the existing VIN-mismatch test to a check-digit-valid VIN, matching the requested invalid-VIN warning behavior, and update the browser inventory count to 27. Golden JSON remains untouched.
+
+M2 checks: Ruff lint/format, Prettier, TypeScript, production build passed; 170 backend, 13 Chromium. See m2-checks.json. Next concrete task: shared eligibility seam and kalman-v2-shadow, preserving all golden outputs.

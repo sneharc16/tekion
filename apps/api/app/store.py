@@ -352,3 +352,44 @@ def seed_metadata():
                     )
                     put(s, "source", r["id"], source.model_dump())
         s.commit()
+
+
+def seed_vision_example():
+    """Additive synthetic identity; never overwrite existing inventory or working evidence."""
+    from .ml.vin import check_digit
+
+    with Session(engine) as s:
+        serialize_write(s)
+        if get(s, "vehicle", "vision-27"):
+            return
+        template = "SYNTH0000T0000027"
+        vin = template[:8] + check_digit(template) + template[9:]
+        v = {
+            "id": "vision-27",
+            "stock": "EV-2427",
+            "vin": vin,
+            "make": "Chevrolet",
+            "model": "Bolt EV",
+            "year": 2023,
+            "miles": 28500,
+            "pack": "original",
+            "in_service": str(today() - timedelta(days=1000)),
+            "market": "US",
+            "sale_state": "IL",
+            "transfer_verified": False,
+            "warranty_start_verified": False,
+            "scenario": "Synthetic VIN capture",
+            "base": 18000,
+            "included": "no",
+            "revision": 1,
+            "provenance": "Demo fixture",
+            "identification_status": "Synthetic VIN; not manufacturer verified",
+        }
+        put(s, "vehicle", v["id"], v)
+        put(
+            s,
+            "visit",
+            v["id"],
+            {"id": v["id"], "vehicle": v["id"], "ro": "RO-DEMO-VISION", "state": "Inspection open"},
+        )
+        s.commit()

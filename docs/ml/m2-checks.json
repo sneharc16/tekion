@@ -1,0 +1,23 @@
+{
+  "backend_passed": 170,
+  "backend_before_intelligence": 57,
+  "browser": {
+    "startTime": "2026-11-29T03:40:19.148Z",
+    "duration": 52266.018,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "golden_json": "unchanged",
+  "visual_inspection": "390px integrity review; existing overlay 390/768/1440 and axe pass",
+  "notes": [
+    "Initial new browser test used link instead of the existing button role; corrected, all 13 passed.",
+    "Optional vision tests unchanged from M1 (3 passed)."
+  ]
+}

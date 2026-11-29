@@ -15,12 +15,14 @@ from fastapi import FastAPI, Depends, HTTPException, Response, Request, UploadFi
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
-from PIL import Image
+from PIL import Image, ImageOps
 import qrcode
 from .store import engine, migrate, seed, put, get, all_records, now, today
 from .domain import assess, appraisal, remaining_life, POLICY
 from .warranty import coverage, RULES, US_STATES
-from .store import seed_warranty_examples, seed_metadata
+from .store import seed_warranty_examples, seed_metadata, seed_vision_example
+from .ml import integrity
+from .ml.vin import valid as valid_vin
 from .store import serialize_write, consume_public_request
 from sqlalchemy.exc import OperationalError
 from .security import staff_summary
@@ -32,6 +34,7 @@ from sqlalchemy import text
 migrate()
 seed()
 seed_warranty_examples()
+seed_vision_example()
 seed_metadata()
 app = FastAPI(title="Battery Timeline", version="0.1.0")
 
@@ -326,6 +329,26 @@ class Reading(BaseModel):
     attachment: str | None = None
 
 
+def integrity_for(s, a, attachment, draft):
+    result = integrity.review(
+        attachment,
+        draft,
+        all_records(s, "draft", a["dealer"]) + all_records(s, "reading", a["dealer"]),
+        {r["id"]: r for r in all_records(s, "attachment", a["dealer"])},
+        {v["id"]: v for v in all_records(s, "vehicle", a["dealer"])},
+        attachment["id"],
+    )
+    vin = attachment.get("extraction", {}).get("detected_vin")
+    if vin and not valid_vin(vin):
+        result["flags"].append(
+            {
+                "code": "uncertain_vin",
+                "message": "VIN read is uncertain; verify against the vehicle",
+            }
+        )
+    return result
+
+
 @app.post("/api/service-visits/{id}/capture-drafts")
 def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
     permit(a, ["manager", "technician"])
@@ -345,7 +368,7 @@ def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
         if not attachment:
             fail("attachment", "Attachment not found", 404)
         extracted_vin = attachment.get("extraction", {}).get("detected_vin")
-        if extracted_vin and extracted_vin != v["vin"]:
+        if valid_vin(extracted_vin) and extracted_vin != v["vin"]:
             fail(
                 "vehicle_mismatch",
                 "The image identifies another VIN. Review the source before confirming.",
@@ -358,13 +381,24 @@ def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
         state="draft",
         origin="intake" if visit.get("kind") == "intake" else "service",
     )
+    if b.attachment:
+        d["integrity"] = integrity_for(s, a, attachment, d)
     put(s, "draft", d["id"], d, a["dealer"])
+    audit(s, a, v["id"], "Capture draft saved; no reading confirmed")
     return d
 
 
+class ConfirmReview(BaseModel):
+    override_reason: str | None = Field(default=None, min_length=10, max_length=1000)
+
+
 @app.post("/api/capture-drafts/{id}/confirm")
-def confirm(id: str, a=Depends(actor), s=Depends(db)):
+def confirm(id: str, a=Depends(actor), s=Depends(db), b: ConfirmReview | None = None):
     permit(a, ["manager", "technician"])
+    if b and b.override_reason:
+        permit(a, ["manager"])
+        if len(b.override_reason.strip()) < 10:
+            fail("review_reason", "Provide a meaningful review reason of at least 10 characters")
     d = get(s, "draft", id, a["dealer"])
     if not d:
         fail("not_found", "Draft not found", 404)
@@ -384,6 +418,30 @@ def confirm(id: str, a=Depends(actor), s=Depends(db)):
     v = vehicle(s, d["vehicle"], a)
     if d["pack"] != v["pack"]:
         fail("stale_pack", "The active pack changed. Review this draft before confirming.", 409)
+    if d.get("attachment"):
+        attachment = get(s, "attachment", d["attachment"], a["dealer"])
+        if not attachment:
+            fail("attachment", "Attachment not found", 404)
+        vin = attachment.get("extraction", {}).get("detected_vin")
+        if valid_vin(vin) and vin != v["vin"]:
+            fail(
+                "vehicle_mismatch",
+                "The image identifies another VIN. Review the source before confirming.",
+            )
+        d["integrity"] = integrity_for(s, a, attachment, d)
+        cross_vehicle = any(f["code"] == "cross_vehicle_image" for f in d["integrity"]["flags"])
+        if cross_vehicle and not (b and b.override_reason):
+            fail(
+                "possible_reused_image",
+                "This image closely matches another vehicle's evidence. A manager must review it and record a reason before proceeding.",
+                409,
+            )
+        if cross_vehicle:
+            d["integrity"]["manager_override"] = {
+                "reason": b.override_reason.strip(),
+                "actor": a["role"],
+                "at": now(),
+            }
     miles = d["odometer"] * (0.621371192237334 if d["unit"] == "km" else 1)
     rs = readings(s, v["id"], a)
     for r in rs:
@@ -460,6 +518,13 @@ def confirm(id: str, a=Depends(actor), s=Depends(db)):
         if origin == "intake"
         else "Reading confirmed; assessment completed",
     )
+    if d.get("integrity", {}).get("manager_override"):
+        audit(
+            s,
+            a,
+            v["id"],
+            "Image reuse review overridden by manager; reason preserved on reading " + id,
+        )
     return {"reading": r, "assessment": h, "status": "completed"}
 
 
@@ -475,14 +540,19 @@ async def upload(file: UploadFile = File(...), a=Depends(actor), s=Depends(db)):
         im = Image.open(io.BytesIO(content))
         if im.format not in ("PNG", "JPEG", "WEBP") or im.width * im.height > 20000000:
             raise ValueError()
-        im = im.convert("RGB")
+        captured_at = integrity.capture_time(im)
+        hashes = integrity.fingerprints(im)
+        im = ImageOps.exif_transpose(im).convert("RGB")
     except Exception:
         fail("image", "Upload a readable PNG, JPEG or WebP image")
     id = hashlib.sha256(content).hexdigest()
     images.save(id, im)
     from .adapters.vision import configured
 
-    put(s, "attachment", id, {"id": id, "created_at": now()}, a["dealer"])
+    saved = get(s, "attachment", id, a["dealer"]) or {"id": id, "created_at": now()}
+    saved.update(**hashes, captured_at=captured_at)
+    put(s, "attachment", id, saved, a["dealer"])
+    audit(s, a, id, "Image uploaded; private integrity metadata recorded")
     return {
         "id": id,
         "url": f"/api/attachments/{id}",
@@ -491,6 +561,20 @@ async def upload(file: UploadFile = File(...), a=Depends(actor), s=Depends(db)):
         if configured()
         else "Image stored. Automatic extraction is not configured. Review the image and enter confirmed fields manually.",
     }
+
+
+@app.get("/api/attachments/{id}/integrity")
+def attachment_integrity(
+    id: str, visit_id: str, reading_date: date, a=Depends(actor), s=Depends(db)
+):
+    permit(a, ["manager", "technician"])
+    attachment = get(s, "attachment", id, a["dealer"])
+    visit = LocalDMSAdapter(s, a["dealer"]).service_visit(visit_id)
+    if not attachment or not visit:
+        fail("not_found", "Evidence or service visit not found", 404)
+    return integrity_for(
+        s, a, attachment, {"vehicle": visit["vehicle"], "date": reading_date.isoformat()}
+    )
 
 
 @app.get("/api/attachments/{id}")
