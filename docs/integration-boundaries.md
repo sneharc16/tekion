@@ -12,9 +12,15 @@ Adapters use per-request timeouts, two bounded attempts, validated JSON, closed 
 
 `python -m scripts.smoke_public` runs in a temporary database. `docs/public-smoke.json` records actual successful reads, eight EPA options, a full-record consistency probe, and simulated outage fallback preserving those live payloads. Its partial documentation VIN is not an inventory verification. No application vehicle is modified by this probe.
 
-## Extraction
+## Extraction and intelligence
 
-Apple Vision is compiled from `scripts/native/vision.swift`, invoked locally only on explicit extraction, and tested against labeled synthetic health/SOC screens. Tesseract is an optional alternative and was not executed in this session. Both use fixed subprocess argument arrays and a bounded timeout. Images/text are untrusted data. Explicit health labels produce editable candidates; ambiguous values stay unconfirmed. Detected-VIN mismatch prevents association. No image is sent to an external AI provider and no paid credential is needed.
+The main API calls a team-owned vision service with an HMAC over the exact multipart body and timestamp; the service rejects invalid signatures, stale requests and oversized images. It runs local RapidOCR/ONNX, OpenCV quality and barcode decoding. No external AI API or LLM receives images or text. Local inprocess, Apple Vision and Tesseract are fallback providers; unavailable inference returns manual review, never fixture extraction. Remote inference is disabled in fixture mode.
+
+`/api/attachments/{id}/analyze` stores a scoped run; `/extract` retains its legacy response. Shared rules reclassify OCR text at the API boundary. Source labels, image content and CSV cells are data, never instructions. Analysis never confirms a reading. Detector/scene tasks report missing models until actual reviewed artifacts exist. See [service protocol and hosting](../apps/vision/README.md).
+
+Kalman inference and cohort lookup are pure Python in the main API. BLAST-Lite, weather inputs and synthetic backtests run offline; runtime reads small versioned artifacts. They never modify deterministic estimates or pricing. Climate is an explicit scenario proxy, not inferred lifetime history. No model training uses private customer data in this build.
+
+The staff ledger merges saved evaluation summaries with bounded provider availability. A successful local benchmark is distinct from a healthy hosted provider. Assist snapshots retain the proposal reviewed by the person, even if a later analysis produces another proposal. Sales and public report schemas strip this context. Public readings disclose only manual/photo-reviewed/log-reviewed capture labels; legacy records may omit a label.
 
 ## Access and publication
 

@@ -31,3 +31,12 @@ The nominal 95% shadow band undercovers on this synthetic generator. These numbe
 | kalman-v2 95% | 88.07% | 6.65 | 1.84 |
 
 Both nominal shadow bands undercover. Do not promote them to pricing or reports. Real-dealer coverage, scene classification and trained detector metrics remain **Not yet evaluated**.
+
+## M5–M8 workflow acceptance
+
+- M5: 190 backend, 4 local vision, 15 browser checks ([JSON](m5-checks.json)). Detector precision/recall/mileage accuracy and raw TRODO conversion: **Not yet evaluated / pending data inspection**. Synthetic metric-unit tests are not detector performance.
+- M6: 203 backend, 16 browser checks ([JSON](m6-checks.json)). Vendor scan-export interoperability: **Not yet evaluated**; fixtures are synthetic CSV.
+- M7: 208 backend, 17 browser checks ([JSON](m7-checks.json)). Manual PDF: two pages, snapshot values/capture/QR verified ([JSON](manual-report-verification.json)). Scan-history PDF: three pages, five readings/one capture label verified ([JSON](scan-report-verification.json)). These URLs refer to disposable test servers.
+- M8: 208 backend, 4 local vision and 17 browser checks, zero browser skips ([JSON](m8-checks.json)). The Intelligence section was inspected at 390/768/1440 px; scoped axe scans passed after a contrast correction. No new accuracy benchmark was run in M8.
+
+Still **Not yet evaluated**: real-photo OCR/scene/quality, real-dealer or optional lab-cell calibration, trained odometer/lamp performance, target Linux container, hosted inference latency and physical-phone acceptance. Scene encoder/text artifacts are pending. All synthetic measurements above remain explicitly synthetic; counts of simulations or passing software tests are not scientific validation.

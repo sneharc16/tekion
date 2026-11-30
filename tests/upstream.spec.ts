@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { signIn } from "./helpers";
 
 test("VoltVault landing, role dashboards and acquisition baseline remain connected", async ({
@@ -12,6 +13,35 @@ test("VoltVault landing, role dashboards and acquisition baseline remain connect
     page.getByText("VoltVault by Tekion", { exact: true }),
   ).toHaveCount(0);
   await page.screenshot({ path: "docs/voltvault-landing-desktop.png" });
+  const intelligence = page.locator("#intelligence");
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 960 });
+    await intelligence.scrollIntoViewIfNeeded();
+    await expect(
+      intelligence.getByRole("heading", {
+        name: "AI proposes. Evidence decides. A person confirms.",
+      }),
+    ).toBeVisible();
+    await expect(intelligence.getByRole("article")).toHaveCount(3);
+    await expect(
+      intelligence.getByText(
+        "Staff context only. Never used for pricing or buyer reports.",
+      ),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+    const accessibility = await new AxeBuilder({ page })
+      .include("#intelligence")
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+    await intelligence.screenshot({
+      path: `docs/ml/intelligence-${width}.png`,
+    });
+  }
   await signIn(page, "technician");
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 960 });

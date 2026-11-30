@@ -4,7 +4,7 @@ Independent Tek-Qubit hackathon concept: a battery history that service writes a
 
 ## Delivered
 
-- VoltVault forest/cream staff workspace with 26 synthetic vehicles, actionable filters/search, evidence context, role-specific screens and desktop/mobile capture. The Nov 28 upstream version adds a dark sidebar, landing page, role dashboards, health gauges and acquisition-intake capture. Mobile bottom navigation and manual/photo input remain.
+- VoltVault forest/cream staff workspace with 27 synthetic vehicles, actionable filters/search, evidence context, role-specific screens and desktop/mobile capture. The Nov 28 upstream version adds a dark sidebar, landing page, role dashboards, health gauges and acquisition-intake capture. Mobile bottom navigation and manual/photo input remain.
 - Python/FastAPI backend, SQLAlchemy persistence, explicit migrations, durable uploads, deterministic seed/reset and optional PostgreSQL. Backend calculations are authoritative.
 - Server-validated local demo sessions, dealer-scoped authorization, private attachments, expiring sessions and capture recovery after sign-in. No production identity provider is implied.
 - Manual capture and actual local macOS Vision OCR; configured Tesseract alternative. Extracted proposals remain editable drafts. SOC, dates, units, odometer, VIN mismatch, duplicate evidence, pack identity and method/reference are checked.
@@ -30,3 +30,11 @@ Records use explicitly migrated dealer-scoped JSON aggregates and typed contract
 ## Nov 28 upstream scope changes
 
 Imported the VoltVault landing page and role dashboards, acquisition baseline versus service-history distinction, and long-horizon capacity-reference crossing scenarios. The dashboard and long-horizon scenarios expand the earlier focused-queue brief; their product suitability is a follow-up discussion. Illustrative 80/70 levels are not warranty promises. The root Vercel config proxies to an existing separate backend; deployment and production durability are not verified by this local import.
+
+## Intelligence build — Nov 30, 2026
+
+Delivered: team-hostable OCR service and local inprocess inference; geometric photo-field overlay and manual fallback; scoped image/VIN/camera-date integrity; private Bayesian shadow comparison; executed BLAST-Lite scenario artifact and cold-start context; CSV proposals; model ledger and assist audit; capture-method-only buyer disclosure. The original interval, pricing, life and report semantics remain guarded by 26 golden vehicle cases.
+
+Prepared but pending: scene encoder/text artifact export and fixed-taxonomy evaluation; real odometer/lamp datasets, training, ONNX export parity and held-out detector evaluation; raw TRODO annotation inspection; Linux/container run and hosted service deployment. These are not working trained detector claims. See [Intelligence acceptance](prd-addendum-intelligence.md).
+
+M9 voice, range illustration, underbody detection and EVBattery research are not implemented. No additional buyer ML exposure is approved. Cold-start modeled context is staff-only and configurable; empty health evidence remains empty.

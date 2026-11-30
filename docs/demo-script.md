@@ -1,24 +1,31 @@
-# Four-minute demo
+# Five-minute Intelligence demonstration
 
-Start the app and sign in as manager. All inventory is synthetic; assessment clock is Nov 16, 2026.
+**AI proposes. Evidence decides. A person confirms.** All inventory and sample screens are synthetic. Present as an independent Tek-Qubit concept, not a Tekion integration or independent certification.
 
-0:00–0:40 — Queue: show actionable filters, stock search and evidence labels. Open EV-2401 through All vehicles or `/vehicles/1`. Explain health versus charge.
+## Before presenting
 
-0:40–1:35 — Add reading. Select battery health, enter 91%, Nov 16, 2026, 28,500 mi and OEM diagnostic tool. Confirm. Open updated appraisal; see the new reading and recalculated interval. For a repeated demo, use an isolated demo database or the documented reset after preserving needed records. Do not alter a value merely to bypass duplicate prevention.
+Run `./scripts/start.sh`, use the fixed Nov 16, 2026 demo clock and prepare local inprocess OCR per README. Local boxes require RapidOCR; native text-only fallback gives fields without invented boxes. For a team-hosted service, wake it and verify `/healthz` plus one application upload. Real scene/detector models are not installed in this build. Use a fresh disposable demo database for a repeated performance; do not reset or delete working records. Review [handoff](ml/HANDOFF.md) first.
 
-1:35–2:20 — Inspect Why this estimate and policy assumptions. Accept appraisal. The saved decision is immutable. An override requires a reason and manager permission.
+Samples: `data/seed/sample-charge.png`, `sample-health.png`, `sample-vin.png`, `logs/health-session.csv`. Sample health is 92%, Nov 16, 2026, 28,500 mi; check vehicle EV-2401's current reading history before use. Repeated confirmation of the same test is deliberately rejected. Do not change dates/values solely to defeat that guard.
 
-2:20–2:50 — Show cold start `/vehicles/2` and conflict `/vehicles/3`. No readings means no estimate. A conflicting high value requires evidence review, not an automatic premium. `/vehicles/4` separates old and replacement packs.
+## Storyboard
 
-2:50–4:00 — Return to vehicle 1. Preview and publish report. Open public page, inspect masked VIN and absent internal prices. Download PDF. Explain that QR points to this exact immutable version. Revoke through Reports to demonstrate the unavailable status. Localhost QR is not accessible from another phone.
+**0:00–0:40 — The problem and the charge trap.** Sign in as technician, open EV-2401 and Add reading. Upload `sample-charge.png`, choose **Extract with configured OCR**. Show the amber **Charge, not health** field and text alternative. Charge is energy available now; health is remaining usable capacity relative to a reference. No reading was created.
 
-Optional negative case: select State of charge with 80%; confirmation rejects it. Upload a real test image for manual review; OCR operates when the native macOS adapter is built or TESSERACT_BIN is configured.
+**0:40–1:35 — One photo, reviewed evidence.** Upload `sample-health.png`, extract, point to actual OCR boxes over health/date/mileage and use each value. Confirm source, method, reference and pack in the editable form. Choose **Confirm and add to Timeline**, then **Open updated appraisal**. Show the new point and the separate last observation/estimated interval. The deterministic assessment changes only after confirmation and survives refresh.
 
-## Additional verified paths
+**1:35–2:15 — Reused evidence is visible.** On another vehicle, upload that same health sample. Match context identifies the other stock/date. A technician cannot override cross-vehicle reuse. Sign in as manager to show the required reason, then leave this deliberate misuse unconfirmed; do not add a false demo reading merely to exercise the override. Manager override behavior is covered by automated tests.
 
-- Technician sign-in → upload `data/seed/sample-charge.png` → Extract → ambiguous charge rejected as health. Upload `sample-health.png` → actual local OCR proposes health/date/odometer → review before confirmation. Enable native OCR with `./scripts/build-ocr.sh` on macOS or configure Tesseract first.
-- Manager → Sources & settings → save new policy version. Existing accepted decisions retain the old version.
-- EV-2425 → Warranty shows documented demo headroom of 500 miles and a separate day count; EV-2426 shows missing eligibility. Manufacturer terms are reviewed; VIN-specific eligibility remains synthetic demo evidence.
-- Manager → an evidence record → Correct → original remains superseded. Publish a new report version to include the change; prior reports stay fixed.
-- Sales sign-in → summaries/reports only. Private prices, override reasons and attachment access are unavailable on the server.
-- Browser QA uses disposable ports 8001/5175. Its generated PDF/QR artifacts are test artifacts; create a report in the working app for the jury demonstration.
+**2:15–3:15 — Know what is measured and what is modeled.** Return to the original vehicle as manager. Compare the decision interval with **Shadow model · not used for pricing or reports**; show 80/95% bands, conditional probability and uncertainty. Show cohort context and its unverified chemistry/assumed-climate wording. Geotab is a separate published fleet aggregate. Briefly contrast cold start `/vehicles/2` and conflict `/vehicles/3`: no reading is not a bad battery; a surprising value needs review. Pack replacement `/vehicles/4` splits history.
+
+**3:15–3:45 — Inspect the ledger.** Open Sources & settings → Models. Show actual synthetic evaluation labels and missing scene/detector models. Explain that saved synthetic OCR results include SOC false-health 0/100, while real-photo performance remains Not yet evaluated. Show actual assist counts, which depend on what was done in this database; do not promise a fixed acceptance percentage.
+
+**3:45–5:00 — Complete the handoff.** Return to the original vehicle, review the dealer policy and base-value battery-inclusion status, accept the appraisal through the existing manager action, preview and publish the report. Open the public version and download its PDF. The reading says **Photo, reviewed by staff**; model scores, internal flags and prices are absent. QR resolves this exact version. New evidence requires a new report; a revoked version shows its status. A localhost QR opens only on this computer; use the team's reachable configured PUBLIC_BASE_URL for a phone demo.
+
+## Alternate evidence input
+
+Capture → Import scan-tool log → select `logs/health-session.csv` → review stable SOH, units and energy caveats → Use as draft values → normal editable confirmation. The scan-log browser journey publishes and verifies **Scan-tool log, reviewed by staff**. An energy illustration is never converted to health without a reviewed capacity denominator.
+
+## Recovery and limits
+
+If extraction is unavailable, retain the image and demonstrate manual entry with that status visible. Do not label fixtures live inference. Do not retry by inventing fields when date/odometer/VIN checks fail. Dealer-specific history may differ from a fresh seed; inspect the actual warning and choose a legitimate unused test. No live external booking, messaging, automatic price change or deployment occurs in this demonstration.

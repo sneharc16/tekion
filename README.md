@@ -19,7 +19,7 @@ npm ci
 
 Open **http://localhost:5173** and choose a seeded manager, technician or sales session. The backend validates the selected role. API documentation: http://localhost:8000/docs.
 
-SQLite records persist in `data/battery.db`; server-managed images persist in `data/uploads`. Migrations preserve existing records. The 26-vehicle synthetic inventory is deterministic, with two additive warranty examples. No destructive reset occurs on startup.
+SQLite records persist in `data/battery.db`; server-managed images persist in `data/uploads`. Migrations preserve existing records. The 27-vehicle synthetic inventory includes two additive warranty examples and one watermarked VIN-capture scenario. No destructive reset occurs on startup.
 
 `scripts/start.sh` loads the shell-compatible local `.env` automatically. Existing exported variables can also configure direct API startup. To use the example:
 
@@ -30,23 +30,38 @@ cp .env.example .env
 
 The demo clock defaults to Nov 16, 2026. Change `ASSESSMENT_DATE` before creating fresh demo records. Normal mode uses the actual date. `DEMO_MODE=false` disables the local demo login; production authentication is outside this hackathon build.
 
-## Photo capture
+## VoltVault Intelligence
 
-Manual entry always works. To enable real local OCR on macOS:
+**AI proposes. Evidence decides. A person confirms.** Photo fields, scan-log candidates and integrity flags feed the existing human review flow. The decision method remains `interval-v1`. Bayesian shadow estimates and physics scenarios are private context, never price inputs or buyer report values.
+
+- Photo overlay with explicit field use, health/charge separation, editable review and persistent provenance.
+- Reused-image, camera-date and VIN checks; cross-vehicle image reuse requires a manager's reason.
+- Bounded CSV scan-log import, with manual mapping and no automatic confirmation.
+- Staff model ledger, saved synthetic evaluations, manager assist counts and buyer-safe capture labels.
+
+See [current acceptance and gaps](docs/prd-addendum-intelligence.md), [executed results](docs/ml/RESULTS.md), [five-minute demo](docs/demo-script.md) and [deployment handoff](docs/ml/HANDOFF.md). M1 scene artifacts and M5 trained detectors are **not installed**. Real-photo/dealer calibration and Linux/container acceptance remain pending. No new hosted version has been deployed by this build.
+
+### Photo capture
+
+Manual entry always works. For local CPU OCR on Linux/macOS, install the separate service dependencies into the local development environment, then prepare the bundled hash-checked weights:
 
 ```sh
-./scripts/build-ocr.sh
+.venv/bin/pip install -r apps/vision/requirements.txt
+.venv/bin/python scripts/ml/prepare_ocr.py
 ```
 
-This compiles the included Apple Vision adapter using the installed Swift toolchain. On other systems, install Tesseract and set `TESSERACT_BIN=/absolute/path/to/tesseract`. No API key is required. The browser explicitly requests extraction and a human must confirm the result. Unsupported/unavailable OCR preserves the image for manual review.
+Set `VISION_PROVIDER=inprocess` in local `.env` and restart `./scripts/start.sh`. These heavy packages are intentionally absent from the main API's deploy requirements. No paid credential is needed. For hosted inference, run the separate [vision service](apps/vision/README.md); the browser never contacts it directly.
 
-Labeled synthetic examples: `data/seed/sample-health.png` and `data/seed/sample-charge.png`. These are sample diagnostic screens, not OEM certificates. The health example extracts 92%; the charge example stays ambiguous. Actual macOS OCR execution and both cases were verified in browser tests.
+`auto` tries the configured team service, local inprocess OCR, native Apple Vision, Tesseract, then unavailable. Explicit providers do not silently switch. `DATA_MODE=fixture` disables remote calls even if a service URL exists. Manual review remains usable with every provider unavailable. Local macOS alternative: `./scripts/build-ocr.sh`; Tesseract alternative: set `TESSERACT_BIN` to its installed absolute path.
+
+`data/seed/sample-health.png` and `sample-charge.png` are visibly synthetic diagnostic examples. Health proposes 92%; charge stays ambiguous. Fields remain proposals until a person confirms. CPU inference was executed locally; container deployment and real-camera accuracy have not been evaluated.
 
 ## Verification
 
 ```sh
 .venv/bin/pip install -r apps/api/requirements-dev.txt
-.venv/bin/ruff check apps/api scripts
+.venv/bin/ruff check apps/api scripts apps/vision ml
+.venv/bin/ruff format --check apps/api scripts apps/vision ml
 npm run format:check
 npm run typecheck
 .venv/bin/python -m pytest apps/api/tests -q
@@ -71,7 +86,7 @@ Explicit development reset (stop the working backend first):
 .venv/bin/python -m scripts.reset --confirm-demo-reset
 ```
 
-This deletes demo records/tokens and reseeds 26 vehicles. Image files are retained.
+This deletes demo records/tokens and reseeds demo vehicles. Do not run it to install the Intelligence update. Image files are retained.
 
 ## Public data and reports
 

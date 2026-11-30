@@ -122,7 +122,7 @@ def evaluate(provider, dataset):
         "quality_thresholds": QUALITY,
         "quality_calibration_candidates": calibration,
         "quality_test": quality_scores(test, QUALITY["blur_min"]),
-        "threshold_note": "Provisional 60 Laplacian-variance threshold; calibration candidates and held-out results recorded. Saturation can flag white report backgrounds; messages are advisory, not rejection. Real-photo calibration pending.",
+        "threshold_note": f"Laplacian-variance threshold {QUALITY['blur_min']}; calibration candidates and held-out results recorded. Saturation can flag white report backgrounds; messages are advisory, not rejection. Real-photo calibration pending.",
         "latency_seconds": {
             "p50": statistics.median(times),
             "p95": times[min(len(times) - 1, int(0.95 * len(times)))],

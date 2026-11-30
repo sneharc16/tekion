@@ -3742,7 +3742,7 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       num: "04",
       icon: QrCode,
       title: "Report",
-      desc: "Hand the buyer verifiable proof",
+      desc: "Share a dealer-issued evidence summary",
     },
   ];
   const THEME = [
@@ -3921,6 +3921,59 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
             </React.Fragment>
           ))}
         </div>
+      </section>
+
+      <section
+        id="intelligence"
+        className="lp-section lp-section-cream"
+        aria-labelledby="intelligence-title"
+      >
+        <div className="lp-section-head">
+          <span className="kicker">VoltVault Intelligence</span>
+          <h2 id="intelligence-title" className="lp-h2">
+            AI proposes. Evidence decides. A person confirms.
+          </h2>
+          <p className="lp-sub">
+            Practical assistance for the service lane, with the original
+            evidence always in view.
+          </p>
+        </div>
+        <div className="lp-intelligence-grid">
+          <article>
+            <Camera size={25} aria-hidden="true" />
+            <h3>VoltLens capture</h3>
+            <p>
+              Turn a photo into editable fields. Review health, charge, date and
+              mileage against the image before confirming.
+            </p>
+            <small>Configured OCR required. Manual entry always works.</small>
+          </article>
+          <article>
+            <ShieldCheck size={25} aria-hidden="true" />
+            <h3>Evidence integrity</h3>
+            <p>
+              Check charge-versus-health labels, VINs and reused images. Keep
+              flags beside the evidence for staff review.
+            </p>
+            <small>A flag asks for review; it does not prove fraud.</small>
+          </article>
+          <article>
+            <TrendingUp size={25} aria-hidden="true" />
+            <h3>Shadow estimator &amp; cohort context</h3>
+            <p>
+              Compare a Bayesian shadow estimate with the decision interval and
+              illustrative pack scenarios.
+            </p>
+            <small>
+              Staff context only. Never used for pricing or buyer reports.
+            </small>
+          </article>
+        </div>
+        <p className="lp-intelligence-note">
+          Evaluated on synthetic examples. Real-photo and real-dealer validation
+          remain pending. Scene and cluster detector models are not installed in
+          this build.
+        </p>
       </section>
 
       {/* ---- Theme: visual grid with real images ---- */}

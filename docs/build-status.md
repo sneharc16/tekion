@@ -1,18 +1,24 @@
-# Intelligence update: M7 checkpoint — Nov 30, 2026
+# Current build — Intelligence M8, Nov 30, 2026
 
-208 backend tests and 17 Chromium journeys pass; both manual and scan-log PDFs match their immutable snapshots and QR links. Model ledger, private assist provenance/counters and buyer capture disclosure implemented. M8 docs/demo/landing remains. M1 scene/export/real-photo/container and M5 real training/evaluation remain explicitly pending. Full continuation: docs/ml/PROGRESS.md.
+The capture → confirmed Timeline → appraisal → privacy-safe report workflow is runnable. Intelligence adds actual CPU OCR/overlay, integrity review, private shadow/cohort context, scan-log proposals, a model ledger and capture-method disclosure. Local branch: `feature/voltvault-intelligence`; no push or deployment.
 
-# Intelligence update: M6 checkpoint
+**Status:** seven required milestones implemented (M0, M2, M3, M4, M6, M7, M8); M1 and M5 partial. Scene artifacts, real-photo/container acceptance and detector datasets/training/evaluation remain. Optional M9 is not started. This is not a percentage claim of production or scientific readiness.
 
-Core capture, integrity, shadow, cohort and CSV workflows are implemented; detector tooling is prepared with training pending. 203 backend tests / 16 Chromium journeys pass, with focused scan-tab recovery verified after visual correction. Next: M7 ledger/provenance/buyer disclosure, then M8 final docs/demo. See docs/ml/PROGRESS.md for unresolved model/data acceptance.
+**Checks:** 208 backend tests (original baseline 57), 4 vision tests, 17 Chromium journeys with no skips. Lint/format/type/build checks and responsive review are recorded in [M8 results](ml/m8-checks.json). M7 web/PDF snapshot and exact-version QR checks remain unchanged. Shadow intervals undercover in synthetic tests and remain private context.
 
-# Intelligence update: M5 checkpoint
+Run `./scripts/start.sh`; open http://localhost:5173. Working records/uploads are preserved. Configure optional OCR using README; manual entry needs no model or paid key.
 
-M0–M4 core work and M5 detector tooling/integration are committed locally. Latest: 190 backend + 4 vision tests and 15 Chromium journeys pass; lint/format/type/build pass. Detector training, raw TRODO conversion, M1 scene artifacts and real-photo/container acceptance remain pending. Next: M6 scan-log import, then M7 ledger/provenance and M8 final handoff. See docs/ml/PROGRESS.md.
+- [As-built Intelligence PRD addendum](prd-addendum-intelligence.md)
+- [Exact continuation and model/data gaps](ml/PROGRESS.md)
+- [Local/deployment/team commands](ml/HANDOFF.md)
+- [Measured results and limitations](ml/RESULTS.md)
+- [Five-minute demo](demo-script.md)
 
-# Current intelligence build — Nov 29, 2026
+Next concrete task: pending scene export/parity; then team-photo evaluation and licensed detector training. The existing Word/PDF PRD documents the pre-Intelligence baseline; read the addendum alongside it.
 
-M0–M4 core slices implemented locally on feature/voltvault-intelligence. Latest: 183 backend tests and 15 Chromium journeys pass, all lint/format/type/build checks pass. M1 scene artifacts, real-photo and Linux/container verification remain pending. M5–M8 are next; no push or deployment. Detailed checkpoint: [ml/PROGRESS.md](ml/PROGRESS.md). Run `./scripts/start.sh`; existing data is preserved.
+---
+
+# Historical checkpoints (not current completion claims)
 
 # VoltVault — upstream update complete
 

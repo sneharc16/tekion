@@ -122,3 +122,23 @@ Decisions taken without asking:
 - Keep ledger access staff-only and assist counters manager-only. Reports receive capture labels, never provider/version/scores or private logs.
 
 Next: M8 documentation, product/PRD addendum, five-minute demonstration and landing-page capability disclosure.
+
+## M8 checkpoint — Nov 30, 2026
+
+Added the three-capability Intelligence landing section, as-built PRD addendum with test traceability, current scope/integration documentation, five-minute demo, pitch one-pager, VoltLens/integrity model card and exact local/host/model preparation handoff. Corrected the evaluation script's threshold-description text to use its actual configured value; existing measured JSON was not rewritten.
+
+Checks: 208 backend, 4 local vision and 17 Chromium journeys, zero skips. New section inspected at 390/768/1440; fixed the low-contrast small kicker identified by axe and reran the complete browser suite. See m8-checks.json. M7 PDF checks remain applicable: no report-rendering change in this milestone.
+
+Decisions taken without asking:
+- Describe scene export as required pending work, correcting the abbreviated continuation index's misleading optional wording. Do not pretend installed scene inference or real detector performance.
+- Omit landing-page metrics instead of hardcoding figures; staff ledger and documentation link actual saved outputs.
+- Preserve historical QA artifacts and working data rather than committing incidental regenerated screenshots/PDF tokens from disposable tests.
+- Publish only the instructed PRD addendum; the historical Word/PDF PRD remains unchanged and is not relabelled as current Intelligence documentation.
+
+Current status: M0/M2/M3/M4/M6/M7/M8 implemented. M1 core implemented with scene/export/real-photo/Linux-container acceptance pending. M5 tooling/runtime integration implemented; raw TRODO inspection, datasets/GPU training/export/real evaluation pending. M9 optional not started. No push/deployment or working-data reset performed.
+
+Next concrete work: complete licensed scene artifact preparation and numerical/preprocessing parity on non-uniform images, then real-photo scene evaluation. Detector work requires reviewed datasets and GPU training. Team commands and target-host prerequisites: HANDOFF.md. These model/data gaps are not closed by the successful software test suite.
+
+## Owner steering after M8 verification
+
+The owner has no GPU, licensed real datasets or camera photos and explicitly authorizes a synthetic-dataset prototype. Next work will generate original labelled synthetic dashboards, train/evaluate a CPU-capable experimental model and keep results labelled synthetic. Real-photo validation remains out of scope for this prototype acceptance; it is not replaced by invented metrics. No extra buyer exposure or model decision authority is authorized.
