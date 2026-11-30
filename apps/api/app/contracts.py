@@ -36,6 +36,10 @@ class DealerRecord(BaseModel):
 
 
 class PublicReading(BaseModel):
+    capture: (
+        Literal["Manual entry", "Photo, reviewed by staff", "Scan-tool log, reviewed by staff"]
+        | None
+    ) = None
     date: str
     value: float = Field(ge=0, le=100)
     source: str

@@ -153,7 +153,17 @@ def render(payload, url, integrity):
         drawing.add(String(417, 8, rs[-1]["date"], fontSize=8))
         story.append(drawing)
         rows = [["Date", "Health", "Odometer", "Source"]] + [
-            [r["date"], f"{r['value']:g}%", f"{r['miles']:,.0f} mi", r["source"]] for r in rs
+            [
+                r["date"],
+                f"{r['value']:g}%",
+                f"{r['miles']:,.0f} mi",
+                Paragraph(
+                    escape(r["source"])
+                    + ("<br/>" + escape(r["capture"]) if r.get("capture") else ""),
+                    styles["BodyText"],
+                ),
+            ]
+            for r in rs
         ]
         t = Table(rows, repeatRows=1, colWidths=[90, 60, 100, 240])
         t.setStyle(

@@ -21,7 +21,7 @@ from .store import engine, migrate, seed, put, get, all_records, now, today
 from .domain import assess, appraisal, remaining_life, POLICY
 from .warranty import coverage, RULES, US_STATES
 from .store import seed_warranty_examples, seed_metadata, seed_vision_example
-from .ml import integrity
+from .ml import integrity, assist
 from .ml.vin import valid as valid_vin
 from .ml.kalman import estimate as shadow_estimate
 from .ml.cohort import cohort_context
@@ -384,6 +384,7 @@ class Reading(BaseModel):
     notes: str = Field(default="", max_length=2000)
     attachment: str | None = None
     scan_log: str | None = None
+    vision_run: str | None = None
 
 
 def integrity_for(s, a, attachment, draft):
@@ -455,7 +456,27 @@ def draft(id: str, b: Reading, a=Depends(actor), s=Depends(db)):
             "flags": log["result"]["flags"],
             "proposed_fields": log["result"]["candidate"],
         }
+    if b.scan_log:
+        d["assist"] = assist.proposal(
+            b.scan_log, "local-csv", log["result"]["candidate"], [log["provenance"]]
+        )
+    if b.vision_run and not b.attachment:
+        fail("vision_run", "Photo analysis requires its original attachment")
     if b.attachment:
+        run_id = b.vision_run or attachment.get("latest_analysis")
+        if run_id:
+            run = get(s, "vision_run", run_id, a["dealer"])
+            if not run or run["attachment"] != b.attachment:
+                fail("vision_run", "Analysis does not match this attachment", 404)
+            d["assist"] = assist.proposal(
+                run_id,
+                run["provider"],
+                run["candidate"],
+                [
+                    run["provenance"],
+                    *([run["provider_provenance"]] if run.get("provider_provenance") else []),
+                ],
+            )
         d["integrity"] = integrity_for(s, a, attachment, d)
     put(s, "draft", d["id"], d, a["dealer"])
     audit(s, a, v["id"], "Capture draft saved; no reading confirmed")
@@ -597,6 +618,15 @@ def confirm(id: str, a=Depends(actor), s=Depends(db), b: ConfirmReview | None = 
             fail(
                 "odometer", "Odometer conflicts with recorded history. Review the original reading."
             )
+    if d.get("assist"):
+        d["assist"] = assist.confirmed(d["assist"], d)
+    d["capture_method"] = (
+        "Scan-tool log, reviewed by staff"
+        if d.get("scan_log")
+        else "Photo, reviewed by staff"
+        if d.get("attachment")
+        else "Manual entry"
+    )
     origin = d.get("origin", "service")
     r = dict(
         d,
@@ -834,7 +864,13 @@ def report(id: str, b: ReportOptions | None = None, a=Depends(actor), s=Depends(
     segment = get(s, "pack", id + ":" + v["pack"], a["dealer"])
     token = secrets.token_urlsafe(32)
     rs = [
-        {"date": r["date"], "value": r["value"], "source": r["source"], "miles": r["miles"]}
+        {
+            "date": r["date"],
+            "value": r["value"],
+            "source": r["source"],
+            "miles": r["miles"],
+            "capture": r.get("capture_method"),
+        }
         for r in readings(s, id, a)
         if r["id"] in h["input_ids"]
     ]
@@ -1400,3 +1436,22 @@ def service_visit(id: str, a=Depends(actor), s=Depends(db)):
         fail("not_found", "Service visit not found", 404)
     vehicle(s, visit["vehicle"], a)
     return visit
+
+
+@app.get("/api/models")
+def models(a=Depends(actor)):
+    from .ml.registry import model_ledger
+
+    permit(a, ["manager", "technician"])
+    return model_ledger()
+
+
+@app.get("/api/assist-summary")
+def assist_summary(a=Depends(actor), s=Depends(db)):
+    permit(a, ["manager"])
+    return assist.summary(
+        all_records(s, "vision_run", a["dealer"]),
+        all_records(s, "scan_log", a["dealer"]),
+        all_records(s, "draft", a["dealer"]),
+        all_records(s, "reading", a["dealer"]),
+    )

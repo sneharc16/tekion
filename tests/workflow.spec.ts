@@ -45,6 +45,7 @@ test("capture through immutable report with SOC guard", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Battery Health Report" }),
   ).toBeVisible();
+  await expect(page.getByText("Manual entry", { exact: true })).toBeVisible();
   const reportToken = page.url().split("/r/")[1];
   const snapshot = await (
     await page.request.get("/api/public/reports/" + reportToken)

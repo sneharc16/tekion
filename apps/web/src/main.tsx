@@ -1,3 +1,4 @@
+import { ModelLedger, AssistTile } from "./ModelLedger";
 import { ScanLogImport, type ScanLog } from "./ScanLogImport";
 import { CohortContext, type Cohort } from "./CohortContext";
 import { ShadowModel, type Shadow } from "./ShadowModel";
@@ -107,6 +108,7 @@ type Reading = {
   amendment_reason?: string;
   integrity?: IntegrityResult;
   scan_provenance?: { flags: string[] };
+  capture?: string | null;
 };
 type LifeThreshold = {
   percent: number;
@@ -1045,6 +1047,7 @@ function Dashboard() {
           </Link>
         </div>
 
+        <AssistTile api={api} />
         {needing > 0 && (
           <section className="dash-alert-card">
             <div className="dash-alert-icon">
@@ -2606,6 +2609,7 @@ function Capture() {
         pack: q.data?.pack,
         attachment: upload?.id || null,
         scan_log: f.scan_log || null,
+        vision_run: upload?.analysis?.id || null,
       };
       const fingerprint = JSON.stringify(body);
       const pending = readLocalDraft(key + "-confirmation");
@@ -3262,7 +3266,10 @@ function ReportBody({ p, token }: { p: Payload; token?: string }) {
           <div key={i}>
             <span>{date(r.date)}</span>
             <strong>{r.value}%</strong>
-            <span>{r.source}</span>
+            <span>
+              {r.source}
+              {r.capture && <small>{r.capture}</small>}
+            </span>
           </div>
         ))}
       </div>
@@ -3406,6 +3413,7 @@ function PublicReport() {
   );
 }
 function Sources() {
+  const session = qc.getQueryData(["session"]) as { role: string } | undefined;
   const q = useQuery({ queryKey: ["sources"], queryFn: () => api("/sources") });
   return (
     <div className="page">
@@ -3423,8 +3431,8 @@ function Sources() {
           </p>
           <p>
             Public-data adapters use explicit fixture/live configuration.
-            Optional local Tesseract OCR proposes fields for review; manual
-            capture always works.
+            VoltLens uses the configured local or team-hosted OCR provider.
+            Manual capture always works.
           </p>
           <h3>Source registry</h3>
           {q.data?.sources.map((s: any) => (
@@ -3442,6 +3450,7 @@ function Sources() {
           />
         )}
       </div>
+      {session?.role !== "sales" && <ModelLedger api={api} />}
     </div>
   );
 }

@@ -4379,3 +4379,59 @@ main .card > .badge {
     grid-column: 1 / -1;
   }
 }
+
+.model-ledger {
+  margin-top: 32px;
+}
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.model-ledger .section-title {
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: start;
+}
+.model-ledger h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.model-ledger dl {
+  margin-top: 16px;
+}
+.model-ledger dt {
+  font-weight: 600;
+  margin-top: 12px;
+}
+.model-ledger dd {
+  margin-left: 0;
+}
+.model-hash {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.assist-tile {
+  margin: 24px 0;
+}
+.assist-tile dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.assist-tile dt {
+  font-size: 13px;
+}
+.assist-tile dd {
+  margin: 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+  .assist-tile dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

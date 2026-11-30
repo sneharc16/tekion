@@ -1,3 +1,7 @@
+# Intelligence update: M7 checkpoint — Nov 30, 2026
+
+208 backend tests and 17 Chromium journeys pass; both manual and scan-log PDFs match their immutable snapshots and QR links. Model ledger, private assist provenance/counters and buyer capture disclosure implemented. M8 docs/demo/landing remains. M1 scene/export/real-photo/container and M5 real training/evaluation remain explicitly pending. Full continuation: docs/ml/PROGRESS.md.
+
 # Intelligence update: M6 checkpoint
 
 Core capture, integrity, shadow, cohort and CSV workflows are implemented; detector tooling is prepared with training pending. 203 backend tests / 16 Chromium journeys pass, with focused scan-tab recovery verified after visual correction. Next: M7 ledger/provenance/buyer disclosure, then M8 final docs/demo. See docs/ml/PROGRESS.md for unresolved model/data acceptance.

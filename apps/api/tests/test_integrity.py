@@ -262,6 +262,10 @@ def test_cluster_flags_persist_without_blocking_confirmation_or_leaking_to_sales
             "vision_run",
             "cluster-test-run",
             {
+                "attachment": attachment,
+                "provider": "synthetic-test",
+                "candidate": {},
+                "provenance": {"rule_version": "test-only"},
                 "lamps": {
                     "detections": [
                         {"label": "master_warning", "score": 0.9, "bbox": [0, 0, 0.1, 0.1]}

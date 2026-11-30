@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { signIn } from "./helpers";
@@ -66,4 +67,25 @@ test("scan log proposals fill a recoverable draft and require confirmation", asy
         r.scan_provenance?.run_id && r.source === "Third-party scan tool log",
     ),
   ).toBeTruthy();
+  await page.request.post("/api/session", { data: { role: "manager" } });
+  const report = await (
+    await page.request.post("/api/vehicles/17/reports", { data: {} })
+  ).json();
+  await page.request.post(`/api/reports/${report.id}/publish`, { data: {} });
+  await page.goto(`/r/${report.token}`);
+  await expect(
+    page.getByText("Scan-tool log, reviewed by staff", { exact: true }),
+  ).toBeVisible();
+  const snapshot = await (
+    await page.request.get(`/api/public/reports/${report.token}`)
+  ).json();
+  expect(JSON.stringify(snapshot)).not.toContain("scan_provenance");
+  expect(JSON.stringify(snapshot)).not.toContain("accepted_unchanged");
+  await writeFile(
+    "docs/ml/scan-report-snapshot.json",
+    JSON.stringify({ snapshot, url: page.url() }, null, 2),
+  );
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download PDF" }).click();
+  await (await download).saveAs("docs/ml/scan-report.pdf");
 });

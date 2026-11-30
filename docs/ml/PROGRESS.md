@@ -10,7 +10,8 @@ Updated Nov 29, 2026. Branch feature/voltvault-intelligence. No push, deployment
 - M4: complete. 96 BLAST-Lite simulations, 183 backend tests, 15 Chromium journeys passed.
 - M5: tooling/integration complete; real training/export/evaluation and raw TRODO conversion blocked on team data/GPU/archive inspection. 190 backend + 4 vision tests, 15 Chromium pass.
 - M6: complete. 203 backend tests, 16 Chromium journeys passed; focused tab-recovery rerun passed.
-- M7–M8: not started.
+- M7: complete. 208 backend tests, 17 Chromium journeys passed; manual/scan buyer PDF values, capture labels and QR verified.
+- M8: next.
 - M9: optional, not started.
 
 ## Baseline
@@ -108,3 +109,16 @@ Decisions taken without asking:
 - No reviewed EPA-variant capacity denominator exists, so derived energy never becomes SOH. Vendor export compatibility remains Not yet evaluated; sample logs explicitly identify synthetic data.
 
 Next: M7 model ledger, assist provenance/counts and buyer-safe capture labels.
+
+## M7 checkpoint
+
+Implemented the 11-entry staff model ledger, actual saved synthetic evaluation summaries, bounded healthz availability merge, role controls, frozen proposed-field metadata and confirmation-time kept/edited flags. Manager assist tile counts stored dealer records only. Sales receives none of this tooling. The only added public field is the allowlisted reading capture label; web and PDF use the same immutable snapshot. Legacy readings keep null capture.
+
+Checks: 208 backend tests, 17 Chromium journeys; lint/format/type/build pass after correcting a test formatting warning. Ledger screenshots inspected at 390/1440; browser also checks 768. Manual PDF has two pages, scan-history PDF three; capture values and exact-version QR verified. The three-page report keeps its closing QR block together; no clipped table/text. See m7-checks.json and scan-report-verification.json. Stored sample report URLs refer to disposable test servers, not hosted public reports.
+
+Decisions taken without asking:
+- Freeze the referenced proposal when the draft is created; later analysis cannot silently replace what was reviewed. Compare accepted values on confirmation.
+- Bundle compact summaries generated from saved evaluation JSON, so runtime does not require full docs or execute benchmarks. Historical synthetic performance is labelled separately from provider availability.
+- Keep ledger access staff-only and assist counters manager-only. Reports receive capture labels, never provider/version/scores or private logs.
+
+Next: M8 documentation, product/PRD addendum, five-minute demonstration and landing-page capability disclosure.
