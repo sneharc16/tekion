@@ -3971,8 +3971,8 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
         </div>
         <p className="lp-intelligence-note">
           Evaluated on synthetic examples. Real-photo and real-dealer validation
-          remain pending. Scene and cluster detector models are not installed in
-          this build.
+          remain pending. Synthetic-trained scene and cluster prototypes are
+          available only when explicitly enabled for demonstration.
         </p>
       </section>
 

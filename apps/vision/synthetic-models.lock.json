@@ -1,0 +1,7 @@
+{
+  "file": "synthetic-prototype.json",
+  "sha256": "d94082106f7e5c0bf92051154e7ccd5f9dd3547f6e171106960ac01056b210ad",
+  "version": "synthetic-cpu-v1",
+  "license": "Original project synthetic generator and ridge model; no external dataset",
+  "training": "synthetic"
+}

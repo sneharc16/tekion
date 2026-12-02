@@ -142,3 +142,19 @@ Next concrete work: complete licensed scene artifact preparation and numerical/p
 ## Owner steering after M8 verification
 
 The owner has no GPU, licensed real datasets or camera photos and explicitly authorizes a synthetic-dataset prototype. Next work will generate original labelled synthetic dashboards, train/evaluate a CPU-capable experimental model and keep results labelled synthetic. Real-photo validation remains out of scope for this prototype acceptance; it is not replaced by invented metrics. No extra buyer exposure or model decision authority is authorized.
+
+## Synthetic CPU prototype checkpoint — Dec 2, 2026
+
+Completed the owner-approved alternative: original watermarked scene/dashboard renderer, actual CPU ridge training for scene/lamp/odometer proposals, held-out evaluation, opt-in service path with hash checks, synthetic disclosure in capture/flags/ledger, dashed region overlay/text equivalent and one-command demo launch. Original RF-DETR/OpenCLIP artifacts and real-photo validation are deferred from prototype acceptance, not claimed executed. No EV-specific warning class is enabled.
+
+Executed: 840 training scenes plus 800 training glyph crops, 280 held-out scenes (separate seed, same renderer). Scene99.64%, four-class region mAP50 89.11%, odometer exact match45% on20 images, SOC false-health0/40. See synthetic-prototype-eval.json, including source/model/dataset hashes and all class denominators. These are synthetic-only results; weak odometer OCR is explicitly retained rather than replaced with labels.
+
+Checks: 212 backend,5 vision,18 Chromium,zero skips; lint/format/type/build and start-script shell syntax passed. Actual capture screenshots reviewed390/768/1440; improved spacing and reran browser suite. Engine golden and main API requirements unchanged. See synthetic-prototype-checks.json. No weights, full generated dataset, secrets or working uploads committed.
+
+Decisions taken without asking:
+- Use original lightweight CPU ridge heads plus contour proposals under the owner's no-GPU instruction, explicitly distinct from RF-DETR/OpenCLIP. Keep those pipelines for future real-data work.
+- Default prototype off; explicit startup flag overrides only that launch. Fixture mode still executes local inference without network.
+- Require installed artifact hash to match the saved evaluation before ledger attribution. Preserve synthetic wording through validated private flags.
+- Save seven watermarked demo scenes, full generated images/learned weights ignored. No external datasets or paid AI services used.
+
+Intelligence prototype acceptance complete under the owner's amended scope. Remaining non-prototype acceptance: real-photo/dealer validation, actual RF-DETR/OpenCLIP paths, Linux/container/host verification and optional M9. Next authorized task: Council C0 on feature/voltvault-council; see COUNCIL_PROMPT.md.

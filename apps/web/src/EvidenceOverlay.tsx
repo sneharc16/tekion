@@ -9,6 +9,14 @@ export type ProposedField = {
   source_text: string;
   rule: string;
 };
+type ClusterTask = {
+  status: string;
+  synthetic?: boolean;
+  message?: string;
+  detections: { label: string; bbox: number[]; score: number }[];
+  value?: number;
+  unit?: string | null;
+};
 export type VisionRun = {
   id: string;
   status: string;
@@ -16,6 +24,8 @@ export type VisionRun = {
   candidate: { review_flags: string[] };
   quality?: { messages?: string[] };
   scene?: { status: string; label?: string; message?: string };
+  odometer?: ClusterTask;
+  lamps?: ClusterTask;
 };
 const labels: Record<string, string> = {
   health: "Health",
@@ -40,6 +50,11 @@ export function EvidenceOverlay({
   const [selected, setSelected] = useState<number | null>(null);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   const fields = run?.fields || [];
+  const detections = [
+    ...(run?.odometer?.detections || []),
+    ...(run?.lamps?.detections || []),
+  ];
+  const synthetic = run?.odometer?.synthetic || run?.lamps?.synthetic;
   function focus(index: number) {
     setSelected(index);
     refs.current[index]?.focus();
@@ -57,11 +72,34 @@ export function EvidenceOverlay({
             })
           }
         />
-        {fields.some((f) => f.bbox) && (
+        {(fields.some((f) => f.bbox) || detections.length > 0) && (
           <svg
             viewBox={`0 0 ${size.width} ${size.height}`}
             aria-label="Detected field locations"
           >
+            {detections.map((d, i) => (
+              <g
+                key={`region-${i}`}
+                className="vision-box neutral"
+                aria-hidden="true"
+              >
+                <rect
+                  x={d.bbox[0] * size.width}
+                  y={d.bbox[1] * size.height}
+                  width={(d.bbox[2] - d.bbox[0]) * size.width}
+                  height={(d.bbox[3] - d.bbox[1]) * size.height}
+                  vectorEffect="non-scaling-stroke"
+                  strokeDasharray="6 4"
+                />
+                <text
+                  x={d.bbox[0] * size.width}
+                  y={Math.max(size.width / 36, d.bbox[1] * size.height - 8)}
+                  fontSize={size.width / 36}
+                >
+                  {d.label.replaceAll("_", " ")}
+                </text>
+              </g>
+            ))}
             {fields.map(
               (f, i) =>
                 f.bbox && (
@@ -115,6 +153,38 @@ export function EvidenceOverlay({
               {m}
             </p>
           ))}
+          {(detections.length > 0 || synthetic) && (
+            <section
+              className="vision-regions"
+              aria-label="Experimental region detections"
+            >
+              <h4>Experimental region detections</h4>
+              {synthetic && (
+                <p>
+                  Synthetic-trained prototype. Real-photo accuracy is not
+                  evaluated. Check every region against the image.
+                </p>
+              )}
+              {detections.length === 0 ? (
+                <p>No supported region identified.</p>
+              ) : (
+                <ul>
+                  {detections.map((d, i) => (
+                    <li key={i}>
+                      {d.label.replaceAll("_", " ")} · review required
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {run?.odometer?.value != null && (
+                <p>
+                  Proposed odometer: {run.odometer.value.toLocaleString()}{" "}
+                  {run.odometer.unit || "unit unknown"}. Verify before entering
+                  it below.
+                </p>
+              )}
+            </section>
+          )}
           <button type="button" onClick={onRetake}>
             Retake photo
           </button>

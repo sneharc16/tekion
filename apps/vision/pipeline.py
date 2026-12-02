@@ -71,6 +71,9 @@ def ready():
 
 def healthz():
     from .scene import artifacts
+    from .synthetic import artifact as synthetic_artifact, VERSION as SYNTHETIC_VERSION
+
+    synthetic = synthetic_artifact(MODEL_DIR)
 
     paths = ocr_paths()
     scene = artifacts(MODEL_DIR)
@@ -93,26 +96,44 @@ def healthz():
             },
             {
                 "id": "scene",
-                "version": scene.get("version") if scene else None,
-                "status": "experimental" if scene else "not_installed",
-                "artifact_sha256": scene["encoder"]["sha256"] if scene else None,
+                "version": SYNTHETIC_VERSION
+                if synthetic
+                else scene.get("version")
+                if scene
+                else None,
+                "synthetic": bool(synthetic),
+                "status": "experimental" if synthetic or scene else "not_installed",
+                "artifact_sha256": synthetic[1]
+                if synthetic
+                else scene["encoder"]["sha256"]
+                if scene
+                else None,
             },
         ]
         + [
             {
                 "id": task,
-                "version": data.get("version") if data else None,
-                "status": "experimental" if data else "not_installed",
-                "artifact_sha256": data.get("sha256") if data else None,
+                "version": SYNTHETIC_VERSION
+                if synthetic
+                else data.get("version")
+                if data
+                else None,
+                "synthetic": bool(synthetic),
+                "status": "experimental" if synthetic or data else "not_installed",
+                "artifact_sha256": synthetic[1]
+                if synthetic
+                else data.get("sha256")
+                if data
+                else None,
             }
             for task, data in detectors.items()
         ],
         "tasks": {
             "quality": "active" if importlib.util.find_spec("cv2") else "not_installed",
             "ocr": "active" if ready() else "not_installed",
-            "scene": "experimental" if scene else "model_not_installed",
+            "scene": "experimental" if synthetic or scene else "model_not_installed",
             **{
-                task: "experimental" if data else "model_not_installed"
+                task: "experimental" if synthetic or data else "model_not_installed"
                 for task, data in detectors.items()
             },
         },
@@ -201,7 +222,13 @@ def analyze_bytes(content, tasks=None):
     if "scene" in tasks:
         from .scene import classify
 
-        scene = classify(im, MODEL_DIR)
+        from .synthetic import artifact as synthetic_artifact, scene as synthetic_scene
+
+        scene = (
+            synthetic_scene(im, MODEL_DIR)
+            if synthetic_artifact(MODEL_DIR)
+            else classify(im, MODEL_DIR)
+        )
         scene["provenance"] = provenance(
             scene.get("model_id", "scene"),
             scene.get("version", "not-installed"),
@@ -283,7 +310,10 @@ def analyze_bytes(content, tasks=None):
         from .detectors import detect
 
         try:
-            result[task] = detect(im, MODEL_DIR, task, ocr_engine() if ready() else None)
+            from .synthetic import artifact as synthetic_artifact, detect as synthetic_detect
+
+            detector = synthetic_detect if synthetic_artifact(MODEL_DIR) else detect
+            result[task] = detector(im, MODEL_DIR, task, ocr_engine() if ready() else None)
         except (ValueError, ImportError, OSError, RuntimeError):
             result[task] = {"status": "unavailable", "detections": []}
     return result

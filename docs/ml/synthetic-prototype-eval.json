@@ -1,0 +1,170 @@
+{
+  "label": "Synthetic-trained CPU prototype evaluation. Same-generator held-out drawings, not real-photo validation.",
+  "version": "synthetic-cpu-v1",
+  "model_sha256": "d94082106f7e5c0bf92051154e7ccd5f9dd3547f6e171106960ac01056b210ad",
+  "source_hashes": {
+    "scripts/ml/build_synthetic_prototype.py": "2d884f2bd80f8dd5cd32bb171b88290d3e58402bbc63d5d70d1e4be011f7b3dc",
+    "ml/synthetic/dataset.py": "6f1faef6acc2ee68e09273a16572f446fea32918a2158e7a059170e6862e14a6",
+    "apps/vision/synthetic.py": "6b01c4fe07d80f44b7f7801cc9c05d4d990b1ab55d649b983026bda16fa7f219"
+  },
+  "generated_at": "2026-12-02T12:08:36.039791+00:00",
+  "machine": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "seed": 23,
+  "test_seed": 100014,
+  "train_images": 840,
+  "test_images": 280,
+  "glyph_training_rows": 800,
+  "heads": {
+    "scene": {
+      "training_rows": 840,
+      "classes": [
+        "diagnostic_screen",
+        "instrument_cluster",
+        "charge_screen",
+        "printed_report",
+        "vin_label",
+        "underbody",
+        "other"
+      ]
+    },
+    "lamps": {
+      "training_rows": 1588,
+      "classes": [
+        "master_warning",
+        "charging_system_issue",
+        "low_tire_pressure",
+        "background"
+      ]
+    },
+    "odometer": {
+      "training_rows": 98,
+      "classes": [
+        "odometer",
+        "background"
+      ]
+    }
+  },
+  "scene_accuracy": 0.9964285714285714,
+  "scene_confusion_matrix": {
+    "diagnostic_screen": {
+      "diagnostic_screen": 40,
+      "instrument_cluster": 0,
+      "charge_screen": 0,
+      "printed_report": 0,
+      "vin_label": 0,
+      "underbody": 0,
+      "other": 0
+    },
+    "instrument_cluster": {
+      "diagnostic_screen": 0,
+      "instrument_cluster": 40,
+      "charge_screen": 0,
+      "printed_report": 0,
+      "vin_label": 0,
+      "underbody": 0,
+      "other": 0
+    },
+    "charge_screen": {
+      "diagnostic_screen": 0,
+      "instrument_cluster": 0,
+      "charge_screen": 40,
+      "printed_report": 0,
+      "vin_label": 0,
+      "underbody": 0,
+      "other": 0
+    },
+    "printed_report": {
+      "diagnostic_screen": 0,
+      "instrument_cluster": 0,
+      "charge_screen": 0,
+      "printed_report": 40,
+      "vin_label": 0,
+      "underbody": 0,
+      "other": 0
+    },
+    "vin_label": {
+      "diagnostic_screen": 0,
+      "instrument_cluster": 0,
+      "charge_screen": 0,
+      "printed_report": 0,
+      "vin_label": 40,
+      "underbody": 0,
+      "other": 0
+    },
+    "underbody": {
+      "diagnostic_screen": 0,
+      "instrument_cluster": 0,
+      "charge_screen": 0,
+      "printed_report": 0,
+      "vin_label": 0,
+      "underbody": 40,
+      "other": 0
+    },
+    "other": {
+      "diagnostic_screen": 1,
+      "instrument_cluster": 0,
+      "charge_screen": 0,
+      "printed_report": 0,
+      "vin_label": 0,
+      "underbody": 0,
+      "other": 39
+    }
+  },
+  "detections": {
+    "images": 280,
+    "per_class": {
+      "charging_system_issue": {
+        "ground_truth": 19,
+        "predictions": 17,
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "ap50": 0.8910891089108911
+      },
+      "low_tire_pressure": {
+        "ground_truth": 18,
+        "predictions": 18,
+        "precision": 1.0,
+        "recall": 1.0,
+        "ap50": 1.0
+      },
+      "master_warning": {
+        "ground_truth": 20,
+        "predictions": 18,
+        "precision": 1.0,
+        "recall": 0.9,
+        "ap50": 0.900990099009901
+      },
+      "odometer": {
+        "ground_truth": 40,
+        "predictions": 31,
+        "precision": 1.0,
+        "recall": 0.775,
+        "ap50": 0.7722772277227723
+      }
+    },
+    "mAP50": 0.8910891089108911,
+    "odometer_exact_match": 0.45,
+    "odometer_images": 20
+  },
+  "soc_trap": {
+    "cases": 40,
+    "false_health_count": 0
+  },
+  "latency_seconds": {
+    "p50": 0.013512707955669612,
+    "p95": 0.8371310000075027
+  },
+  "elapsed_seconds": 74.78186370799085,
+  "dataset_sha256": "74ae7d561e38d13943a339162f8382ea70144b3aeb44c0351ebe9c8c9b1dcf91",
+  "real_photo_evaluation": "Not yet evaluated",
+  "ev_lamp_classes": "Disabled; no EV class in this model",
+  "limitations": [
+    "Train/test are independent draws of the same original renderer, not independent real-world domains",
+    "Fixed ridge alpha 10; no held-out tuning",
+    "Region proposals are hand-written color/brightness contours; classification weights are actually learned",
+    "Softmax ranking scores are not calibrated probabilities",
+    "Only three simplified conventional lamp symbols; no diagnostic claims",
+    "Odometer OCR subset and full detection metrics have different denominators; see counts",
+    "CPU latency includes cropped OCR/SOC full OCR where requested; not hosted latency"
+  ]
+}

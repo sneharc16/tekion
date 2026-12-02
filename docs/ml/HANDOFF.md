@@ -1,3 +1,7 @@
+# Current prototype path (Dec 2, 2026)
+
+The owner has no GPU or external image datasets and approved a CPU synthetic alternative. Start with README's `build_synthetic_prototype.py` and `./scripts/start.sh --synthetic-prototype` commands. Original scene export and RF-DETR GPU steps below are now deferred research/real-photo follow-up, not prerequisites for this prototype. All real-photo claims remain Not yet evaluated. Council is queued in COUNCIL_PROMPT.md after the prototype checkpoint.
+
 # Intelligence handoff — Nov 30, 2026
 
 Branch: `feature/voltvault-intelligence`. Local source and artifacts only; no push, PR, deployment, weight upload or working-data reset was performed. All seeded inventory is synthetic. [Acceptance matrix](../prd-addendum-intelligence.md) separates implementation from pending model/data validation.

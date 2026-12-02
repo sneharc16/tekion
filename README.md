@@ -39,7 +39,23 @@ The demo clock defaults to Nov 16, 2026. Change `ASSESSMENT_DATE` before creatin
 - Bounded CSV scan-log import, with manual mapping and no automatic confirmation.
 - Staff model ledger, saved synthetic evaluations, manager assist counts and buyer-safe capture labels.
 
-See [current acceptance and gaps](docs/prd-addendum-intelligence.md), [executed results](docs/ml/RESULTS.md), [five-minute demo](docs/demo-script.md) and [deployment handoff](docs/ml/HANDOFF.md). M1 scene artifacts and M5 trained detectors are **not installed**. Real-photo/dealer calibration and Linux/container acceptance remain pending. No new hosted version has been deployed by this build.
+See [current acceptance and gaps](docs/prd-addendum-intelligence.md), [executed results](docs/ml/RESULTS.md), [five-minute demo](docs/demo-script.md) and [deployment handoff](docs/ml/HANDOFF.md). Original M1 OpenCLIP and M5 RF-DETR artifacts remain uninstalled; the owner-approved synthetic CPU alternative is available below. Real-photo/dealer calibration and Linux/container acceptance remain pending. No new hosted version has been deployed by this build.
+
+### CPU-only synthetic prototype (no GPU or external dataset)
+
+The owner-approved prototype replaces pending real-data scene/detector training with original synthetic drawings and actual CPU-trained ridge classifiers. This is an experimental alternative, **not an RF-DETR or OpenCLIP training claim**. It is off by default. Region locations use color/brightness contours; learned classifiers label the proposals. No model confirms evidence or changes an offer.
+
+```sh
+.venv/bin/pip install -r apps/vision/requirements.txt
+.venv/bin/python scripts/ml/prepare_ocr.py
+.venv/bin/python scripts/ml/build_synthetic_prototype.py --n 840 --test-n 280 --seed 23 --ocr-limit 20
+.venv/bin/python scripts/ml/build_ledger.py
+./scripts/start.sh --synthetic-prototype
+```
+
+No network calls occur in generation/training/inference once the dependencies and bundled OCR models are installed. The flag overrides `.env` for this launch only; ordinary startup keeps the configured default. Generated training images and learned weights stay outside Git. Seven watermarked example scenes are under `data/seed/prototype/`. Scene, odometer and three conventional lamp tasks carry **Synthetic-trained prototype** labels in capture and the ledger. No EV-specific lamp is enabled.
+
+[Actual evaluation](docs/ml/synthetic-prototype-eval.json): 840 training drawings, 280 held-out drawings, plus 800 training glyph crops; scene accuracy 99.64%, four-class region mAP50 89.11%, odometer exact-match 45% on 20 images, SOC false-health 0/40. Train/test use different seeded draws of the same renderer. These results do not establish real-photo performance. Odometer entry must be checked manually. See [prototype model card](docs/ml/model-cards/synthetic-cpu-prototype.md).
 
 ### Photo capture
 

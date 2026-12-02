@@ -48,6 +48,11 @@ def validated_task(value):
             raise ValueError("Invalid detector box")
         detections.append(item)
     result = {"status": status, "detections": detections}
+    if value.get("synthetic") is True:
+        result["synthetic"] = True
+        result["message"] = (
+            "Synthetic-trained prototype; real-photo accuracy has not been evaluated."
+        )
     if value.get("value") is not None:
         number = value["value"]
         if (
@@ -110,4 +115,7 @@ def review_flags(run, draft, readings):
                             "message": "Photo odometer differs from the entered odometer; check both values",
                         }
                     )
+    if run.get("lamps", {}).get("synthetic") or run.get("odometer", {}).get("synthetic"):
+        for flag in flags:
+            flag["message"] = "Synthetic-trained prototype: " + flag["message"]
     return flags

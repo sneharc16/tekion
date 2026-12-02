@@ -40,3 +40,7 @@ Both nominal shadow bands undercover. Do not promote them to pricing or reports.
 - M8: 208 backend, 4 local vision and 17 browser checks, zero browser skips ([JSON](m8-checks.json)). The Intelligence section was inspected at 390/768/1440 px; scoped axe scans passed after a contrast correction. No new accuracy benchmark was run in M8.
 
 Still **Not yet evaluated**: real-photo OCR/scene/quality, real-dealer or optional lab-cell calibration, trained odometer/lamp performance, target Linux container, hosted inference latency and physical-phone acceptance. Scene encoder/text artifacts are pending. All synthetic measurements above remain explicitly synthetic; counts of simulations or passing software tests are not scientific validation.
+
+## Owner-approved CPU synthetic prototype
+
+[Executed evaluation](synthetic-prototype-eval.json): 840 training scenes, 800 additional training glyph crops, 280 held-out scenes. Scene classification 99.64%; combined region mAP50 89.11%; odometer exact match (including unit) 45% on 20 images; SOC false-health 0/40. Per-class detection counts/precision/recall are in the JSON. All draws use the same original renderer with separate random seeds, so these scores are **synthetic-domain prototype results only**. They do not replace real-photo validation. Original OpenCLIP/RF-DETR export and real datasets are deferred from this prototype's acceptance by the owner's instruction; no performance is claimed for those components.

@@ -29,3 +29,7 @@ Capture → Import scan-tool log → select `logs/health-session.csv` → review
 ## Recovery and limits
 
 If extraction is unavailable, retain the image and demonstrate manual entry with that status visible. Do not label fixtures live inference. Do not retry by inventing fields when date/odometer/VIN checks fail. Dealer-specific history may differ from a fresh seed; inspect the actual warning and choose a legitimate unused test. No live external booking, messaging, automatic price change or deployment occurs in this demonstration.
+
+## Synthetic CPU prototype segment (owner-approved alternative)
+
+Launch with `./scripts/start.sh --synthetic-prototype` after building the artifact. Upload `data/seed/prototype/instrument_cluster.jpg`; show the synthetic-trained scene hint, dashed region boxes and matching textual list. No health reading is proposed from cluster mileage or charge. Odometer OCR has limited synthetic exact-match performance: inspect the original and enter it manually if uncertain. Upload `charge_screen.jpg` to show the charge guard, then `diagnostic_screen.jpg` to use ordinary reviewed health fields. Sources & settings shows the prototype's actual synthetic metrics only when its installed hash matches the evaluated artifact. Do not call the drawings real photos, the learned heads RF-DETR, or the scores real-world accuracy.

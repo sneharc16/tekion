@@ -215,6 +215,14 @@ def model_ledger(client=None):
                 else None
             )
             record["provider"] = provider
+            if info.get("synthetic") is True:
+                record["data"] = "Original synthetic drawings; CPU-trained ridge classifier"
+                record["licence"] = "Original project generator/model; no external dataset"
+                record["limitations"] = (
+                    "Synthetic-trained prototype. Real-photo accuracy not evaluated; scores are uncalibrated. No EV-specific lamp classes."
+                )
+                record["synthetic"] = True
+                record["name"] = "Synthetic prototype · " + record["name"]
         if (
             record["id"] == "ocr-provider"
             and record["status"] == "not_installed"
@@ -228,6 +236,15 @@ def model_ledger(client=None):
                 status="active",
                 provider="Configured provider chain; runtime request records actual provider",
             )
+        synthetic_eval = evaluations.get("synthetic-" + record["id"])
+        if (
+            record.get("synthetic")
+            and synthetic_eval
+            and synthetic_eval.get("model_sha256") == record["artifact_sha256"]
+        ):
+            record["evaluation"] = synthetic_eval
+            record["eval_path"] = synthetic_eval["source"]
+            continue
         if record["id"] in evaluations:
             record["evaluation"] = evaluations[record["id"]]
             record["eval_path"] = record["evaluation"]["source"]

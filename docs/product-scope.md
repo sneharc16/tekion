@@ -38,3 +38,7 @@ Delivered: team-hostable OCR service and local inprocess inference; geometric ph
 Prepared but pending: scene encoder/text artifact export and fixed-taxonomy evaluation; real odometer/lamp datasets, training, ONNX export parity and held-out detector evaluation; raw TRODO annotation inspection; Linux/container run and hosted service deployment. These are not working trained detector claims. See [Intelligence acceptance](prd-addendum-intelligence.md).
 
 M9 voice, range illustration, underbody detection and EVBattery research are not implemented. No additional buyer ML exposure is approved. Cold-start modeled context is staff-only and configurable; empty health evidence remains empty.
+
+## Owner-approved synthetic prototype alternative — Dec 2, 2026
+
+GPU training and external real-image datasets are deferred for this prototype round. Original synthetic dashboard drawings now train a CPU scene/lamp/odometer classifier, with real saved held-out results and explicit synthetic-only disclosure. It is opt-in and uses contour region proposals plus learned ridge heads, not the prepared RF-DETR/OpenCLIP paths. No EV-specific warning classes are enabled; real-camera performance remains unknown. See the synthetic model card and evaluation JSON. This permits moving to the separately authorized Council build without pretending real-data acceptance.

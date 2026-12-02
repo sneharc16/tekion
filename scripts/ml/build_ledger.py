@@ -59,6 +59,23 @@ def main():
         "kalman-v2-shadow": backtest,
         "cohort-v1": cohort,
     }
+    prototype = ROOT / "docs/ml/synthetic-prototype-eval.json"
+    if prototype.is_file():
+        data = json.loads(prototype.read_text())
+        for task in ("scene", "odometer", "lamps"):
+            measured = summary(
+                "synthetic-prototype-eval",
+                lambda r: [
+                    f"Same-generator synthetic held-out images: {r['test_images']}",
+                    f"Synthetic scene accuracy: {100 * r['scene_accuracy']:.2f}%",
+                    f"Synthetic region mAP50 (all four classes): {100 * r['detections']['mAP50']:.2f}%",
+                    f"Synthetic odometer exact match: {100 * r['detections']['odometer_exact_match']:.2f}% on {r['detections']['odometer_images']} images",
+                    f"SOC-trap false health: {r['soc_trap']['false_health_count']} / {r['soc_trap']['cases']} synthetic cases",
+                    "Real photos: Not yet evaluated; simplified original drawings only",
+                ],
+            )
+            measured["model_sha256"] = data["model_sha256"]
+            result["synthetic-" + task] = measured
     (ROOT / "apps/api/app/ml/artifacts/ledger_evaluations.json").write_text(
         json.dumps(result, indent=2) + "\n"
     )

@@ -31,3 +31,5 @@ data/vision-eval/real/*
 .matplotlib-cache/
 ml/detectors/datasets/
 ml/detectors/runs/
+
+data/vision-eval/prototype/

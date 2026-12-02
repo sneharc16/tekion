@@ -4263,6 +4263,30 @@ main .card > .badge {
 }
 .vision-fields {
   min-width: 0;
+  display: grid;
+  gap: 12px;
+  line-height: 1.5;
+}
+.vision-fields > button,
+.vision-fields > .badge {
+  justify-self: start;
+}
+.vision-fields h3,
+.vision-fields h4,
+.vision-fields ul {
+  margin: 0;
+}
+.vision-regions {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 14px;
+}
+.vision-regions ul {
+  padding-left: 20px;
 }
 .vision-fields small {
   color: #52635e;

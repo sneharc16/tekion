@@ -55,3 +55,7 @@ RapidOCR declares an opencv-python dependency, so this service pins that wheel (
 ### Optional cluster detectors
 
 The odometer/lamp tasks remain `model_not_installed` until a team-reviewed Nano/Small ONNX manifest and hash-matching weights are installed. See `ml/detectors/README.md` for GPU training, COCO conversion, held-out predictions, evaluation and explicit hash-verified fetching. No training package runs in this service. EV-specific lamp classes have data/evaluation gates. Detector flags stay private and never confirm or exclude readings. All trained detector metrics are currently Not yet evaluated.
+
+## CPU-only synthetic prototype
+
+After `prepare_ocr.py`, run `.venv/bin/python scripts/ml/build_synthetic_prototype.py --n 840 --test-n 280 --seed 23 --ocr-limit 20` and `.venv/bin/python scripts/ml/build_ledger.py`. Set `VISION_SYNTHETIC_MODELS=true` only for an explicit prototype demonstration. It selects actual CPU-trained ridge heads and contour proposals instead of unavailable OpenCLIP/RF-DETR artifacts. All outputs identify synthetic training; real-photo performance is unverified. Images/model weights remain ignored. No GPU or external dataset/download is required. The service container must include the locally generated model/manifest before the flag is enabled; Docker execution remains untested here.

@@ -1,3 +1,13 @@
+# Current checkpoint — synthetic Intelligence prototype, Dec 2, 2026
+
+Intelligence is complete for the owner-approved synthetic prototype scope. Actual CPU training/evaluation and opt-in capture/ledger integration are tested. **212 backend,5 vision,18 browser checks pass**, with no browser skips. See [prototype results](ml/synthetic-prototype-checks.json) and [measured metrics](ml/synthetic-prototype-eval.json). Odometer exact match is only45% on20 synthetic images; manual verification remains necessary.
+
+Run `./scripts/start.sh --synthetic-prototype` after README's local model-build commands. Ordinary `./scripts/start.sh` keeps prototype models off unless explicitly configured. No GPU, external image dataset, paid key, push or deployment is required/performed. Working data remains preserved.
+
+Next: authorized Council C0–C8 then C10, on its own local branch. All10 required Council milestones remain at this checkpoint; optional local LLM C9 and Intelligence M9 are untouched. Real-photo/dealer calibration and actual OpenCLIP/RF-DETR training remain deferred, not validated.
+
+---
+
 # Current build — Intelligence M8, Nov 30, 2026
 
 The capture → confirmed Timeline → appraisal → privacy-safe report workflow is runnable. Intelligence adds actual CPU OCR/overlay, integrity review, private shadow/cohort context, scan-log proposals, a model ledger and capture-method disclosure. Local branch: `feature/voltvault-intelligence`; no push or deployment.
