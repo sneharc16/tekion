@@ -17,3 +17,9 @@ No Council HTTP endpoint family, server-side run history, settings writes or aud
 
 ### Known gaps
 Technician browser journey, full casebook and evaluation scripts/results remain. This is an explicit prototype scope and must not be presented as completion of those research deliverables.
+
+## Dec 9 final verification
+
+After Build 4 docs, corrected the technician allowlist fixture and reran the full backend suite: 283 passed; 26 golden cases included; one pre-existing Starlette/AnyIO deprecation warning. Ruff check/format, frontend Prettier, TypeScript typecheck and Vite production build passed. Focused Council browser checks: manager view (axe and 1440/768/390 overflow checks) and sales privacy: 2 passed. Full browser suite and technician browser role switch were not run/passed in this final checkpoint. Exact record: final-build-checks.json.
+
+The requested 30-case Council casebook, synthetic decision regret evaluation and red-team unchanged-rate report remain unimplemented; see RESULTS.md.

@@ -73,7 +73,11 @@ def test_technician_request_is_sanitized_and_sales_summary_omits_council():
         "activity": [],
         "decisions": [],
         "council_review": {"decision": {"amount": 12345}},
-        "council_request": {"test": "independent capacity test", "reason": "Limited evidence."},
+        "council_request": {
+            "test": "independent capacity test",
+            "reason": "Limited evidence.",
+            "needed": True,
+        },
     }
     technician = staff_summary(payload, "technician")
     assert technician["council_request"] == {
