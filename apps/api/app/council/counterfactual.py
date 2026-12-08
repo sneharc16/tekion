@@ -4,13 +4,13 @@ from .hypothetical import hypothetical_case
 from .protocol import run_council
 
 
-def counterfactuals(case, current_action):
+def counterfactuals(case, current_action, scenario=None):
     results = []
     previous = None
     # No VoI facts survive reconstruction, keeping the analyst dormant.
     for step in range(13):
         value = 70 + step * 2.5
-        hypothetical = hypothetical_case(case, value)
+        hypothetical = scenario(value) if scenario else hypothetical_case(case, value)
         decision = run_council(hypothetical)["decision"]
         key = decision["action"]
         if key != previous:

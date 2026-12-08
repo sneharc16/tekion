@@ -1,23 +1,19 @@
+import { existsSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { signIn } from "./helpers";
 test("actual photo OCR distinguishes health and charge, drafts survive navigation", async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.skip(
+    !existsSync("scripts/native/battery-vision") && !process.env.TESSERACT_BIN,
+    "No local OCR provider configured",
+  );
   await signIn(page, "technician");
   await page.goto("/service/1/capture");
   await page.getByRole("button", { name: "Upload photo", exact: true }).click();
-  const uploadReply = page.waitForResponse(
-    (r) => r.url().endsWith("/api/uploads") && r.request().method() === "POST",
-  );
   await page
     .getByLabel("Upload diagnostic image")
     .setInputFiles("data/seed/sample-charge.png");
-  const uploadStatus = await (await uploadReply).json();
-  test.skip(
-    uploadStatus.extraction !== "available",
-    "No local vision/OCR provider installed; manual capture is covered separately.",
-  );
   await expect(
     page.getByAltText("Original uploaded diagnostic evidence"),
   ).toBeVisible();
@@ -128,7 +124,8 @@ test("sales sees summaries and published reports without private offer data", as
     page.getByRole("heading", { name: "Battery reports" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
-  await page.waitForURL("/");
+  // Sign-out finishes on the landing page; opening /login earlier races the logout.
+  await page.waitForURL((url) => url.pathname === "/");
   await page.goto("/login");
   await expect(
     page.getByRole("button", { name: /Sales associate/ }),

@@ -109,8 +109,18 @@ def test_shadow_role_boundaries_decision_snapshot_and_public_exclusion(monkeypat
     vehicle = c.get("/api/vehicles/shadow-test-vehicle").json()
     assert "shadow" in vehicle and vehicle["shadow"]["provenance"]["input_id"]
     assert vehicle["recommendation"] == appraisal(
-        vehicle["assessment"], vehicle["base"], vehicle["included"], vehicle["policy"]
+        vehicle["assessment"],
+        vehicle["base"],
+        vehicle["included"],
+        vehicle["policy"],
+        vehicle["recommendation"]["pricing"],
     )
+    offers = [
+        f["value"]
+        for f in vehicle["council_review"]["case_file"]["facts"]
+        if f["name"] == "offer_interval"
+    ]
+    assert offers == [vehicle["recommendation"]["interval"]]
     decision = c.post(
         "/api/vehicles/shadow-test-vehicle/appraisals",
         json={

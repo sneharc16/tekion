@@ -5,7 +5,7 @@ from .voi import compute_voi, with_voi
 from .counterfactual import counterfactuals
 
 
-def review(case, include_counterfactuals=True):
+def review(case, include_counterfactuals=True, scenario=None):
     information = compute_voi(case)
     enriched = with_voi(case, information)
     run = run_council(enriched)
@@ -15,7 +15,7 @@ def review(case, include_counterfactuals=True):
     run["kind"] = "appraisal"
     run["voi"] = information
     run["counterfactuals"] = (
-        counterfactuals(case, run["decision"]["action"])
+        counterfactuals(case, run["decision"]["action"], scenario)
         if include_counterfactuals
         else {"status": "not_requested"}
     )

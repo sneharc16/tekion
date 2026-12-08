@@ -82,6 +82,11 @@ def compute_voi(case, sigma_test=0.75):
             "The option to retain the current offer is included; test cost is separate.",
         ],
     }
+    if case.find("forecast_pricing"):
+        return {
+            **base,
+            "reason": "The test-cost model assumes flat pricing; this offer uses forecast pricing.",
+        }
     distribution = belief(case)
     if case.find("battery_included") == "unknown" or distribution is None:
         return {

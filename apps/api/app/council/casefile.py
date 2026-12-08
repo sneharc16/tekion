@@ -43,7 +43,9 @@ def vector(value, length=2):
     )
 
 
-def build_case_file(vehicle_detail, valuation, policy, council_policy, today):
+def build_case_file(
+    vehicle_detail, valuation, policy, council_policy, today, *, forecast_pricing=None
+):
     v = deepcopy(vehicle_detail)
     readings = v.get("readings", [])
     pack, vehicle = str(v["pack"]), str(v["id"])
@@ -60,7 +62,7 @@ def build_case_file(vehicle_detail, valuation, policy, council_policy, today):
     if not all(number(x) and x >= 0 for x in pricing.values()):
         raise ValueError("Invalid appraisal policy")
     pricing["label"] = "Dealer demo policy"
-    offer = appraisal(h, base, included, pricing)
+    offer = appraisal(h, base, included, pricing, forecast_pricing)
     council = policy_values(council_policy)
     facts = []
 
@@ -81,6 +83,8 @@ def build_case_file(vehicle_detail, valuation, policy, council_policy, today):
             )
         )
 
+    if forecast_pricing is not None:
+        add("policy", "forecast_pricing", True, source="forecast-pricing-v1")
     add("identity", "current_pack", pack)
     add("identity", "vehicle_revision", v.get("revision", 0) if number(v.get("revision", 0)) else 0)
     add("identity", "pricing_policy_version", digest(str(policy.get("version", "legacy"))))
@@ -303,6 +307,8 @@ def build_case_file(vehicle_detail, valuation, policy, council_policy, today):
     return CaseFile(vehicle, pack, clock, tuple(by_id.values()))
 
 
-def current_case_hash(vehicle_detail, valuation, policy, council_policy, today):
+def current_case_hash(
+    vehicle_detail, valuation, policy, council_policy, today, *, forecast_pricing=None
+):
     """Pure hash helper; the existing API obtains state, never this package."""
     return build_case_file(vehicle_detail, valuation, policy, council_policy, today).sha256

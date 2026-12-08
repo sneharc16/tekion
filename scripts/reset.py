@@ -10,6 +10,7 @@ from apps.api.app.store import (
     seed_warranty_examples,
     seed_metadata,
     seed_vision_example,
+    seed_council_examples,
 )
 
 if "--confirm-demo-reset" not in sys.argv or os.getenv("DEMO_MODE", "true") != "true":
@@ -22,5 +23,6 @@ with engine.begin() as c:
 seed()
 seed_warranty_examples()
 seed_vision_example()
+seed_council_examples()
 seed_metadata()
-print("Demo database reset to 27 synthetic vehicles. Upload files are retained.")
+print("Demo database reset to 29 synthetic vehicles. Upload files are retained.")

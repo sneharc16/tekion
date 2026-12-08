@@ -26,7 +26,7 @@
       "thresholds": [
         {
           "percent": 80,
-          "label": "Illustrative capacity reference",
+          "label": "Retail confidence",
           "state": "not_projectable",
           "months_range": null,
           "miles_range": null,
@@ -34,7 +34,7 @@
         },
         {
           "percent": 70,
-          "label": "Illustrative capacity reference",
+          "label": "Warranty floor reference",
           "state": "not_projectable",
           "months_range": null,
           "miles_range": null,
@@ -67,7 +67,7 @@
     "dealer": "Northline Motors · Demo data",
     "as_of": "2026-11-16",
     "expires_on": "2027-02-14",
-    "generated_at": "2026-11-28T18:53:42.368874+00:00",
+    "generated_at": "2026-12-04T08:06:32.193664+00:00",
     "evidence_basis": {
       "state": "history",
       "intake_readings": 0,
@@ -76,7 +76,7 @@
     "limitations": "Illustrative estimate from available capacity readings. Not independent certification or a guarantee of future performance. Current pack only.",
     "version": 1,
     "status": "published",
-    "integrity": "ac8c34a474415a491dd21919964f7fd58de38ad5219c0ce1d517f63de20a9875"
+    "integrity": "b0b74e3c214679854371eb3886fecef2fcbd3f93b455407674485b71aebace0d"
   },
-  "url": "http://127.0.0.1:5175/r/VHPvvYnQJYYH6f0gGkNbSPxGN1aY8hlrPYoXD4kQF10"
+  "url": "http://127.0.0.1:5175/r/QN3N0gsBgoOc9un-EK5I69mtXguCnSMZI95fIoeUnoc"
 }

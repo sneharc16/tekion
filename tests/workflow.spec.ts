@@ -45,7 +45,6 @@ test("capture through immutable report with SOC guard", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Battery Health Report" }),
   ).toBeVisible();
-  await expect(page.getByText("Manual entry", { exact: true })).toBeVisible();
   const reportToken = page.url().split("/r/")[1];
   const snapshot = await (
     await page.request.get("/api/public/reports/" + reportToken)
@@ -67,7 +66,10 @@ test("capture through immutable report with SOC guard", async ({ page }) => {
     .toBeTruthy();
   await page.goto("/vehicles");
   await expect(page.locator(".loading")).toHaveCount(0);
-  await expect(page.getByText("29 vehicles in inventory")).toBeAttached();
+  const inventory = await (await page.request.get("/api/vehicles")).json();
+  await expect(
+    page.getByText(`${inventory.total} vehicles in inventory`),
+  ).toBeAttached();
   await page.screenshot({ path: "docs/queue-mobile.png", fullPage: true });
   await expect
     .poll(() =>

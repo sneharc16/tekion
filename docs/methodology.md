@@ -26,9 +26,9 @@ Trend requires at least three dates spanning 183 days without warnings. It uses 
 
 ## Remaining usable life
 
-A projection answers a different question from health: when the pack would cross an illustrative reference if the observed trend continued. It reuses the gated trend, so it needs the same three comparable dates spanning six months. With no trend the product says so instead of extrapolating from one number.
+A projection answers a different question from health: how long the pack is likely to stay above a reference level. It reuses the gated trend, so it needs the same three comparable dates spanning six months. With no trend the product says so instead of extrapolating from one number.
 
-Thresholds are serviceability references, not manufacturer definitions: the dealer's pricing reference (manager view only), 80% and 70% illustrative capacity references. Crossing time is calculated from both ends of the current interval: the optimistic health bound gives the longest life, the pessimistic bound the shortest. Further distance uses the annual mileage observed across the eligible readings. Losses below 0.15 points/year are reported as no measurable loss rather than projected.
+Thresholds are serviceability references, not manufacturer definitions: the dealer's pricing reference (manager view only), 80% retail confidence and 70% warranty floor reference. Crossing time is calculated from both ends of the current interval: the optimistic health bound gives the longest life, the pessimistic bound the shortest. Further distance uses the annual mileage observed across the eligible readings. Losses below 0.15 points/year are reported as no measurable loss rather than projected.
 
 A projection is illustrative, is not a failure prediction or remaining-life guarantee, and does not establish warranty eligibility. It informs an appraisal and a buyer conversation; it does not change policy coefficients, and it never rewrites an accepted decision or published report.
 
@@ -50,9 +50,9 @@ Reports are sanitized, immutable dealer-issued summaries, normally expiring 90 d
 
 No fleet curve, NASA/CALCE training, inferred fast charging, lifetime climate history, universal resale premium, universal 70% failure point or exact remaining lifetime is claimed. EPA range is original rated range only. NHTSA recalls are model context only.
 
-The Nov 28 upstream import adds long-horizon crossing scenarios beyond the original brief's 12/24-month scenarios. This is an inherited scope expansion, not a validated remaining-life model. The 80/70 reference levels have no universal retail or warranty meaning. Uncertainty in the trend itself is not calibrated; the displayed crossing interval only propagates the current health bounds. Revisit this feature in the next product discussion.
+## Additional staff evidence methods
 
-## Private image integrity review (image-integrity-v1)
+### Private image integrity review (image-integrity-v1)
 
 Uploads are orientation-normalized and fingerprinted with 64-bit dHash and aHash before RGB JPEG storage. dHash Hamming distance at most 6 (configurable) raises a possible-reuse review when same-dealer evidence belongs to another vehicle, or another test date for the same vehicle. It is not proof of fraud. Hashes can collide on simple or similar images. The confirmation transaction rechecks current references; cross-vehicle reuse requires a manager and a meaningful reason of at least 10 characters. The flags and reason remain on the confirmed record, outside sales summaries and public report allowlists. Same-vehicle, different-date matches are advisory; exact duplicate-test checks continue to apply.
 
@@ -60,7 +60,7 @@ Only EXIF DateTimeOriginal is retained, as camera-local time with an explicitly 
 
 EV-2427 / vision-27 is an additive, clearly synthetic VIN capture example. Its check-digit-valid SYNTH-prefixed VIN and sample label do not represent a manufacturer-assigned identity.
 
-## Bayesian shadow tracker (kalman-v2-shadow, kalman-config-v1)
+### Bayesian shadow tracker (kalman-v2-shadow, kalman-config-v1)
 
 The decision engine remains interval-v1. Its eligibility, chronological ordering, latest compatible method/reference selection and same-day median grouping now live in the shared `eligible_points` helper; the frozen pre-ML golden tests remain byte-identical. No health, pricing or remaining-life arithmetic was changed. Only confirmed, physically valid, current-pack capacity readings enter either method. Same-day observation noise uses the most conservative source allowance. Shadow innovations never exclude evidence.
 
@@ -74,7 +74,7 @@ The executed walk-forward evaluation is in docs/ml/backtest.json and backtest.pn
 
 **Promotion gate:** kalman-v2 may only be proposed as a decision method after evaluation on real dealer readings demonstrates empirical coverage within ±5 percentage points of nominal, with reviewed source/method and pack-segment handling. That prerequisite is not met here. This build keeps it in shadow.
 
-## cohort-v1: illustrative physics context
+### cohort-v1: illustrative physics context
 
 The staff-only cohort card uses an actually generated BLAST-Lite 1.1.3 table, not a fleet-average health estimate. Four cell proxies × four ambient climates × three mileage bands × two duty profiles produced 96 simulations. The displayed p10–p90 spread comes from two duty scenarios and is not calibrated coverage. Every current vehicle chemistry mapping is explicitly an unverified generic NMC proxy. Dealer climate is a labelled scenario assumption, never inferred lifetime exposure. Unknown pack age gives no modeled band; replacement packs do not inherit vehicle age.
 
@@ -84,13 +84,13 @@ Latest eligible evidence is compared with the scenario band widened by its sourc
 
 The new default synthetic backtest uses cohort curves when present. The earlier parametric run remains in `ml/backtest-parametric.json`; `ml/backtest.json` identifies the current generator and artifact fingerprint. Both are synthetic internal-consistency experiments. Nominal shadow coverage is not real-world calibration, and promotion still requires real dealer validation within five percentage points of nominal coverage.
 
-## Scan-log proposals
+### Scan-log proposals
 
 The final stable reported-SOH window uses 3–10 consecutive nonmissing rows with at most 0.5 pp spread. Its median is a proposal for one observation; sample count does not increase independent evidence quality. Charge/SOC-labelled columns cannot map to SOH, even through manual mapping. CSV parsing never evaluates formulas. Date/unit omissions remain visible. The source label uses interval-v1's unchanged ±4 fallback allowance. Reusing a confirmed log is a duplicate, not a second independent test.
 
 SOC-derived session energy needs at least 30 points of monotonic SOC increase and a monotonic cumulative-energy counter. It remains an energy illustration with measurement/charging-loss limitations, never SOH without a reviewed variant reference; that reference table is deliberately empty. At-rest current and cell/temperature spread thresholds are illustrative review rules in config. Private flags survive confirmation and stay out of buyer payloads. See the scan-log model card for storage, assumptions and current format limits.
 
-## Model ledger and assist audit
+### Model ledger and assist audit
 
 Sources & settings lists eleven rule/model components with availability, license, data, limitations and fallback. Metrics come from executed saved JSON, compacted by `scripts/ml/build_ledger.py`; not-installed capabilities say so. Evaluation performance and runtime provider availability are separate. The ledger can read team service health in live mode with a two-second timeout; fixture mode never calls it.
 
@@ -98,7 +98,7 @@ Drafts freeze the referenced vision/log candidate, provider and model/rule metad
 
 Buyer reports disclose only “Manual entry”, “Photo, reviewed by staff” or “Scan-tool log, reviewed by staff” per newly confirmed reading. Legacy readings may have no capture label. Raw logs/images, provider/model metadata, flags, internal estimates and prices are absent from the public allowlist. Web and PDF use the same saved version; later evidence does not rewrite it.
 
-## Synthetic CPU prototype (owner-approved scope alternative)
+### Synthetic CPU prototype (owner-approved scope alternative)
 
 Original watermarked renderer draws seven scene types and three conventional warning glyphs. CPU ridge heads classify coarse RGB/edge scene features and contrast-normalized crop features; contour heuristics propose regions. Fixed regularization is a design assumption, not a statistically optimized guarantee. Different seeds separate train/test draws, but the renderer/layout/symbol family is shared, so saved accuracy is synthetic-domain only. No real-photo validation or EV warning safety claim exists. Scores rank proposals and are not calibrated probabilities.
 

@@ -97,7 +97,7 @@ export function Teedle({
       <path
         className={`teedle-leaf-body${k}`}
         d="M34.4 26.6c0-1.3-.5-2.5-1.4-3.3L16.6 9.2c-.6-.5-1.6-.5-2.2 0L4.2 19.3c-.9.8-1.4 2-1.4 3.3 0 1.9 2.2 4.4 7.3 7.2a8.2 8.2 0 0 0 6 0c1.4-1.2 2.2-2.4 2.2-3.7v-.3z"
-        fill={`url(#${id}m1)`}
+        fill="url(#m1)"
         stroke="#0A5F46"
         strokeWidth="1"
       />
@@ -105,7 +105,7 @@ export function Teedle({
         cx="26.5"
         cy="28.2"
         r="4.8"
-        fill={`url(#${id}m2)`}
+        fill="url(#m2)"
         stroke="#5BB39D"
         strokeWidth="1.5"
       />
@@ -122,7 +122,7 @@ export function Teedle({
       <path
         className={`teedle-glow${k}`}
         d="M25 12v14"
-        stroke={`url(#${id}m3)`}
+        stroke="url(#m3)"
         strokeWidth="9"
         strokeLinecap="round"
         opacity="0.35"
