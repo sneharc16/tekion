@@ -1,0 +1,7 @@
+{
+  "label": "Synthetic seeded cases; local Python CPU; core only, no VoI or counterfactuals",
+  "cases": 26,
+  "maximum_ms": 53.07487503159791,
+  "median_ms": 36.94714652374387,
+  "under_one_second": true
+}

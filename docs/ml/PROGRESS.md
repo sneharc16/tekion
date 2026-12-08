@@ -158,3 +158,7 @@ Decisions taken without asking:
 - Save seven watermarked demo scenes, full generated images/learned weights ignored. No external datasets or paid AI services used.
 
 Intelligence prototype acceptance complete under the owner's amended scope. Remaining non-prototype acceptance: real-photo/dealer validation, actual RF-DETR/OpenCLIP paths, Linux/container/host verification and optional M9. Next authorized task: Council C0 on feature/voltvault-council; see COUNCIL_PROMPT.md.
+
+## Council continuation — Dec 8, 2026
+
+Intelligence remains complete under the owner-approved synthetic prototype scope. Council Build 1 now adds a pure advisory engine without changing interval-v1, pricing, public reports or existing workflows. Owner removed the standalone Council API and optional LLM; four-build plan and exact checks are in ../council/PROGRESS.md. Build 1 checks: 267 backend / 55 Council / 26 golden, 18 browser passed, lint/format/type/build passed. Three builds remain.

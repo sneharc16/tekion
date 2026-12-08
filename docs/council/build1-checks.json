@@ -1,0 +1,24 @@
+{
+  "scope": "Build 1 pure Council core; synthetic vision enabled for unchanged app browser tests",
+  "backend_before": 214,
+  "backend_after": 267,
+  "council_tests": 55,
+  "golden_cases": 26,
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "frontend_format": "passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "browser": {
+    "startTime": "2026-12-08T12:01:36.496Z",
+    "duration": 51191.935,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "notes": [
+    "Initial sandbox server launch failed; rerun with local-server permission passed.",
+    "One existing Starlette/AnyIO deprecation warning. No new Council UI yet."
+  ]
+}

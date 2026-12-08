@@ -1,0 +1,19 @@
+{
+  "scope": "Council baseline before Build 1; synthetic vision enabled",
+  "backend_tests": 214,
+  "council_tests": 2,
+  "golden_cases": 26,
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "frontend_format": "passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "browser": {
+    "startTime": "2026-12-08T11:41:47.219Z",
+    "duration": 58025.14,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
