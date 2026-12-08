@@ -19,6 +19,9 @@ from PIL import Image, ImageOps
 import qrcode
 from .store import engine, migrate, seed, put, get, all_records, now, today
 from .domain import assess, appraisal, remaining_life, POLICY
+from .council.casefile import build_case_file
+from .council.review import review as council_review
+from .council.trial import run_trial as council_trial
 from .warranty import coverage, RULES, US_STATES
 from .store import seed_warranty_examples, seed_metadata, seed_vision_example, seed_council_examples
 from .ml import integrity, assist
@@ -329,6 +332,40 @@ def one(id: str, a=Depends(actor), s=Depends(db)):
         ],
         activity=[e for e in all_records(s, "audit", a["dealer"]) if e["entity"] == id],
     )
+    if a["role"] == "manager":
+        result["council_review"] = council_review(
+            build_case_file(
+                result,
+                {"base": v["base"], "included": v.get("included", "unknown")},
+                current_policy(s, a),
+                None,
+                today(),
+            )
+        )
+        result["council_trials"] = {
+            r["id"]: council_trial(
+                build_case_file(
+                    result,
+                    {"base": v["base"], "included": v.get("included", "unknown")},
+                    current_policy(s, a),
+                    None,
+                    today(),
+                ),
+                r["id"],
+            )
+            for r in result["readings"]
+            if r.get("state") == "confirmed" and r.get("pack") == v["pack"]
+        }
+    elif a["role"] == "technician":
+        needed = result["assessment"]["quality"] == "limited"
+        result["council_request"] = (
+            {
+                "test": "independent capacity test",
+                "reason": "The available evidence is limited; a new measurement could improve the review.",
+            }
+            if needed
+            else None
+        )
     return staff_summary(result, a["role"])
 
 

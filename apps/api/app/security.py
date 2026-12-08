@@ -55,6 +55,13 @@ def staff_summary(payload, role):
         out["readings"] = payload.get("readings", [])
         out["events"] = payload.get("events", [])
         out["activity"] = payload.get("activity", [])
+        if payload.get("council_request"):
+            request = payload["council_request"]
+            out["council_request"] = (
+                {"test": request["test"], "reason": request["reason"]}
+                if request.get("needed")
+                else None
+            )
     else:
         if out.get("baseline"):
             out["baseline"] = {k: v for k, v in out["baseline"].items() if k in READING_FIELDS}

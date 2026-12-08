@@ -3,6 +3,7 @@ import { ScanLogImport, type ScanLog } from "./ScanLogImport";
 import { CohortContext, type Cohort } from "./CohortContext";
 import { ShadowModel, type Shadow } from "./ShadowModel";
 import { IntegrityReview, type IntegrityResult } from "./IntegrityReview";
+import { CouncilPanel } from "./Council";
 import { EvidenceOverlay, photoHint, type VisionRun } from "./EvidenceOverlay";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -147,6 +148,9 @@ type Assessment = {
 type Vehicle = GovernanceVehicle & {
   shadow?: Shadow;
   cohort?: Cohort;
+  council_review?: any;
+  council_trials?: Record<string, any>;
+  council_request?: { test: string; reason: string };
   id: string;
   year: number;
   make: string;
@@ -2196,7 +2200,9 @@ function Detail() {
           <div className="tabs">
             {(role === "sales"
               ? ["Timeline", "Warranty"]
-              : ["Timeline", "Warranty", "Sources", "Activity"]
+              : role === "manager"
+                ? ["Timeline", "Warranty", "Sources", "Activity", "Council"]
+                : ["Timeline", "Warranty", "Sources", "Activity"]
             ).map((t) => (
               <button
                 className={tab === t ? "selected" : ""}
@@ -2343,6 +2349,20 @@ function Detail() {
             <WarrantyPanel key={v.id + v.revision} v={v} api={api} />
           ) : tab === "Sources" ? (
             <SourcePanel key={v.id + v.revision} v={v} api={api} />
+          ) : tab === "Council" && role === "manager" ? (
+            v.council_review ? (
+              <CouncilPanel
+                review={v.council_review}
+                trials={v.council_trials || {}}
+                stock={v.stock}
+                revision={v.revision}
+              />
+            ) : (
+              <section className="card">
+                <p>Council review is unavailable for this vehicle.</p>
+                <button onClick={() => q.refetch()}>Retry vehicle</button>
+              </section>
+            )
           ) : (
             <section className="card">
               <h2>Activity</h2>
@@ -2676,6 +2696,13 @@ function Capture() {
           ? "A baseline gives the Timeline a starting point. It is not dealer service history."
           : "Review the source. Confirm the reading. Build the history."}
       </p>
+      {q.data?.council_request && role === "technician" && (
+        <div className="notice" role="status">
+          <strong>Evidence request</strong>
+          <p>The Council suggests: {q.data.council_request.test}.</p>
+          <small>{q.data.council_request.reason}</small>
+        </div>
+      )}
       {q.data && (
         <div className="capture-context">
           <Car />

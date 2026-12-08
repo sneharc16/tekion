@@ -4511,3 +4511,95 @@ main .card > .badge {
     padding: 24px;
   }
 }
+
+/* VoltVault Council: readable argument cards and explicit local-only feedback */
+.council-workspace {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+}
+.council-heading,
+.council-argument-head,
+.council-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.council-heading h2 {
+  margin: 4px 0;
+}
+.council-verdict {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--mint, #e5faf7);
+}
+.council-verdict strong {
+  font-size: 20px;
+}
+.council-agents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.council-argument {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.council-state {
+  font-size: 12px;
+  font-weight: 700;
+}
+.council-state.struck {
+  color: #8c3b12;
+}
+.council-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.council-map-node {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.council-map-node.out {
+  border-style: dashed;
+}
+.council-map-node.undec {
+  border-width: 2px;
+}
+.council-workspace textarea,
+.council-workspace select {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (max-width: 720px) {
+  .council-workspace {
+    padding: 16px;
+  }
+  .council-agents {
+    grid-template-columns: 1fr;
+  }
+  .council-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
