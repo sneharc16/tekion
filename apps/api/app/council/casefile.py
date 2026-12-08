@@ -22,6 +22,7 @@ FLAG_CODES = frozenset(
         "vehicle_mismatch",
         "vin_mismatch",
         "vin_uncertain",
+        "uncertain_vin",
         "lamp_visible",
         "cluster_history",
         "cluster_typed",
@@ -130,6 +131,22 @@ def build_case_file(vehicle_detail, valuation, policy, council_policy, today):
         if r.get("pack") != pack:
             continue
         sid = str(r["id"])
+        add(
+            "identity",
+            "reading_state",
+            r.get("state")
+            if r.get("state") in {"confirmed", "excluded", "superseded", "draft"}
+            else "unknown",
+            subject=sid,
+        )
+        add(
+            "identity",
+            "reading_kind",
+            r.get("measurement")
+            if r.get("measurement") in {"health", "charge", "ambiguous"}
+            else "unknown",
+            subject=sid,
+        )
         source = r.get("source") if r.get("source") in SOURCE_TIERS else "Unknown source"
         tier = SOURCE_TIERS.get(source, 1)
         if sid in used:
@@ -223,6 +240,20 @@ def build_case_file(vehicle_detail, valuation, policy, council_policy, today):
     add("assessment", "independent_dates", len(eligible["points"]), source="interval-v1")
     shadow = v.get("shadow", {})
     if shadow.get("status") == "estimated":
+        raw = shadow.get("raw", {})
+        if (
+            number(raw.get("mean"))
+            and vector(raw.get("covariance"), 3)
+            and raw["covariance"][0] >= 0
+        ):
+            add("shadow", "shadow_raw_mean", raw["mean"], "pp", source="kalman-v2-shadow")
+            add(
+                "shadow",
+                "shadow_variance",
+                raw["covariance"][0],
+                "pp_squared",
+                source="kalman-v2-shadow",
+            )
         for key in ("mean_today", "rate_mean", "rate_sd", "p_below_80_in_24m"):
             if number(shadow.get(key)):
                 add("shadow", key, shadow[key], source="kalman-v2-shadow")

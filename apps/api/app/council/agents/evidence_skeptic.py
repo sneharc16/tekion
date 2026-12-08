@@ -23,6 +23,19 @@ def propose(case):
                 "warning_codes",
             )
         ]
+    interval = case.find("cohort_interval")
+    measured = case.find("health_interval")
+    if interval and measured and (measured[1] < interval[0] or measured[0] > interval[1]):
+        return [
+            support(
+                "evidence_skeptic",
+                case,
+                "S4",
+                "test_before_final_offer",
+                "cohort_interval",
+                "health_interval",
+            )
+        ]
     return []
 
 

@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from dataclasses import dataclass
+from functools import cached_property
 from types import MappingProxyType
 from collections.abc import Mapping
 
@@ -71,7 +72,7 @@ class Fact:
         object.__setattr__(self, "value", freeze(self.value))
         object.__setattr__(self, "provenance", freeze(self.provenance))
 
-    @property
+    @cached_property
     def id(self):
         return "F" + digest([self.kind, self.name, self.subject_id])[:20]
 

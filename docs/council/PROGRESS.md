@@ -27,3 +27,15 @@ No new Council HTTP endpoints, interface, feedback persistence or public payload
 - No push, deployment, reset or working-data deletion performed.
 
 Next concrete step: Build 2, reconstruct safe hypothetical readings from typed facts, compute bounded information-value scenarios, then add the reading-trial menu.
+
+## Build 2 of 4 complete — Dec 8, 2026
+
+Added deterministic information-value quadrature, derived scenario facts, coarse hypothetical test reruns, and a reading trial with Prosecution/Defense/Skeptic. Every hypothetical uses the unchanged domain functions and retains unresolved integrity. No reading or decision is saved by Council. Shadow/cohort beliefs remain separate from vehicle measurements. Cost, noise and loss weights are labelled assumptions. Counterfactuals are coarse conditional scenarios, not guaranteed thresholds.
+
+Added council-28 (old dashboard-only evidence) and council-29 (unexplained BMS jump) through an additive seed function; existing ids are untouched. Synthetic inventory is now 29. Updated the one hard-coded browser inventory assertion deliberately.
+
+Checks: 281 backend tests, including 69 Council and 26 golden cases; lint/format/type/build pass; 18 Chromium passed, zero skipped. Full review including VoI and 13 reruns across 26 synthetic seed cases: maximum 151.24 ms, median 122.81 ms locally, saved in build2-scenarios.json. Exact check evidence: build2-checks.json.
+
+Decisions taken without asking: an independently corroborated unusual observation can stand; unresolved reused-image/VIN integrity still bars reliance. Historical observations within a supported trend do not make its newest reading stale. Preserve the current offer as an option after a test; disclose numerical clipping separately. Never claim these assumption-based calculations predict dealer outcomes.
+
+Two builds remain: Build 3 interface/role integration through existing vehicle reads; Build 4 adversarial evaluation, responsive checks and final docs.

@@ -162,3 +162,5 @@ Intelligence prototype acceptance complete under the owner's amended scope. Rema
 ## Council continuation — Dec 8, 2026
 
 Intelligence remains complete under the owner-approved synthetic prototype scope. Council Build 1 now adds a pure advisory engine without changing interval-v1, pricing, public reports or existing workflows. Owner removed the standalone Council API and optional LLM; four-build plan and exact checks are in ../council/PROGRESS.md. Build 1 checks: 267 backend / 55 Council / 26 golden, 18 browser passed, lint/format/type/build passed. Three builds remain.
+
+Council Build 2 complete: VoI/counterfactuals/reading trials and two additive synthetic examples. 281 backend, 69 Council, 26 golden; 18 browser passed. Two of four Council builds remain. See ../council/PROGRESS.md.

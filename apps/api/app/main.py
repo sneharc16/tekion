@@ -20,7 +20,7 @@ import qrcode
 from .store import engine, migrate, seed, put, get, all_records, now, today
 from .domain import assess, appraisal, remaining_life, POLICY
 from .warranty import coverage, RULES, US_STATES
-from .store import seed_warranty_examples, seed_metadata, seed_vision_example
+from .store import seed_warranty_examples, seed_metadata, seed_vision_example, seed_council_examples
 from .ml import integrity, assist
 from .ml.vin import valid as valid_vin
 from .ml.kalman import estimate as shadow_estimate
@@ -37,6 +37,7 @@ migrate()
 seed()
 seed_warranty_examples()
 seed_vision_example()
+seed_council_examples()
 seed_metadata()
 app = FastAPI(title="Battery Timeline", version="0.1.0")
 

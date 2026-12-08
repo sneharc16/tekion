@@ -79,9 +79,15 @@ def test_semantic_claims_require_matching_evidence(case):
 
 
 def test_attack_target_relevance_and_applicability(case):
-    target = verify(arg(case, "health"), case)
+    oldest = min(case.select(name="health"), key=lambda f: f.as_of)
+    target = verify(Argument("seller_advocate", 1, "S1", (oldest.id,), action="offer_high"), case)
     q = Argument(
-        "skeptic", 2, "CQ_age", premise_ids(case, "age_days"), target=target["id"], kind="undercut"
+        "skeptic",
+        2,
+        "CQ_age",
+        tuple(f.id for f in case.select(name="age_days") if f.subject_id == oldest.subject_id),
+        target=target["id"],
+        kind="undercut",
     )
     assert verify(q, case, [target])["verified"]
     assert not verify(replace(q, target="missing"), case, [target])["verified"]

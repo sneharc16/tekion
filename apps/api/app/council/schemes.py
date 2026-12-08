@@ -5,6 +5,24 @@ from .facts import freeze, thaw, digest
 from .actions import OFFERS
 
 CATALOGUE = {
+    "T1": (
+        "Reading defense",
+        {"measurement", "assessment"},
+        {"rely_on_reading"},
+        "This eligible current-pack observation can be considered with its recorded limitations.",
+    ),
+    "T2": (
+        "Reading concern",
+        {"assessment"},
+        {"retest_before_relying"},
+        "A recorded conflict or integrity concern warrants another measurement.",
+    ),
+    "T3": (
+        "Correction review",
+        {"assessment"},
+        {"propose_supersession_review"},
+        "This entry is not eligible health evidence. Review its classification through the existing correction flow.",
+    ),
     "S1": (
         "Measurement",
         {"measurement", "assessment", "appraisal", "policy"},
@@ -67,6 +85,18 @@ CATALOGUE = {
     ),
 }
 QUESTIONS = {
+    "CQ_voi": (
+        "Test cost",
+        {"policy"},
+        False,
+        "The computed information value does not exceed the demo test cost.",
+    ),
+    "CQ_trial": (
+        "Disputed reading corroboration",
+        {"assessment"},
+        True,
+        "The disputed observation lacks independent corroboration or has unresolved integrity.",
+    ),
     "CQ_age": (
         "Reading freshness",
         {"measurement"},

@@ -393,3 +393,87 @@ def seed_vision_example():
             {"id": v["id"], "vehicle": v["id"], "ro": "RO-DEMO-VISION", "state": "Inspection open"},
         )
         s.commit()
+
+
+def seed_council_examples():
+    """Additive synthetic cases; existing ids and evidence are never overwritten."""
+    with Session(engine) as s:
+        serialize_write(s)
+        for suffix, scenario, history in (
+            (28, "Council: one old dashboard reading", [(450, 96, "OEM dashboard")]),
+            (
+                29,
+                "Council: unexplained BMS jump",
+                [
+                    (600, 89, "OEM diagnostic tool"),
+                    (350, 87, "OEM diagnostic tool"),
+                    (100, 85, "OEM diagnostic tool"),
+                    (5, 97, "OEM diagnostic tool"),
+                ],
+            ),
+        ):
+            vid = f"council-{suffix}"
+            if get(s, "vehicle", vid):
+                continue
+            v = {
+                "id": vid,
+                "stock": f"EV-24{suffix}",
+                "vin": f"DEMOCOUNCIL{suffix:06d}",
+                "make": "Chevrolet",
+                "model": "Bolt EV",
+                "year": 2023,
+                "miles": 42000,
+                "pack": "original",
+                "in_service": str(today() - timedelta(days=1400)),
+                "market": "US",
+                "sale_state": "IL",
+                "transfer_verified": False,
+                "warranty_start_verified": False,
+                "scenario": scenario,
+                "base": 18000,
+                "included": "no",
+                "revision": 1,
+                "provenance": "Demo fixture",
+                "identification_status": "Synthetic identity; not manufacturer verified",
+            }
+            put(s, "vehicle", vid, v)
+            put(
+                s,
+                "visit",
+                vid,
+                {
+                    "id": vid,
+                    "vehicle": vid,
+                    "ro": f"RO-DEMO-COUNCIL-{suffix}",
+                    "state": "Inspection open",
+                },
+            )
+            for index, (age, health, source) in enumerate(history):
+                rid = f"{vid}-{index}"
+                miles = 42000 - age * 20
+                put(
+                    s,
+                    "reading",
+                    rid,
+                    {
+                        "id": rid,
+                        "vehicle": vid,
+                        "pack": "original",
+                        "state": "confirmed",
+                        "measurement": "health",
+                        "basis": "usable capacity",
+                        "method": "BMS capacity estimate",
+                        "reference_basis": "Original usable capacity",
+                        "value": health,
+                        "raw_value": health,
+                        "source": source,
+                        "date": str(today() - timedelta(days=age)),
+                        "miles": miles,
+                        "original_odometer": miles,
+                        "unit": "mi",
+                        "actor": "Demo technician",
+                        "created_at": now(),
+                        "provenance": "Demo fixture",
+                    },
+                )
+        s.commit()

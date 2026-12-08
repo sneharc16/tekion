@@ -1,0 +1,734 @@
+{
+  "label": "Synthetic seeded scenarios; local CPU; full review includes VoI and 13 conditional reruns; not dealer outcomes.",
+  "cases": 26,
+  "maximum_ms": 151.23733296059072,
+  "median_ms": 122.81281303148717,
+  "python": "3.13.0",
+  "under_one_second": true,
+  "outcomes": [
+    {
+      "vehicle_id": "1",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 69.27197686346521,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 25.18,
+        "expected_loss_now": 69.27,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "2",
+      "decision": "hold_battery_claim",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "not_computable",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "reason": "Resolve valuation basis and obtain an available belief before this comparison."
+      },
+      "counterfactual_count": 1
+    },
+    {
+      "vehicle_id": "3",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 77.51201663379625,
+          "offer_mid": 428.1114996872445,
+          "offer_high": 928.0441088284326
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 24.47,
+        "expected_loss_now": 77.51,
+        "expected_loss_after": 53.04,
+        "p_decision_changes": 0.5076,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 1
+    },
+    {
+      "vehicle_id": "4",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 178.60077699324376,
+          "offer_mid": 59.89160542047763,
+          "offer_high": 267.8436095247022
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 15.78,
+        "expected_loss_now": 59.89,
+        "expected_loss_after": 44.12,
+        "p_decision_changes": 0.6235,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 2
+    },
+    {
+      "vehicle_id": "5",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 68.84481560646547,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 24.75,
+        "expected_loss_now": 68.84,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "6",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 68.84481560646547,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 24.75,
+        "expected_loss_now": 68.84,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "7",
+      "decision": "test_before_final_offer",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 426.2059228271502,
+          "offer_mid": 290.5303069408779,
+          "offer_high": 1397.5914975759026
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 233.58,
+        "expected_loss_now": 290.53,
+        "expected_loss_after": 56.95,
+        "p_decision_changes": 0.834,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "8",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 56.87402288950882,
+          "offer_mid": 56.87402288950882,
+          "offer_high": 56.87402288950882
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 0.0,
+        "expected_loss_now": 56.87402288950882,
+        "expected_loss_after": 56.87402288950882,
+        "p_decision_changes": 0.0,
+        "numerical_correction": 0.0,
+        "reason": "Offers do not move or the belief has no remaining variance."
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "9",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 69.27197686346521,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 25.18,
+        "expected_loss_now": 69.27,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "10",
+      "decision": "hold_battery_claim",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "not_computable",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "reason": "Resolve valuation basis and obtain an available belief before this comparison."
+      },
+      "counterfactual_count": 1
+    },
+    {
+      "vehicle_id": "11",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 110.92513988784424,
+          "offer_mid": 290.0734444300008,
+          "offer_high": 788.8201692863603
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 63.6,
+        "expected_loss_now": 110.93,
+        "expected_loss_after": 47.33,
+        "p_decision_changes": 0.834,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 1
+    },
+    {
+      "vehicle_id": "12",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 178.60077699324376,
+          "offer_mid": 59.89160542047763,
+          "offer_high": 267.8436095247022
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 15.78,
+        "expected_loss_now": 59.89,
+        "expected_loss_after": 44.12,
+        "p_decision_changes": 0.6235,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 2
+    },
+    {
+      "vehicle_id": "13",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 69.27197686346521,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 25.18,
+        "expected_loss_now": 69.27,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "14",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 69.27197686346521,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 25.18,
+        "expected_loss_now": 69.27,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "15",
+      "decision": "test_before_final_offer",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 426.2059228271503,
+          "offer_mid": 290.53030694087767,
+          "offer_high": 1397.5914975759024
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 233.55,
+        "expected_loss_now": 290.53,
+        "expected_loss_after": 56.98,
+        "p_decision_changes": 0.834,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "16",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 86.6791475711342,
+          "offer_mid": 86.6791475711342,
+          "offer_high": 86.6791475711342
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 0.0,
+        "expected_loss_now": 86.6791475711342,
+        "expected_loss_after": 86.6791475711342,
+        "p_decision_changes": 0.0,
+        "numerical_correction": 0.0,
+        "reason": "Offers do not move or the belief has no remaining variance."
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "17",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 68.84481560646547,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 24.75,
+        "expected_loss_now": 68.84,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "18",
+      "decision": "hold_battery_claim",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "not_computable",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "reason": "Resolve valuation basis and obtain an available belief before this comparison."
+      },
+      "counterfactual_count": 1
+    },
+    {
+      "vehicle_id": "19",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 173.6937116541406,
+          "offer_mid": 164.3097870280555,
+          "offer_high": 653.0480891581742
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 117.63,
+        "expected_loss_now": 164.31,
+        "expected_loss_after": 46.68,
+        "p_decision_changes": 0.9354,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 1
+    },
+    {
+      "vehicle_id": "20",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 178.60077699324376,
+          "offer_mid": 59.89160542047763,
+          "offer_high": 267.8436095247022
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 15.78,
+        "expected_loss_now": 59.89,
+        "expected_loss_after": 44.12,
+        "p_decision_changes": 0.6235,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 2
+    },
+    {
+      "vehicle_id": "21",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 69.27197686346521,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 25.18,
+        "expected_loss_now": 69.27,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "22",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 145.59885490969262,
+          "offer_mid": 68.84481560646547,
+          "offer_high": 334.06427499689346
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 24.75,
+        "expected_loss_now": 68.84,
+        "expected_loss_after": 44.09,
+        "p_decision_changes": 0.5683,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "23",
+      "decision": "test_before_final_offer",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 426.2059228271502,
+          "offer_mid": 290.5303069408779,
+          "offer_high": 1397.5914975759026
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 233.56,
+        "expected_loss_now": 290.53,
+        "expected_loss_after": 56.97,
+        "p_decision_changes": 0.834,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "24",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 102.59581938442126,
+          "offer_mid": 102.59581938442126,
+          "offer_high": 102.59581938442126
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 0.0,
+        "expected_loss_now": 102.59581938442126,
+        "expected_loss_after": 102.59581938442126,
+        "p_decision_changes": 0.0,
+        "numerical_correction": 0.0,
+        "reason": "Offers do not move or the belief has no remaining variance."
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "warranty-25",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 181.4607633729699,
+          "offer_mid": 66.05644394838183,
+          "offer_high": 387.09586226554165
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 20.03,
+        "expected_loss_now": 66.06,
+        "expected_loss_after": 46.03,
+        "p_decision_changes": 0.4224,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    },
+    {
+      "vehicle_id": "warranty-26",
+      "decision": "offer_mid",
+      "voi": {
+        "version": "council-voi-v1",
+        "status": "computed",
+        "test_cost": 150.0,
+        "assumptions": [
+          "Demo loss weights and test cost, not market calibration.",
+          "Normal belief, fixed 41-point quadrature over four standard deviations.",
+          "Hypothetical independent test has a comparable measurement method and reference.",
+          "Same-day test is correlated under interval-v1; existing engine gates remain.",
+          "The option to retain the current offer is included; test cost is separate."
+        ],
+        "belief_source": "kalman-v2-shadow",
+        "expected_losses": {
+          "offer_low": 181.4607633729699,
+          "offer_mid": 66.05644394838183,
+          "offer_high": 387.09586226554165
+        },
+        "test_noise_pp": 0.75,
+        "evsi": 20.03,
+        "expected_loss_now": 66.06,
+        "expected_loss_after": 46.03,
+        "p_decision_changes": 0.4224,
+        "numerical_correction": 0
+      },
+      "counterfactual_count": 3
+    }
+  ]
+}

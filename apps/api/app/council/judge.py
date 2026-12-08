@@ -15,7 +15,14 @@ def judge(case, arguments, labelling, positions):
     if allowed == {"resolve_valuation_basis"}:
         winner = "resolve_valuation_basis"
     elif supported:
-        winner = min(supported, key=lambda action: (-scores[action], TIE_ORDER.index(action)))
+        winner = min(
+            supported,
+            key=lambda action: (
+                -scores[action],
+                case.find("expected_loss_" + action, float("inf")),
+                TIE_ORDER.index(action),
+            ),
+        )
     else:
         winner = (
             "test_before_final_offer"

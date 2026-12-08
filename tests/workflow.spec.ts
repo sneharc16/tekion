@@ -67,7 +67,7 @@ test("capture through immutable report with SOC guard", async ({ page }) => {
     .toBeTruthy();
   await page.goto("/vehicles");
   await expect(page.locator(".loading")).toHaveCount(0);
-  await expect(page.getByText("27 vehicles in inventory")).toBeAttached();
+  await expect(page.getByText("29 vehicles in inventory")).toBeAttached();
   await page.screenshot({ path: "docs/queue-mobile.png", fullPage: true });
   await expect
     .poll(() =>

@@ -24,3 +24,13 @@ Build 1 implements the pure review engine. Interface and persistence requirement
 | G18 | Golden engine unchanged | unchanged domain.py | apps/api/tests/test_engine_snapshot.py::test_engine_v1_golden | 26 cases pass |
 
 Core timing: [core-timing.json](core-timing.json), 26 synthetic seeded cases on this local CPU; excludes the forthcoming VoI and counterfactual work. Preferred-extension search is omitted: grounded labelling determines decisions. No voting, LLM, write, report or offer action occurs inside the package.
+
+## Build 2 extensions
+
+- G1/G18: hypothetical_offer calls the unchanged domain functions on reconstructed typed data. test_hypothetical_offer_uses_unchanged_engine_and_does_not_mutate passes; 26 golden cases remain unchanged.
+- G3: computed scenario costs/losses become derived policy facts with source case hash and rule version. test_voi_nonnegative_deterministic_and_noise_reduces_information and test_counterfactuals_are_actual_reruns_and_dormant_voi pass.
+- G5/G6/G7: test_shadow_only_belief_does_not_become_vehicle_measurement passes.
+- G8: test_counterfactual_retains_unresolved_integrity and test_reading_trial_reuse_cannot_rely_even_with_corroboration pass.
+- G9: test_reading_trial_foreign_pack_or_id_rejected passes.
+- G11: full local review timing including VoI plus 13 reruns across 26 synthetic cases saved in build2-scenarios.json; maximum 151.24 ms in this run, below one second.
+- G16/G17 and role integration still await Build 3. No server Council persistence was added.

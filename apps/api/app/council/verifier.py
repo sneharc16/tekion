@@ -1,6 +1,6 @@
 """The clerk verifies evidence and semantics before arguments reach the judge."""
 
-from .actions import APPRAISAL, OFFERS
+from .actions import APPRAISAL, OFFERS, TRIAL
 from .schemes import CATALOGUE, QUESTIONS, sentence, weight
 
 
@@ -16,13 +16,13 @@ def result(argument, case, reason=None, guardrail=None):
     }
 
 
-def verify(argument, case, existing=()):
+def verify(argument, case, existing=(), kind="appraisal"):
     def strike(reason, guardrail):
         return result(argument, case, reason, guardrail)
 
     if argument.round not in (1, 2, 3):
         return strike("Round outside the fixed budget", "G11")
-    if argument.action and argument.action not in APPRAISAL:
+    if argument.action and argument.action not in (TRIAL if kind == "reading_trial" else APPRAISAL):
         return strike("Action is outside the closed menu", "G2")
     if bool(argument.action) == bool(argument.target):
         return strike("Choose exactly one conclusion", "G2")
@@ -64,6 +64,20 @@ def verify(argument, case, existing=()):
             )
         if argument.action not in actions:
             return strike("Scheme cannot support that action", "G5" if "absence" in kinds else "G2")
+        if argument.scheme_id.startswith("T"):
+            trial_subjects = {f.subject_id for f in case.select(name="trial_eligible")}
+            if any(f.subject_id not in trial_subjects for f in facts):
+                return strike("Trial premises belong to a different reading", "G9")
+            if kind != "reading_trial" or not {"trial_eligible"} <= names:
+                return strike("Trial scheme requires the reading trial case", "G2")
+            if argument.scheme_id == "T1" and not (
+                case.find("trial_eligible") and "health" in names
+            ):
+                return strike("This reading is not eligible current-pack health", "G9")
+            if argument.scheme_id == "T2" and not case.find("trial_concern"):
+                return strike("No recorded concern supports retesting this reading", "G14")
+            if argument.scheme_id == "T3" and case.find("trial_eligible"):
+                return strike("An eligible reading is not a classification error", "G14")
         required = {
             "S1": {"health"},
             "S2": {"health", "health_slope"},
@@ -139,11 +153,13 @@ def verify(argument, case, existing=()):
             "CQ_quality",
             "CQ_context",
             "CQ_shadow",
+            "CQ_voi",
         }
         if not shared and not global_question:
             return strike("Attack is unrelated to its target", "G14")
         name = argument.scheme_id
         required_question = {
+            "CQ_voi": "evsi",
             "CQ_single": "independent_dates",
             "CQ_warning": "warning_codes",
             "CQ_quality": "health_quality",
@@ -153,7 +169,18 @@ def verify(argument, case, existing=()):
         if name in required_question and required_question[name] not in names:
             return strike("Critical question does not cite its asserted evidence", "G14")
         valid = {
-            "CQ_age": any(f.name == "age_days" and f.value > 365 for f in facts),
+            "CQ_voi": "council_independent_test_cost" in names
+            and case.find("evsi") is not None
+            and case.find("evsi") <= case.find("council_independent_test_cost")
+            and target["scheme_id"] in {"S3", "S4", "S6", "S10"}
+            and target["conclusion"].get("supports_action") == "test_before_final_offer",
+            "CQ_trial": kind == "reading_trial"
+            and target["scheme_id"] == "T1"
+            and case.find("trial_concern")
+            and (case.find("trial_hard_integrity") or not case.find("trial_corroborated")),
+            "CQ_age": bool([f for f in facts if f.name == "age_days"])
+            and min(f.value for f in facts if f.name == "age_days") > 365
+            and target["scheme_id"] in {"S1", "S2", "S5", "S7", "S10"},
             "CQ_single": case.find("independent_dates", 0) < 2
             and target["scheme_id"] in {"S1", "S2", "S5", "S7", "S10"},
             "CQ_integrity": any(
