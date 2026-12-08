@@ -21,4 +21,4 @@
 | G17 | Case-file hash | test_hash_changes_on_reading_valuation_policy_and_integrity | Partial; read response recalculates, no persisted run/staleness audit |
 | G18 | Engine unchanged | test_engine_v1_golden (26 cases) | Pass |
 
-The requested full casebook, red-team unchanged-rate report and decision-quality simulation are not implemented. Council remains an independent hackathon prototype, not a security certification.
+The [synthetic red-team report](RESULTS.md) records strikes by guardrail. The full casebook and decision-quality simulation remain outstanding.

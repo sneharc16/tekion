@@ -23,3 +23,11 @@ Technician browser journey, full casebook and evaluation scripts/results remain.
 After Build 4 docs, corrected the technician allowlist fixture and reran the full backend suite: 283 passed; 26 golden cases included; one pre-existing Starlette/AnyIO deprecation warning. Ruff check/format, frontend Prettier, TypeScript typecheck and Vite production build passed. Focused Council browser checks: manager view (axe and 1440/768/390 overflow checks) and sales privacy: 2 passed. Full browser suite and technician browser role switch were not run/passed in this final checkpoint. Exact record: final-build-checks.json.
 
 The requested 30-case Council casebook, synthetic decision regret evaluation and red-team unchanged-rate report remain unimplemented; see RESULTS.md.
+
+## Synthetic verifier report and full-suite rerun
+
+Added a repeatable report over the 26 frozen engine scenarios. All seven adversaries ran independently against each baseline. All 182 arguments were struck and the recommended action stayed the same in every run. The [results and reproduction command](RESULTS.md) explain where missing premises limited guardrail coverage.
+
+Ruff lint and format, frontend formatting, TypeScript and the production build passed. The backend suite passed 283 tests. The Council and vision suites together passed 76 tests, including Council tests already counted in the backend total. Chromium passed all 20 journeys with synthetic models enabled and no skips. [Check record](final-build-checks.json)
+
+The 30-case casebook, decision-regret simulation, real dealer evaluation and dedicated technician browser journey remain open.

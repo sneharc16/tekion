@@ -11,4 +11,4 @@ Commits: 9cb5607, f0b2144, 7ab57ea, followed by the Build 4 documentation checkp
 
 Data available: existing synthetic inventory, shadow estimates, modeled cohort context, integrity flags and local synthetic vision outputs. Original detector weights and real dealer outcomes are absent.
 
-The 30-case adversarial JSON casebook, red-team unchanged-rate JSON and 2,000-case regret comparison are not complete. Existing unit/property tests and engine golden scenarios are not mislabeled as those deliverables.
+The red-team report now covers the existing engine scenarios. The separate 30-case casebook and 2,000-case regret comparison remain open. [Results](RESULTS.md)
