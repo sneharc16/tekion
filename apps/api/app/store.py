@@ -97,6 +97,9 @@ def migrate():
                 "INSERT INTO schema_migrations(version) SELECT 3 WHERE NOT EXISTS (SELECT 1 FROM schema_migrations WHERE version=3)"
             )
         )
+        migration = Path(__file__).resolve().parents[1] / "migrations/004_attachment_images.sql"
+        c.execute(text(migration.read_text()))
+        c.execute(text("INSERT INTO schema_migrations VALUES (4) ON CONFLICT(version) DO NOTHING"))
 
 
 def put(s, kind, id, data, dealer="demo"):

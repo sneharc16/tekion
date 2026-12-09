@@ -164,3 +164,8 @@ Intelligence prototype acceptance complete under the owner's amended scope. Rema
 Intelligence remains complete under the owner-approved synthetic prototype scope. Council Build 1 now adds a pure advisory engine without changing interval-v1, pricing, public reports or existing workflows. Owner removed the standalone Council API and optional LLM; four-build plan and exact checks are in ../council/PROGRESS.md. Build 1 checks: 267 backend / 55 Council / 26 golden, 18 browser passed, lint/format/type/build passed. Three builds remain.
 
 Council Build 2 complete: VoI/counterfactuals/reading trials and two additive synthetic examples. 281 backend, 69 Council, 26 golden; 18 browser passed. Two of four Council builds remain. See ../council/PROGRESS.md.
+
+
+### Integration follow-up · durable photo evidence
+
+JPEGs now share the dealer metadata transaction and database backup. Existing disk uploads can be copied with the idempotent backfill. See [integration audit](../reference-integration.md) for verification and deployment prerequisites. The earlier native OCR smoke attempt reported provider unavailable inside the sandbox. The installed in-process OCR provider read the synthetic 92% health sample in the fresh-process test.

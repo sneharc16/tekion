@@ -12,7 +12,6 @@ from apps.api.app.main import app, _sign_session
 from apps.api.app.store import engine, get, put, seed_vision_example, all_records
 from apps.api.app.ml.integrity import fingerprints, capture_time, distance, review
 from apps.api.app.ml.vin import valid
-from apps.api.app.adapters.files import images
 
 
 def picture(seed=173):
@@ -179,8 +178,8 @@ def test_exif_timestamp_kept_but_gps_and_maker_notes_not_stored():
     with Session(engine) as s:
         saved = get(s, "attachment", key)
     assert saved["captured_at"] == "2026-11-12T13:14:15"
-    assert set(saved) == {"id", "created_at", "dhash", "ahash", "captured_at"}
-    assert not Image.open(images.path(key)).getexif()
+    assert set(saved) == {"id", "created_at", "dhash", "ahash", "captured_at", "storage"}
+    assert not Image.open(io.BytesIO(c.get(f"/api/attachments/{key}").content)).getexif()
     # Idempotent re-upload must retain extraction and original upload time.
     with Session(engine) as s:
         saved["extraction"] = {"detected_vin": "11111111111111111"}

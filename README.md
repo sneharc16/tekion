@@ -59,7 +59,7 @@ npm ci
 
 Open **http://localhost:5173** and choose a seeded manager, technician or sales session. The backend validates the selected role. API documentation: http://localhost:8000/docs.
 
-SQLite records persist in `data/battery.db`; server-managed images persist in `data/uploads`. Migrations preserve existing records. The inventory includes 24 base vehicles, two warranty examples, one VIN example and two Council cases. No destructive reset occurs on startup.
+Records and private JPEGs persist together in SQLite or PostgreSQL. Earlier JPEGs remain readable from `UPLOAD_ROOT`. Before moving an existing installation, run `.venv/bin/python -m scripts.migrate_uploads` on the original host with its database and upload directory configured. Check the reported missing count before transporting the database. Migrations preserve existing records. The inventory includes 24 base vehicles, two warranty examples, one VIN example and two Council cases. No destructive reset occurs on startup.
 
 Configuration is read from environment variables. To load the shell-compatible example:
 
@@ -114,7 +114,7 @@ Explicit development reset (stop the working backend first):
 .venv/bin/python -m scripts.reset --confirm-demo-reset
 ```
 
-This deletes demo records/tokens and reseeds 29 vehicles. Image files are retained.
+This deletes demo records/tokens and reseeds 29 vehicles. Database-backed photos are included in the reset. Legacy filesystem uploads are retained.
 
 ## Public data and reports
 

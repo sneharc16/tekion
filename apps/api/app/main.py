@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from datetime import date, timedelta
 from typing import Literal
 from fastapi import FastAPI, Depends, HTTPException, Response, Request, UploadFile, File, Form
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from PIL import Image, ImageOps
@@ -40,7 +40,7 @@ from .security import staff_summary
 from .adapters.local_dms import LocalDMSAdapter
 from .adapters import tekion
 from . import calibration, realworld
-from .adapters.files import images
+from .adapters import files as images
 from .contracts import PublicReport, SourceRecord
 from sqlalchemy import text
 
@@ -817,11 +817,11 @@ async def upload(file: UploadFile = File(...), a=Depends(actor), s=Depends(db)):
     except Exception:
         fail("image", "Upload a readable PNG, JPEG or WebP image")
     id = hashlib.sha256(content).hexdigest()
-    images.save(id, im)
+    images.save(s, a["dealer"], id, im)
     from .adapters.vision import configured
 
     saved = get(s, "attachment", id, a["dealer"]) or {"id": id, "created_at": now()}
-    saved.update(**hashes, captured_at=captured_at)
+    saved.update(**hashes, captured_at=captured_at, storage="database")
     put(s, "attachment", id, saved, a["dealer"])
     audit(s, a, id, "Image uploaded; private integrity metadata recorded")
     return {
@@ -848,12 +848,26 @@ def attachment_integrity(
     )
 
 
+def private_image(s, a, record):
+    try:
+        return images.read(s, a["dealer"], record)
+    except FileNotFoundError:
+        fail(
+            "image_missing", "The saved image is unavailable. Upload the original photo again.", 404
+        )
+
+
 @app.get("/api/attachments/{id}")
 def attachment(id: str, a=Depends(actor), s=Depends(db)):
     permit(a, ["manager", "technician"])
-    if not get(s, "attachment", id, a["dealer"]):
+    record = get(s, "attachment", id, a["dealer"])
+    if not record:
         fail("not_found", "Attachment not found", 404)
-    return FileResponse(images.path(id), media_type="image/jpeg")
+    return Response(
+        private_image(s, a, record),
+        media_type="image/jpeg",
+        headers={"Cache-Control": "private, no-store"},
+    )
 
 
 class Decision(BaseModel):
@@ -1246,7 +1260,8 @@ def run_analysis(id, b, a, s):
         if prior["attachment"] != id:
             fail("operation_conflict", "Analysis identifier belongs to another image", 409)
         return prior
-    result = analyze(images.path(id), input_id=id)
+    with images.analysis_path(private_image(s, a, source)) as path:
+        result = analyze(path, input_id=id)
     serialize_write(s)
     prior = get(s, "vision_run", run_id, a["dealer"])
     if prior:
