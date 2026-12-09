@@ -44,6 +44,9 @@ from .adapters import files as images
 from .contracts import PublicReport, SourceRecord
 from sqlalchemy import text
 
+from .hosting import public_origin
+
+_PUBLIC_ORIGIN = public_origin()
 migrate()
 seed()
 seed_warranty_examples()
@@ -56,8 +59,7 @@ _allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
-if os.getenv("PUBLIC_BASE_URL"):
-    _allowed_origins.append(os.environ["PUBLIC_BASE_URL"].rstrip("/"))
+_allowed_origins.append(_PUBLIC_ORIGIN)
 _allowed_origins.extend(
     origin.strip().rstrip("/")
     for origin in os.getenv("ALLOWED_ORIGINS", "").split(",")
@@ -302,7 +304,7 @@ def login(body: Login, response: Response, s=Depends(db)):
         fail("demo_disabled", "Demo sessions are disabled", 403)
     a = {"role": body.role, "dealer": "demo", "expires_at": __import__("time").time() + 28800}
     token = _sign_session(a)
-    _secure = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+    _secure = os.getenv("VERCEL") == "1" or os.getenv("COOKIE_SECURE", "false").lower() == "true"
     response.set_cookie(
         "bt_session",
         token,
@@ -1131,7 +1133,7 @@ def public(token: str, request: Request, response: Response, s=Depends(db)):
 
 
 def link(token):
-    return os.getenv("PUBLIC_BASE_URL", "http://localhost:5173").rstrip("/") + "/r/" + token
+    return _PUBLIC_ORIGIN + "/r/" + token
 
 
 @app.get("/api/public/reports/{token}/qr")

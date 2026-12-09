@@ -29,3 +29,10 @@ For staff-only tools, sign in locally first. The manager vehicle response at `GE
 This branch can be demonstrated locally. Deployment remains a separate step. The serverless function needs a private `SESSION_SECRET` of at least 32 characters, durable PostgreSQL, and the public origin. Migration 004 stores private JPEGs alongside evidence metadata in the database. OCR uses a temporary file only while processing a request. On the original installation, `.venv/bin/python -m scripts.migrate_uploads` copies legacy photos into the database and reports any missing originals. Fixture mode keeps partner deliveries in the local outbox. Hosted model calls are disabled under the project rules; local help, browser capture and staff evidence analysis are available.
 
 Remaining evaluation work includes the larger Council casebook, synthetic appraisal-regret comparison, and real-dealer outcomes. Production authentication, hosting credentials, partner approval, and validation of buyer-facing claims are separate from the verified prototype workflows.
+
+
+### Hosting configuration check
+
+Set `DATABASE_URL` on the host to the managed PostgreSQL connection string, including the provider's TLS parameters. The API accepts `postgres://`, `postgresql://` and `postgresql+psycopg://` with the bundled psycopg driver. Set `PUBLIC_BASE_URL` to the exact public HTTPS origin used by buyers and `SESSION_SECRET` to a private random value of at least 32 characters. Hosted staff cookies use Secure automatically.
+
+The hosted entry point was exercised locally with a disposable PostgreSQL 18.6 database, a `postgres://` connection and an HTTPS test origin. A manager published a synthetic report. An anonymous client retrieved the snapshot, QR image and PDF. Both the web QR and the printed PDF QR decoded to the exact public URL for that version. The SQLite and vision suites passed 348 tests. All 11 Chromium journeys passed. Ruff, typecheck and the production build passed; frontend formatting continues to flag the 12 inherited reference files.

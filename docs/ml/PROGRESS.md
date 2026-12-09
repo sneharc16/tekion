@@ -169,3 +169,5 @@ Council Build 2 complete: VoI/counterfactuals/reading trials and two additive sy
 ### Integration follow-up · durable photo evidence
 
 JPEGs now share the dealer metadata transaction and database backup. Existing disk uploads can be copied with the idempotent backfill. See [integration audit](../reference-integration.md) for verification and deployment prerequisites. The earlier native OCR smoke attempt reported provider unavailable inside the sandbox. The installed in-process OCR provider read the synthetic 92% health sample in the fresh-process test.
+
+Hosted-mode follow-up verified managed PostgreSQL URL handling, secure cookies and matching public and printed QR links. See [release settings and checks](../reference-integration.md).

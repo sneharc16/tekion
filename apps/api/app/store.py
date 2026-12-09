@@ -5,13 +5,11 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 from pathlib import Path
 
-if os.getenv("VERCEL") == "1":
-    database_url = os.getenv("DATABASE_URL", "")
-    if not database_url or database_url.startswith("sqlite"):
-        raise RuntimeError("Serverless deployment requires a durable PostgreSQL DATABASE_URL")
-else:
+from .hosting import database_connection_url
+
+database_url = database_connection_url()
+if os.getenv("VERCEL") != "1":
     Path("data").mkdir(exist_ok=True)
-    database_url = os.getenv("DATABASE_URL", "sqlite:///./data/battery.db")
 
 engine = create_engine(
     database_url,
