@@ -12,12 +12,20 @@ with tempfile.TemporaryDirectory(prefix="battery-e2e-") as directory:
     env = dict(
         os.environ,
         DATABASE_URL="sqlite:///" + str(Path(directory) / "e2e.db"),
+        UPLOAD_ROOT=str(Path(directory) / "uploads"),
         DEMO_MODE="true",
         DATA_MODE="fixture",
         ASSESSMENT_DATE="2026-11-16",
         PUBLIC_BASE_URL="http://127.0.0.1:5175",
         VITE_API_TARGET="http://127.0.0.1:8001",
+        VISION_TIMEOUT_S=os.getenv("VISION_TIMEOUT_S", "60"),
     )
+    # Use the cross-platform local provider only when its pinned artifacts are ready.
+    if not env.get("VISION_PROVIDER"):
+        from apps.api.app.adapters.vision import inprocess_ready
+
+        if inprocess_ready():
+            env["VISION_PROVIDER"] = "inprocess"
     processes = []
 
     def stop(*args):

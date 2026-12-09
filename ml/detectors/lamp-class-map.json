@@ -1,0 +1,12 @@
+{
+  "Anti Lock Braking System": "anti_lock_braking",
+  "Braking System Issue": "braking_system_issue",
+  "Charging System Issue": "charging_system_issue",
+  "Check Engine": "check_engine",
+  "Electronic Stability Problem (ESP)": "esp",
+  "Engine Overheating Warning Light": "engine_overheating",
+  "Low Engine Oil Warning Light": "low_engine_oil",
+  "Low Tire Pressure Warning Light": "low_tire_pressure",
+  "Master warning light": "master_warning",
+  "SRS-Airbag": "srs_airbag"
+}

@@ -1,0 +1,56 @@
+{
+  "retrieved_at": "2026-11-29T04:18:29.024860+00:00",
+  "climates": {
+    "mild": {
+      "city": "San Francisco",
+      "file": "ml/cohort/climates/mild.csv",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.77&longitude=-122.42&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m&timezone=UTC",
+      "sha256": "cf29687358783a5d1ad3a6fb75a110dd1ff3e5efbc9ab98fb5720ffbdfa0f7cf",
+      "year": 2025,
+      "attribution": "Open-Meteo historical weather / underlying reanalysis data",
+      "note": "Ambient temperature proxy, not measured pack temperature or vehicle lifetime climate"
+    },
+    "hot": {
+      "city": "Phoenix",
+      "file": "ml/cohort/climates/hot.csv",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.45&longitude=-112.07&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m&timezone=UTC",
+      "sha256": "33742040e751bee9bac032cdfbb6bafbd85dc8c37224b2d7e71d5b5ec2f35f5c",
+      "year": 2025,
+      "attribution": "Open-Meteo historical weather / underlying reanalysis data",
+      "note": "Ambient temperature proxy, not measured pack temperature or vehicle lifetime climate"
+    },
+    "cold": {
+      "city": "Minneapolis",
+      "file": "ml/cohort/climates/cold.csv",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.98&longitude=-93.27&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m&timezone=UTC",
+      "sha256": "b5778c73a12d1a6ba83ba884929f19027df08514149d18fea5f516e04ac3db03",
+      "year": 2025,
+      "attribution": "Open-Meteo historical weather / underlying reanalysis data",
+      "note": "Ambient temperature proxy, not measured pack temperature or vehicle lifetime climate"
+    },
+    "chicago": {
+      "city": "Chicago",
+      "file": "ml/cohort/climates/chicago.csv",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.88&longitude=-87.63&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m&timezone=UTC",
+      "sha256": "be4bed9b6521aaa7e3b272cdf7979b2150e31e3e59c3d130f9e7d1d42dea2eee",
+      "year": 2025,
+      "attribution": "Open-Meteo historical weather / underlying reanalysis data",
+      "note": "Ambient temperature proxy, not measured pack temperature or vehicle lifetime climate"
+    }
+  },
+  "profiles": {
+    "personal_ev_smallbatt.csv": {
+      "file": "ml/cohort/profiles/personal_ev_smallbatt.csv",
+      "source_url": "https://raw.githubusercontent.com/NatLabRockies/BLAST-Lite/991591726c07c74b5d8131e9090fee190d2e5d57/examples/application%20profiles/Electric%20vehicle/personal_ev_smallbatt.csv",
+      "sha256": "9b5cbf2fe112a9ccc43645f5ccf849085a3b4e6fae4c4e4ef251c8aab256ff83",
+      "license": "BLAST-Lite repository BSD-3-Clause; preserve LICENSE/NOTICE"
+    },
+    "personal_ev_largebatt.csv": {
+      "file": "ml/cohort/profiles/personal_ev_largebatt.csv",
+      "source_url": "https://raw.githubusercontent.com/NatLabRockies/BLAST-Lite/991591726c07c74b5d8131e9090fee190d2e5d57/examples/application%20profiles/Electric%20vehicle/personal_ev_largebatt.csv",
+      "sha256": "e7dc029412b139df3c4f3caacd14179e1b48309fe2ddd390edee0fa4e7b9ff48",
+      "license": "BLAST-Lite repository BSD-3-Clause; preserve LICENSE/NOTICE"
+    }
+  },
+  "profile_source_revision": "991591726c07c74b5d8131e9090fee190d2e5d57"
+}

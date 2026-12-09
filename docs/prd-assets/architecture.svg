@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="499.27559055118115" height="210" preserveAspectRatio="xMinYMin meet" viewBox="0 0 499 210" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="499.27559055118115" height="210"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-210)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="145" width="145" height="56" rx="10" ry="10" style="stroke: rgb(87%,90%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="12" y="178" style="font-family: Vera-Bold; font-size: 10px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,356) scale(1,-1)">React client</text>
+			<text x="12" y="161" style="font-family: Vera; font-size: 8px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,322) scale(1,-1)">Forms · Timeline · Reports</text>
+			<rect x="175" y="145" width="145" height="56" rx="10" ry="10" style="stroke: rgb(87%,90%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="187" y="178" style="font-family: Vera-Bold; font-size: 10px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,356) scale(1,-1)">FastAPI</text>
+			<text x="187" y="161" style="font-family: Vera; font-size: 8px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,322) scale(1,-1)">Permissions · Validation</text>
+			<rect x="350" y="145" width="145" height="56" rx="10" ry="10" style="stroke: rgb(87%,90%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="362" y="178" style="font-family: Vera-Bold; font-size: 10px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,356) scale(1,-1)">Python domain</text>
+			<text x="362" y="161" style="font-family: Vera; font-size: 8px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,322) scale(1,-1)">Health · Warranty · Policy</text>
+			<rect x="0" y="30" width="145" height="65" rx="10" ry="10" style="stroke: rgb(87%,90%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="12" y="72" style="font-family: Vera-Bold; font-size: 10px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,144) scale(1,-1)">Local adapters</text>
+			<text x="12" y="46" style="font-family: Vera; font-size: 8px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,92) scale(1,-1)">DMS · Uploads · OCR</text>
+			<rect x="175" y="30" width="145" height="65" rx="10" ry="10" style="stroke: rgb(87%,90%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="187" y="72" style="font-family: Vera-Bold; font-size: 10px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,144) scale(1,-1)">Persistent records</text>
+			<text x="187" y="46" style="font-family: Vera; font-size: 8px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,92) scale(1,-1)">SQLite / PostgreSQL</text>
+			<rect x="350" y="30" width="145" height="65" rx="10" ry="10" style="stroke: rgb(87%,90%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="362" y="72" style="font-family: Vera-Bold; font-size: 10px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,144) scale(1,-1)">Public adapters</text>
+			<text x="362" y="46" style="font-family: Vera; font-size: 8px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,92) scale(1,-1)">vPIC · Recalls · EPA</text>
+			<path d="M 145,173 L 175,173 Z" style="stroke: rgb(0%,49%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 320,173 L 350,173 Z" style="stroke: rgb(0%,49%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 247,145 L 247,95 Z" style="stroke: rgb(0%,49%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 175,155 L 73,95 Z" style="stroke: rgb(0%,49%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 320,155 L 423,95 Z" style="stroke: rgb(0%,49%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<text x="133.12595445527808" y="3" style="font-family: Vera; font-size: 8.5px;fill: rgb(33%,40%,41%); stroke:none;" transform="translate(0,6) scale(1,-1)">Published web + PDF use the same sanitized snapshot</text>
+		</g>
+	</g>
+</svg>

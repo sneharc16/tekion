@@ -36,6 +36,10 @@ class DealerRecord(BaseModel):
 
 
 class PublicReading(BaseModel):
+    capture: (
+        Literal["Manual entry", "Photo, reviewed by staff", "Scan-tool log, reviewed by staff"]
+        | None
+    ) = None
     date: str
     value: float = Field(ge=0, le=100)
     source: str
@@ -53,6 +57,7 @@ class PublicReport(BaseModel):
     quality: str
     reason: str
     warnings: list[str]
+    life: dict | None = None
     readings: list[PublicReading]
     pack: str
     pack_context: dict | None = None
@@ -62,6 +67,7 @@ class PublicReport(BaseModel):
     as_of: str
     expires_on: str | None = None
     generated_at: str
+    evidence_basis: dict | None = None
     limitations: str
     version: int
     status: str

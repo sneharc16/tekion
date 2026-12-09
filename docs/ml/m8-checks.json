@@ -1,0 +1,36 @@
+{
+  "milestone": "M8",
+  "backend_original_baseline": 57,
+  "backend_before": 208,
+  "backend_passed": 208,
+  "vision_passed": 4,
+  "browser": {
+    "startTime": "2026-11-30T11:35:36.554Z",
+    "duration": 45881.563,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "visual_review": [
+    "intelligence-390.png",
+    "intelligence-768.png",
+    "intelligence-1440.png"
+  ],
+  "accessibility": "Intelligence section: zero enabled axe violations at all three widths after fixing kicker contrast; core suite also passes",
+  "resolved_failures": [
+    "Sandbox test server could not bind; rerun with approved execution",
+    "Small green kicker failed contrast (3.05:1); changed to darker green-ink and final browser suite passed"
+  ],
+  "warnings": [
+    "Existing Starlette/anyio BlockingPortal deprecation"
+  ],
+  "golden_json": "unchanged",
+  "main_api_requirements": "unchanged",
+  "pdf": "M7 verified manual and scan snapshots/QR; no PDF rendering code changed in M8"
+}

@@ -1,0 +1,7 @@
+{
+  "version": "scan-presets-v1",
+  "presets": [
+    {"id":"voltvault-sample", "required":["timestamp","soh_pct"], "mapping":{"timestamp":"timestamp","soh":"soh_pct","soc":"soc_pct","odometer":"odometer_mi","charge_kwh":"charge_kwh","current":"pack_current_a","min_cell_v":"min_cell_v","max_cell_v":"max_cell_v","min_temp_c":"min_temp_c","max_temp_c":"max_temp_c"}, "odometer_unit":"mi"},
+    {"id":"generic-labelled-bms", "required":["Timestamp","SOH (%)"], "mapping":{"timestamp":"Timestamp","soh":"SOH (%)","soc":"SOC (%)","odometer":"Odometer (km)","voltage":"Pack voltage (V)","current":"Pack current (A)"},"odometer_unit":"km"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "milestone": "M4",
+  "backend_passed": 183,
+  "backend_before": 176,
+  "browser": {
+    "startTime": "2026-11-29T09:04:44.869Z",
+    "duration": 45583.116,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "visual_review": [
+    "cohort-390.png",
+    "cohort-1440.png",
+    "backtest.png"
+  ],
+  "cohort_simulations": 96,
+  "golden_json": "unchanged",
+  "note": "Local macOS CPU; no Linux/container or real-vehicle calibration claim"
+}

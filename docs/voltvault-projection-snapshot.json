@@ -1,0 +1,133 @@
+{
+  "title": "Battery Health Report",
+  "subtitle": "Dealer-issued evidence summary",
+  "vehicle": "2023 Chevrolet Bolt EV",
+  "vin": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022000001",
+  "miles": 28450.0,
+  "interval": [
+    89,
+    94
+  ],
+  "last": {
+    "date": "2026-10-22",
+    "value": 91.4
+  },
+  "quality": "strong",
+  "reason": "Based on 4 independent reading dates over 625 days",
+  "warnings": [],
+  "life": {
+    "method": "remaining-life-v1",
+    "status": "projected",
+    "reason": "Continues the observed 2.0 percentage-point-per-year loss",
+    "annual_loss_pp": 2.05,
+    "annual_miles": 11396,
+    "horizon_months": 240,
+    "thresholds": [
+      {
+        "percent": 80.0,
+        "label": "Illustrative capacity reference",
+        "state": "projected",
+        "months_range": [
+          53,
+          82
+        ],
+        "miles_range": [
+          50500,
+          78000
+        ],
+        "beyond_horizon": false
+      },
+      {
+        "percent": 70.0,
+        "label": "Illustrative capacity reference",
+        "state": "projected",
+        "months_range": [
+          111,
+          140
+        ],
+        "miles_range": [
+          105500,
+          133000
+        ],
+        "beyond_horizon": false
+      }
+    ],
+    "disclaimer": "Projection continues the observed capacity trend. It is an illustrative estimate, not a failure prediction, remaining-life guarantee or manufacturer determination. Thresholds are serviceability references, not warranty eligibility tests."
+  },
+  "readings": [
+    {
+      "date": "2025-02-04",
+      "value": 95.0,
+      "source": "OEM diagnostic tool",
+      "miles": 8650.0
+    },
+    {
+      "date": "2025-09-12",
+      "value": 93.8,
+      "source": "OEM diagnostic tool",
+      "miles": 15150.0
+    },
+    {
+      "date": "2026-04-20",
+      "value": 92.6,
+      "source": "OEM diagnostic tool",
+      "miles": 21650.0
+    },
+    {
+      "date": "2026-10-22",
+      "value": 91.4,
+      "source": "OEM diagnostic tool",
+      "miles": 28150.0
+    }
+  ],
+  "pack": "original",
+  "pack_context": {
+    "start_date": "2023-04-18",
+    "verification": "demo fixture"
+  },
+  "warranty": "Needs warranty verification. Verify: US warranty market, sale jurisdiction, ownership and transfer eligibility",
+  "coverage": {
+    "status": "Needs warranty verification",
+    "time_remaining": null,
+    "miles_remaining": null,
+    "reason": "Verify: US warranty market, sale jurisdiction, ownership and transfer eligibility",
+    "rule": {
+      "version": "chevrolet-us-2023-bolt-ev-v1",
+      "manufacturer": "Chevrolet",
+      "model": "Bolt EV",
+      "years": [
+        2023
+      ],
+      "market": "US",
+      "duration_years": 8,
+      "mileage_limit": 100000,
+      "mileage_basis": "absolute",
+      "capacity_threshold": 60,
+      "start_basis": "Original delivery or first use; no automatic replacement reset",
+      "transfer": "Remaining electric-vehicle coverage transfers to subsequent owners within the original term",
+      "source": "https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/5000/MA5698/en_US/5.0/23_CHEV_WM_en_US_U_16451727B_2022AUG29_Rvsd1.pdf",
+      "locator": "2023 booklet, printed pages 5, 7 and 12",
+      "verified_date": "2026-11-17",
+      "status": "verified",
+      "notes": "Certified dealer determines capacity below 60%. US registration and normal operation required; salvage/total-loss exclusions apply. Original vehicle term only; recall replacement programs require separate evidence."
+    },
+    "missing_inputs": [
+      "US warranty market",
+      "sale jurisdiction",
+      "ownership and transfer eligibility"
+    ]
+  },
+  "dealer": "Northline Motors \u00b7 Demo data",
+  "as_of": "2026-11-16",
+  "expires_on": "2027-02-14",
+  "generated_at": "2026-11-27T22:26:55.065040+00:00",
+  "evidence_basis": {
+    "state": "history",
+    "intake_readings": 0,
+    "service_readings": 4
+  },
+  "limitations": "Illustrative estimate from available capacity readings. Not independent certification or a guarantee of future performance. Current pack only.",
+  "version": 1,
+  "status": "published",
+  "integrity": "d830df937406889ae3f0b4db390e2061bbf0abc2dfa6d419b19d042b4b24125a"
+}

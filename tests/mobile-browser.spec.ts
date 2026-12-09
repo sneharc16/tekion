@@ -10,10 +10,10 @@ test("touch capture, pack boundary and public report on a mobile browser", async
   page,
   browserName,
 }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Continue as manager" }).tap();
+  await page.goto("/login");
+  await page.getByRole("button", { name: /Used-car manager/ }).tap();
   await expect(
-    page.getByRole("heading", { name: "EV battery appraisals" }),
+    page.getByRole("navigation", { name: "Main navigation" }),
   ).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   await expect(navigation).toBeInViewport();
@@ -79,7 +79,8 @@ test("touch capture, pack boundary and public report on a mobile browser", async
   await expect(
     page.getByText("Pack replacement", { exact: true }).first(),
   ).toBeVisible();
-  await expect(page.locator(".recharts-line-curve")).toHaveCount(2);
+  // One line per pack segment in the Timeline chart (the forecast chart is separate).
+  await expect(page.locator(".chart .recharts-line-curve")).toHaveCount(2);
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: `docs/detail-viewport-${browserName}.png` });
   await page.screenshot({

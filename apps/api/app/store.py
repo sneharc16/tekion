@@ -5,8 +5,16 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 from pathlib import Path
 
-Path("data").mkdir(exist_ok=True)
-engine = create_engine(os.getenv("DATABASE_URL", "sqlite:///./data/battery.db"))
+from .hosting import database_connection_url
+
+database_url = database_connection_url()
+if os.getenv("VERCEL") != "1":
+    Path("data").mkdir(exist_ok=True)
+
+engine = create_engine(
+    database_url,
+    connect_args={"check_same_thread": False} if database_url.startswith("sqlite") else {},
+)
 
 
 def serialize_write(connection):
@@ -87,6 +95,9 @@ def migrate():
                 "INSERT INTO schema_migrations(version) SELECT 3 WHERE NOT EXISTS (SELECT 1 FROM schema_migrations WHERE version=3)"
             )
         )
+        migration = Path(__file__).resolve().parents[1] / "migrations/004_attachment_images.sql"
+        c.execute(text(migration.read_text()))
+        c.execute(text("INSERT INTO schema_migrations VALUES (4) ON CONFLICT(version) DO NOTHING"))
 
 
 def put(s, kind, id, data, dealer="demo"):
@@ -96,6 +107,7 @@ def put(s, kind, id, data, dealer="demo"):
         ),
         {"k": kind, "i": id, "d": dealer, "p": json.dumps(data)},
     )
+    s.info.pop(("records", kind, dealer), None)
 
 
 def get(s, kind, id, dealer="demo"):
@@ -107,13 +119,19 @@ def get(s, kind, id, dealer="demo"):
 
 
 def all_records(s, kind, dealer="demo"):
-    return [
-        json.loads(r)
-        for r in s.execute(
-            text("SELECT payload FROM records WHERE kind=:k AND dealer=:d"),
-            {"k": kind, "d": dealer},
-        ).scalars()
-    ]
+    """Every record of a kind. The raw rows are cached on the request's session, so list
+    views that assess each vehicle read each table once, not once per vehicle; put()
+    clears the cached kind, and every call parses fresh copies callers may mutate."""
+    key = ("records", kind, dealer)
+    rows = s.info.get(key)
+    if rows is None:
+        rows = s.info[key] = list(
+            s.execute(
+                text("SELECT payload FROM records WHERE kind=:k AND dealer=:d"),
+                {"k": kind, "d": dealer},
+            ).scalars()
+        )
+    return [json.loads(r) for r in rows]
 
 
 def consume_public_request(client_key, window):
@@ -341,4 +359,129 @@ def seed_metadata():
                         attachment=r.get("attachment"),
                     )
                     put(s, "source", r["id"], source.model_dump())
+        s.commit()
+
+
+def seed_vision_example():
+    """Additive synthetic identity; never overwrite existing inventory or working evidence."""
+    from .ml.vin import check_digit
+
+    with Session(engine) as s:
+        serialize_write(s)
+        if get(s, "vehicle", "vision-27"):
+            return
+        template = "SYNTH0000T0000027"
+        vin = template[:8] + check_digit(template) + template[9:]
+        v = {
+            "id": "vision-27",
+            "stock": "EV-2427",
+            "vin": vin,
+            "make": "Chevrolet",
+            "model": "Bolt EV",
+            "year": 2023,
+            "miles": 28500,
+            "pack": "original",
+            "in_service": str(today() - timedelta(days=1000)),
+            "market": "US",
+            "sale_state": "IL",
+            "transfer_verified": False,
+            "warranty_start_verified": False,
+            "scenario": "Synthetic VIN capture",
+            "base": 18000,
+            "included": "no",
+            "revision": 1,
+            "provenance": "Demo fixture",
+            "identification_status": "Synthetic VIN; not manufacturer verified",
+        }
+        put(s, "vehicle", v["id"], v)
+        put(
+            s,
+            "visit",
+            v["id"],
+            {"id": v["id"], "vehicle": v["id"], "ro": "RO-DEMO-VISION", "state": "Inspection open"},
+        )
+        s.commit()
+
+
+def seed_council_examples():
+    """Additive synthetic cases; existing ids and evidence are never overwritten."""
+    with Session(engine) as s:
+        serialize_write(s)
+        for suffix, scenario, history in (
+            (28, "Council: one old dashboard reading", [(450, 96, "OEM dashboard")]),
+            (
+                29,
+                "Council: unexplained BMS jump",
+                [
+                    (600, 89, "OEM diagnostic tool"),
+                    (350, 87, "OEM diagnostic tool"),
+                    (100, 85, "OEM diagnostic tool"),
+                    (5, 97, "OEM diagnostic tool"),
+                ],
+            ),
+        ):
+            vid = f"council-{suffix}"
+            if get(s, "vehicle", vid):
+                continue
+            v = {
+                "id": vid,
+                "stock": f"EV-24{suffix}",
+                "vin": f"DEMOCOUNCIL{suffix:06d}",
+                "make": "Chevrolet",
+                "model": "Bolt EV",
+                "year": 2023,
+                "miles": 42000,
+                "pack": "original",
+                "in_service": str(today() - timedelta(days=1400)),
+                "market": "US",
+                "sale_state": "IL",
+                "transfer_verified": False,
+                "warranty_start_verified": False,
+                "scenario": scenario,
+                "base": 18000,
+                "included": "no",
+                "revision": 1,
+                "provenance": "Demo fixture",
+                "identification_status": "Synthetic identity; not manufacturer verified",
+            }
+            put(s, "vehicle", vid, v)
+            put(
+                s,
+                "visit",
+                vid,
+                {
+                    "id": vid,
+                    "vehicle": vid,
+                    "ro": f"RO-DEMO-COUNCIL-{suffix}",
+                    "state": "Inspection open",
+                },
+            )
+            for index, (age, health, source) in enumerate(history):
+                rid = f"{vid}-{index}"
+                miles = 42000 - age * 20
+                put(
+                    s,
+                    "reading",
+                    rid,
+                    {
+                        "id": rid,
+                        "vehicle": vid,
+                        "pack": "original",
+                        "state": "confirmed",
+                        "measurement": "health",
+                        "basis": "usable capacity",
+                        "method": "BMS capacity estimate",
+                        "reference_basis": "Original usable capacity",
+                        "value": health,
+                        "raw_value": health,
+                        "source": source,
+                        "date": str(today() - timedelta(days=age)),
+                        "miles": miles,
+                        "original_odometer": miles,
+                        "unit": "mi",
+                        "actor": "Demo technician",
+                        "created_at": now(),
+                        "provenance": "Demo fixture",
+                    },
+                )
         s.commit()

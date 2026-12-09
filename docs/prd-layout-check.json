@@ -1,0 +1,356 @@
+{
+  "pages": 50,
+  "source_words": 16733,
+  "layout": [
+    {
+      "page": 1,
+      "title": "Battery Timeline",
+      "measured_height": 519.4,
+      "available_height": 715.9,
+      "words": 153
+    },
+    {
+      "page": 2,
+      "title": "02 Executive summary and document control",
+      "measured_height": 499.2,
+      "available_height": 715.9,
+      "words": 300
+    },
+    {
+      "page": 3,
+      "title": "03 Contents",
+      "measured_height": 572.7,
+      "available_height": 715.9,
+      "words": 463
+    },
+    {
+      "page": 4,
+      "title": "04 Problem statement",
+      "measured_height": 483.2,
+      "available_height": 715.9,
+      "words": 329
+    },
+    {
+      "page": 5,
+      "title": "05 Company and hackathon context",
+      "measured_height": 483.2,
+      "available_height": 715.9,
+      "words": 307
+    },
+    {
+      "page": 6,
+      "title": "06 Product strategy and differentiation hypothesis",
+      "measured_height": 523.4,
+      "available_height": 715.9,
+      "words": 349
+    },
+    {
+      "page": 7,
+      "title": "07 Users, permissions and jobs to be done",
+      "measured_height": 652.2,
+      "available_height": 715.9,
+      "words": 368
+    },
+    {
+      "page": 8,
+      "title": "08 End-to-end journey and handoff",
+      "measured_height": 521.6,
+      "available_height": 715.9,
+      "words": 348
+    },
+    {
+      "page": 9,
+      "title": "09 Scope and delivery status",
+      "measured_height": 634.2,
+      "available_height": 715.9,
+      "words": 367
+    },
+    {
+      "page": 10,
+      "title": "10 Success measures and validation plan",
+      "measured_height": 595.6,
+      "available_height": 715.9,
+      "words": 374
+    },
+    {
+      "page": 11,
+      "title": "11 Information architecture and operational states",
+      "measured_height": 640.8,
+      "available_height": 715.9,
+      "words": 356
+    },
+    {
+      "page": 12,
+      "title": "12 Desktop work queue design",
+      "measured_height": 675.9,
+      "available_height": 715.9,
+      "words": 210
+    },
+    {
+      "page": 13,
+      "title": "13 Work queue requirements and filtering",
+      "measured_height": 469.0,
+      "available_height": 715.9,
+      "words": 344
+    },
+    {
+      "page": 14,
+      "title": "14 Vehicle workspace and health summary",
+      "measured_height": 666.0,
+      "available_height": 715.9,
+      "words": 222
+    },
+    {
+      "page": 15,
+      "title": "15 Timeline and evidence presentation",
+      "measured_height": 497.4,
+      "available_height": 715.9,
+      "words": 347
+    },
+    {
+      "page": 16,
+      "title": "16 Mobile service capture design",
+      "measured_height": 543.6,
+      "available_height": 715.9,
+      "words": 189
+    },
+    {
+      "page": 17,
+      "title": "17 Capture validation and review rules",
+      "measured_height": 661.4,
+      "available_height": 715.9,
+      "words": 393
+    },
+    {
+      "page": 18,
+      "title": "18 Image upload, OCR and provider boundaries",
+      "measured_height": 509.2,
+      "available_height": 715.9,
+      "words": 331
+    },
+    {
+      "page": 19,
+      "title": "19 Evidence lifecycle, amendments and provenance",
+      "measured_height": 632.6,
+      "available_height": 715.9,
+      "words": 379
+    },
+    {
+      "page": 20,
+      "title": "20 Battery terminology and measurement model",
+      "measured_height": 547.6,
+      "available_height": 715.9,
+      "words": 349
+    },
+    {
+      "page": 21,
+      "title": "21 Assessment eligibility and comparability",
+      "measured_height": 551.8,
+      "available_height": 715.9,
+      "words": 345
+    },
+    {
+      "page": 22,
+      "title": "22 Deterministic interval calculation",
+      "measured_height": 523.4,
+      "available_height": 715.9,
+      "words": 342
+    },
+    {
+      "page": 23,
+      "title": "23 Evidence quality, trend and conditional scenarios",
+      "measured_height": 575.0,
+      "available_height": 715.9,
+      "words": 371
+    },
+    {
+      "page": 24,
+      "title": "24 Pack segments and service context",
+      "measured_height": 507.4,
+      "available_height": 715.9,
+      "words": 347
+    },
+    {
+      "page": 25,
+      "title": "25 Warranty registry and supported combinations",
+      "measured_height": 577.2,
+      "available_height": 715.9,
+      "words": 314
+    },
+    {
+      "page": 26,
+      "title": "26 Warranty application and headroom calculation",
+      "measured_height": 523.4,
+      "available_height": 715.9,
+      "words": 343
+    },
+    {
+      "page": 27,
+      "title": "27 Starting value and battery adjustment policy",
+      "measured_height": 557.4,
+      "available_height": 715.9,
+      "words": 341
+    },
+    {
+      "page": 28,
+      "title": "28 Appraisal acceptance, overrides and audit",
+      "measured_height": 547.6,
+      "available_height": 715.9,
+      "words": 345
+    },
+    {
+      "page": 29,
+      "title": "29 Buyer report experience",
+      "measured_height": 620.0,
+      "available_height": 715.9,
+      "words": 201
+    },
+    {
+      "page": 30,
+      "title": "30 Publication, privacy, QR and PDF",
+      "measured_height": 497.4,
+      "available_height": 715.9,
+      "words": 330
+    },
+    {
+      "page": 31,
+      "title": "31 Vehicle identity and recall context",
+      "measured_height": 469.0,
+      "available_height": 715.9,
+      "words": 322
+    },
+    {
+      "page": 32,
+      "title": "32 EPA matching, cache behavior and source integrity",
+      "measured_height": 509.2,
+      "available_height": 715.9,
+      "words": 349
+    },
+    {
+      "page": 33,
+      "title": "33 System architecture and implementation choices",
+      "measured_height": 644.2,
+      "available_height": 715.9,
+      "words": 250
+    },
+    {
+      "page": 34,
+      "title": "34 Data model and contract coverage",
+      "measured_height": 642.6,
+      "available_height": 715.9,
+      "words": 366
+    },
+    {
+      "page": 35,
+      "title": "35 Read APIs and response boundaries",
+      "measured_height": 652.0,
+      "available_height": 715.9,
+      "words": 353
+    },
+    {
+      "page": 36,
+      "title": "36 Mutation APIs and operation contracts",
+      "measured_height": 684.4,
+      "available_height": 715.9,
+      "words": 319
+    },
+    {
+      "page": 37,
+      "title": "37 Authentication, tenancy and privacy controls",
+      "measured_height": 537.6,
+      "available_height": 715.9,
+      "words": 349
+    },
+    {
+      "page": 38,
+      "title": "38 Transactions, concurrency and failure recovery",
+      "measured_height": 561.8,
+      "available_height": 715.9,
+      "words": 340
+    },
+    {
+      "page": 39,
+      "title": "39 Visual system and reference decisions",
+      "measured_height": 586.0,
+      "available_height": 715.9,
+      "words": 360
+    },
+    {
+      "page": 40,
+      "title": "40 Accessibility, responsive behavior and state quality",
+      "measured_height": 509.2,
+      "available_height": 715.9,
+      "words": 330
+    },
+    {
+      "page": 41,
+      "title": "41 Seed inventory and demonstration scenarios",
+      "measured_height": 690.4,
+      "available_height": 715.9,
+      "words": 404
+    },
+    {
+      "page": 42,
+      "title": "42 Domain and API verification coverage",
+      "measured_height": 655.0,
+      "available_height": 715.9,
+      "words": 378
+    },
+    {
+      "page": 43,
+      "title": "43 Browser, visual and environment verification",
+      "measured_height": 604.2,
+      "available_height": 715.9,
+      "words": 359
+    },
+    {
+      "page": 44,
+      "title": "44 Setup, configuration and operating instructions",
+      "measured_height": 650.4,
+      "available_height": 715.9,
+      "words": 319
+    },
+    {
+      "page": 45,
+      "title": "45 Four-minute demonstration and pitch",
+      "measured_height": 493.2,
+      "available_height": 715.9,
+      "words": 339
+    },
+    {
+      "page": 46,
+      "title": "46 Gap register and unresolved risks",
+      "measured_height": 656.6,
+      "available_height": 715.9,
+      "words": 356
+    },
+    {
+      "page": 47,
+      "title": "47 Roadmap and prioritized backlog",
+      "measured_height": 564.2,
+      "available_height": 715.9,
+      "words": 355
+    },
+    {
+      "page": 48,
+      "title": "48 Requirements traceability and acceptance summary",
+      "measured_height": 688.2,
+      "available_height": 715.9,
+      "words": 375
+    },
+    {
+      "page": 49,
+      "title": "49 Sources and implementation evidence",
+      "measured_height": 426.4,
+      "available_height": 715.9,
+      "words": 246
+    },
+    {
+      "page": 50,
+      "title": "50 Glossary and continuation handoff",
+      "measured_height": 623.2,
+      "available_height": 715.9,
+      "words": 360
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-09",
+  "branch": "feature/voltvault-council",
+  "backend": "283 passed, 1 existing Starlette/AnyIO deprecation warning",
+  "golden_engine_cases": 26,
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "frontend_format": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "focused_council_browser": "2 passed: manager panel with axe and 1440/768/390 widths; sales has no Council tab",
+  "full_browser_suite": "20 passed, 0 skipped, 0 flaky; Chromium, one worker, VISION_SYNTHETIC_MODELS=true",
+  "technician_browser": "Not verified; API allowlist unit test passes",
+  "council_casebook_30": "Not implemented",
+  "redteam_metrics": "182 strikes across 182 synthetic attempts; 0 recommended action changes. See redteam.json.",
+  "synthetic_decision_regret_evaluation": "Not yet evaluated",
+  "scope": "Prototype; no separate Council API or optional LLM",
+  "council_and_vision_pytest": "76 passed, 1 Starlette/AnyIO deprecation warning (Council tests overlap the backend suite)"
+}

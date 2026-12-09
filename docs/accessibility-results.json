@@ -7,19 +7,25 @@
   {
     "name": "work queue / desktop",
     "violations": [],
-    "incomplete": []
+    "incomplete": [
+      "color-contrast"
+    ]
   },
   {
     "name": "Timeline and appraisal / desktop",
     "violations": [],
     "incomplete": [
+      "aria-prohibited-attr",
       "color-contrast"
     ]
   },
   {
     "name": "sources and policy / desktop",
     "violations": [],
-    "incomplete": []
+    "incomplete": [
+      "color-contrast",
+      "link-in-text-block"
+    ]
   },
   {
     "name": "service capture / mobile",
@@ -31,7 +37,9 @@
   {
     "name": "work queue / mobile",
     "violations": [],
-    "incomplete": []
+    "incomplete": [
+      "color-contrast"
+    ]
   },
   {
     "name": "public report / mobile",

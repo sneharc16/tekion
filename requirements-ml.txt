@@ -1,0 +1,13 @@
+# Offline tools only. Use a separate Python 3.12 venv; never install into the main API deployment.
+numpy==1.26.4
+torch==2.9.0
+torchvision==0.24.0
+open_clip_torch==3.2.0
+onnx==1.19.1
+onnxruntime==1.23.2
+Pillow==11.2.1
+matplotlib==3.10.7
+BLAST-Lite==1.1.3
+setuptools==75.6.0
+pandas==2.3.3
+scipy==1.17.1

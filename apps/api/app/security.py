@@ -15,8 +15,13 @@ SUMMARY_FIELDS = {
     "identification_status",
     "epa_match",
     "assessment",
+    "life",
+    "forecast",
+    "circularity",
     "warranty",
     "packs",
+    "evidence_state",
+    "baseline",
 }
 READING_FIELDS = {
     "id",
@@ -31,6 +36,7 @@ READING_FIELDS = {
     "method",
     "reference_basis",
     "provenance",
+    "origin",
 }
 
 
@@ -44,10 +50,23 @@ def staff_summary(payload, role):
             k: v for k, v in out["assessment"]["last"].items() if k in READING_FIELDS
         }
     if role == "technician":
+        if "shadow" in payload:
+            out["shadow"] = payload["shadow"]
+        if "cohort" in payload:
+            out["cohort"] = payload["cohort"]
         out["readings"] = payload.get("readings", [])
         out["events"] = payload.get("events", [])
         out["activity"] = payload.get("activity", [])
+        if payload.get("council_request"):
+            request = payload["council_request"]
+            out["council_request"] = (
+                {"test": request["test"], "reason": request["reason"]}
+                if request.get("needed")
+                else None
+            )
     else:
+        if out.get("baseline"):
+            out["baseline"] = {k: v for k, v in out["baseline"].items() if k in READING_FIELDS}
         out["vin"] = "•••••••••••" + out["vin"][-6:]
         out["readings"] = [
             {k: v for k, v in r.items() if k in READING_FIELDS} for r in payload.get("readings", [])

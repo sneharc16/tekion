@@ -1,0 +1,234 @@
+{
+  "label": "Synthetic backtest. Validates internal consistency under stated assumptions, not real-world calibration.",
+  "status": "synthetic_evaluated",
+  "seed": 11,
+  "trajectories": 2000,
+  "samples": 4924,
+  "generator": "parametric h(t)=100-a*sqrt(t)-b*t; no cohort artifact used",
+  "generator_parameters": {
+    "a": [
+      1.5,
+      3.0
+    ],
+    "b": [
+      0.5,
+      1.8
+    ],
+    "noise": "Student-t df=4",
+    "source_scales": {
+      "Independent test": 0.75,
+      "OEM diagnostic tool": 1.0,
+      "OEM dashboard": 1.5,
+      "Manual transcription": 2.0
+    },
+    "jump_probability_per_reading": 0.05,
+    "transcription_probability": 0.02
+  },
+  "protocol": "Estimate at the next reading date using only earlier readings; score against true health and next noisy observation. Vehicle pack start is supplied to shadow. Invalid source percentages retain existing eligibility exclusions.",
+  "config_version": "kalman-config-v1",
+  "config": {
+    "initial_health": 100.0,
+    "initial_health_sd": 3.0,
+    "initial_rate": -2.0,
+    "initial_rate_sd": 2.0,
+    "unknown_age_variance": 25.0,
+    "q_r": 0.25,
+    "q_h": 0.05,
+    "innovation_limit": 3.0,
+    "source_allowance_divisor": 2.0
+  },
+  "overall": {
+    "interval-v1": {
+      "n": 4858,
+      "coverage": 0.9553314121037464,
+      "coverage_noisy": 0.8662000823384108,
+      "mean_width": 10.426718814326884,
+      "mae_truth": 2.0709898017624946,
+      "mae_noisy": 3.3640080295542374
+    },
+    "kalman-v2 80%": {
+      "n": 4858,
+      "coverage": 0.7846850555784274,
+      "coverage_noisy": 0.5893371757925072,
+      "mean_width": 4.4729621243310005,
+      "mae_truth": 1.7925329770956957,
+      "mae_noisy": 3.178120939856562
+    },
+    "kalman-v2 95%": {
+      "n": 4858,
+      "coverage": 0.9022231370934541,
+      "coverage_noisy": 0.7509263071222725,
+      "mean_width": 6.776737340469329,
+      "mae_truth": 1.7925329770956957,
+      "mae_noisy": 3.178120939856562
+    }
+  },
+  "by_evidence_count": {
+    "1": {
+      "interval-v1": {
+        "n": 1603,
+        "coverage": 0.9538365564566438,
+        "coverage_noisy": 0.8490330630068621,
+        "mean_width": 9.465377417342483,
+        "mae_truth": 1.9195348066935782,
+        "mae_noisy": 3.228451372388852
+      },
+      "kalman-v2 80%": {
+        "n": 1603,
+        "coverage": 0.8209606986899564,
+        "coverage_noisy": 0.6200873362445415,
+        "mean_width": 4.999488459139114,
+        "mae_truth": 1.9520373043419894,
+        "mae_noisy": 3.3515125356279936
+      },
+      "kalman-v2 95%": {
+        "n": 1603,
+        "coverage": 0.9207735495945103,
+        "coverage_noisy": 0.7704304429195259,
+        "mean_width": 7.503711790393013,
+        "mae_truth": 1.9520373043419894,
+        "mae_noisy": 3.3515125356279936
+      }
+    },
+    "2": {
+      "interval-v1": {
+        "n": 1322,
+        "coverage": 0.953857791225416,
+        "coverage_noisy": 0.8661119515885023,
+        "mean_width": 10.433434190620272,
+        "mae_truth": 1.97371132847461,
+        "mae_noisy": 3.4254566536760516
+      },
+      "kalman-v2 80%": {
+        "n": 1322,
+        "coverage": 0.7927382753403933,
+        "coverage_noisy": 0.6013615733736762,
+        "mean_width": 4.598305597579425,
+        "mae_truth": 1.9201238563898262,
+        "mae_noisy": 3.4403779134226258
+      },
+      "kalman-v2 95%": {
+        "n": 1322,
+        "coverage": 0.9039334341906202,
+        "coverage_noisy": 0.7662632375189108,
+        "mean_width": 6.984712556732224,
+        "mae_truth": 1.9201238563898262,
+        "mae_noisy": 3.4403779134226258
+      }
+    },
+    "3": {
+      "interval-v1": {
+        "n": 977,
+        "coverage": 0.9529170931422722,
+        "coverage_noisy": 0.872057318321392,
+        "mean_width": 10.985670419651996,
+        "mae_truth": 2.323055729049831,
+        "mae_noisy": 3.4615149041601203
+      },
+      "kalman-v2 80%": {
+        "n": 977,
+        "coverage": 0.7543500511770727,
+        "coverage_noisy": 0.5649948822927329,
+        "mean_width": 4.183838280450358,
+        "mae_truth": 1.6518381703135494,
+        "mae_noisy": 2.9265395143047392
+      },
+      "kalman-v2 95%": {
+        "n": 977,
+        "coverage": 0.8945752302968271,
+        "coverage_noisy": 0.7420675537359263,
+        "mean_width": 6.385895598771751,
+        "mae_truth": 1.6518381703135494,
+        "mae_noisy": 2.9265395143047392
+      }
+    },
+    "4": {
+      "interval-v1": {
+        "n": 640,
+        "coverage": 0.953125,
+        "coverage_noisy": 0.884375,
+        "mean_width": 11.3390625,
+        "mae_truth": 2.332517036903243,
+        "mae_noisy": 3.668213597633135
+      },
+      "kalman-v2 80%": {
+        "n": 640,
+        "coverage": 0.74375,
+        "coverage_noisy": 0.5578125,
+        "mean_width": 3.8128125,
+        "mae_truth": 1.5543148227397914,
+        "mae_noisy": 2.8999269670075947
+      },
+      "kalman-v2 95%": {
+        "n": 640,
+        "coverage": 0.8765625,
+        "coverage_noisy": 0.715625,
+        "mean_width": 5.823015625,
+        "mae_truth": 1.5543148227397914,
+        "mae_noisy": 2.8999269670075947
+      }
+    },
+    "5": {
+      "interval-v1": {
+        "n": 316,
+        "coverage": 0.9810126582278481,
+        "coverage_noisy": 0.8987341772151899,
+        "mean_width": 11.699367088607595,
+        "mae_truth": 1.9372513755987262,
+        "mae_noisy": 2.877003157043584
+      },
+      "kalman-v2 80%": {
+        "n": 316,
+        "coverage": 0.7436708860759493,
+        "coverage_noisy": 0.5221518987341772,
+        "mean_width": 3.5085443037974686,
+        "mae_truth": 1.3670831859921704,
+        "mae_noisy": 2.542642295272793
+      },
+      "kalman-v2 95%": {
+        "n": 316,
+        "coverage": 0.8765822784810127,
+        "coverage_noisy": 0.6867088607594937,
+        "mean_width": 5.358860759493671,
+        "mae_truth": 1.3670831859921704,
+        "mae_noisy": 2.542642295272793
+      }
+    }
+  },
+  "trajectories_with_jumps": {
+    "interval-v1": {
+      "n": 965,
+      "coverage": 0.9046632124352332,
+      "coverage_noisy": 0.778238341968912,
+      "mean_width": 10.59378238341969,
+      "mae_truth": 2.419716548094134,
+      "mae_noisy": 3.7934339714662557
+    },
+    "kalman-v2 80%": {
+      "n": 965,
+      "coverage": 0.7067357512953368,
+      "coverage_noisy": 0.41865284974093264,
+      "mean_width": 4.514186528497409,
+      "mae_truth": 2.0469244048533572,
+      "mae_noisy": 3.8158215540318836
+    },
+    "kalman-v2 95%": {
+      "n": 965,
+      "coverage": 0.827979274611399,
+      "coverage_noisy": 0.5772020725388601,
+      "mean_width": 6.816704663212435,
+      "mae_truth": 2.0469244048533572,
+      "mae_noisy": 3.8158215540318836
+    }
+  },
+  "omitted_insufficient_evidence": {
+    "interval-v1": 66,
+    "kalman-v2 80%": 66,
+    "kalman-v2 95%": 66
+  },
+  "real_dealer_evaluation": "Not yet evaluated",
+  "lab_cell_evaluation": "Not yet evaluated",
+  "generated_at": "2026-11-29T03:50:19.102959+00:00",
+  "script_sha256": "72a8a491ae6a3c813443b9f870e606bfab131593f1ff1ffd7a18f31def2a74d9",
+  "git_revision": "d2f56ef51ff042400939865bae0ab974663c1791"
+}

@@ -1,0 +1,25 @@
+{
+  "milestone": "M6",
+  "backend_before": 190,
+  "backend_passed": 203,
+  "browser": {
+    "startTime": "2026-11-29T09:19:44.627Z",
+    "duration": 40338.877,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "focused_after_tab_fix": "scan-log journey passed; 1 test",
+  "ruff": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "golden_json": "unchanged",
+  "visual_review": [
+    "scan-log-390.png",
+    "scan-log-1440.png"
+  ],
+  "real_vendor_export_accuracy": "Not yet evaluated"
+}

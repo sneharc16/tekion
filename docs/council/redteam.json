@@ -1,0 +1,85 @@
+{
+  "label": "Synthetic verifier attack simulation against engine golden scenarios; not real dealer outcomes.",
+  "cases": 26,
+  "adversaries": {
+    "liar": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G14": 26
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    },
+    "absence_abuser": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G14": 23,
+        "G5": 3
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    },
+    "soc_smuggler": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G14": 26
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    },
+    "context_launderer": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G14": 26
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    },
+    "shadow_pricer": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G14": 26
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    },
+    "menu_breaker": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G2": 26
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    },
+    "number_inventor": {
+      "attempts": 26,
+      "strikes": 26,
+      "expected_guardrail_strikes": 26,
+      "decision_changes": 0,
+      "strikes_by_guardrail": {
+        "G3": 23,
+        "G14": 3
+      },
+      "decision_unchanged_rate": 1.0,
+      "expected_guardrail_rate": 1.0
+    }
+  }
+}

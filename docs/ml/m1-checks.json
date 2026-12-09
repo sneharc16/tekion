@@ -1,0 +1,28 @@
+{
+  "backend_before": 57,
+  "backend_after": 157,
+  "backend_command": ".venv/bin/python -m pytest apps/api/tests -q",
+  "vision_tests": {
+    "passed": 3,
+    "skipped": 0
+  },
+  "browser": {
+    "startTime": "2026-11-28T19:37:32.421Z",
+    "duration": 41781.123,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser_command": "npm run test:e2e -- --workers=1 --reporter=json",
+  "provider": "inprocess / RapidOCR 3.4.2 / macOS CPU",
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "prettier": "passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "golden_snapshot": "unchanged, 26 cases pass",
+  "main_api_requirements": "unchanged",
+  "linux_docker": "not run",
+  "real_photo_eval": "Not yet evaluated"
+}

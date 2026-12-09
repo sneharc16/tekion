@@ -1,12 +1,19 @@
 """Verify the downloaded report against its API snapshot and decode its printed QR."""
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
 
-expected = json.loads(Path("docs/report-snapshot.json").read_text())
+parser = argparse.ArgumentParser()
+parser.add_argument("--snapshot", default="docs/report-snapshot.json")
+parser.add_argument("--pdf", default="docs/sample-report.pdf")
+parser.add_argument("--prefix", default="docs/report-page")
+parser.add_argument("--result", default="docs/pdf-verification.json")
+args = parser.parse_args()
+expected = json.loads(Path(args.snapshot).read_text())
 result = subprocess.run(
-    ["scripts/native/battery-vision", "pdf", "docs/sample-report.pdf", "docs/report-page"],
+    ["scripts/native/battery-vision", "pdf", args.pdf, args.prefix],
     capture_output=True,
     text=True,
     check=True,
@@ -22,6 +29,8 @@ if snapshot["interval"]:
     assert f"{snapshot['interval'][0]}–{snapshot['interval'][1]}%" in text
 for reading in snapshot["readings"]:
     assert reading["date"] in text and f"{reading['value']:g}%" in text
+    if reading.get("capture"):
+        assert reading["capture"] in text
 codes = [q for p in inspection["pages"] for q in p["qr"]]
 assert expected["url"] in codes, "Printed QR must open the exact published report version"
 assert not any(
@@ -35,10 +44,11 @@ for page in inspection["pages"]:
 summary = {
     "pages": len(inspection["pages"]),
     "matched_readings": len(snapshot["readings"]),
+    "matched_capture_labels": sum(bool(r.get("capture")) for r in snapshot["readings"]),
     "snapshot_values_match": True,
     "qr_exact_version": True,
     "internal_valuation_absent": True,
     "warranty_heading_with_text": True,
 }
-Path("docs/pdf-verification.json").write_text(json.dumps(summary, indent=2))
+Path(args.result).write_text(json.dumps(summary, indent=2))
 print(json.dumps(summary))

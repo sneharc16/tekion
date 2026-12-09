@@ -1,0 +1,98 @@
+{
+  "field-rules": {
+    "source": "docs/ml/vision-eval.json",
+    "sha256": "94b5867e5ce2872b7bcfab1e129cb800664e38fac3f2466fbcc58e6e85c38dd4",
+    "label": "Synthetic evaluation. Not real-photo calibration.",
+    "metrics": [
+      "Synthetic health exact match: 90.83%",
+      "SOC-trap false health: 0 / 100 synthetic cases",
+      "Held-out synthetic images: 240",
+      "Real photos: Not yet evaluated"
+    ]
+  },
+  "ocr-provider": {
+    "source": "docs/ml/vision-eval.json",
+    "sha256": "94b5867e5ce2872b7bcfab1e129cb800664e38fac3f2466fbcc58e6e85c38dd4",
+    "label": "Synthetic evaluation. Not real-photo calibration.",
+    "metrics": [
+      "Synthetic health exact match: 90.83%",
+      "SOC-trap false health: 0 / 100 synthetic cases",
+      "Held-out synthetic images: 240",
+      "Real photos: Not yet evaluated"
+    ]
+  },
+  "quality-gate": {
+    "source": "docs/ml/vision-eval.json",
+    "sha256": "94b5867e5ce2872b7bcfab1e129cb800664e38fac3f2466fbcc58e6e85c38dd4",
+    "label": "Synthetic evaluation. Not real-photo calibration.",
+    "metrics": [
+      "Synthetic blur precision: 66.67%",
+      "Synthetic blur recall: 93.33%",
+      "Real-photo thresholds: Not yet evaluated"
+    ]
+  },
+  "kalman-v2-shadow": {
+    "source": "docs/ml/backtest.json",
+    "sha256": "343a3dae150ecbc2a90da8eac721d9b40aa02b181d94c1ab523fcae4f4c56c46",
+    "label": "Synthetic backtest. Validates internal consistency under stated assumptions, not real-world calibration.",
+    "metrics": [
+      "Synthetic trajectories: 2000",
+      "Generator: BLAST-Lite cohort-v1 p50 scenario curves",
+      "interval-v1 truth coverage: 88.61%",
+      "kalman-v2 80% truth coverage: 73.10%",
+      "kalman-v2 95% truth coverage: 88.07%",
+      "Real dealer calibration: Not yet evaluated"
+    ]
+  },
+  "cohort-v1": {
+    "source": "docs/ml/cohort-build.json",
+    "sha256": "98604a10ae1e907286794e01418ce582bf07fafbf5354f989f6d225c68237c0d",
+    "label": "Offline BLAST-Lite scenario simulations; not vehicle validation",
+    "metrics": [
+      "Completed scenario simulations: 96",
+      "Real vehicle prediction accuracy: Not yet evaluated"
+    ]
+  },
+  "synthetic-scene": {
+    "source": "docs/ml/synthetic-prototype-eval.json",
+    "sha256": "36b0f9b01d91c2b786dddd1dcf1b0c0435e11dde84bc209f792e5f27b32ea718",
+    "label": "Synthetic-trained CPU prototype evaluation. Same-generator held-out drawings, not real-photo validation.",
+    "metrics": [
+      "Same-generator synthetic held-out images: 280",
+      "Synthetic scene accuracy: 99.64%",
+      "Synthetic region mAP50 (all four classes): 89.11%",
+      "Synthetic odometer exact match: 45.00% on 20 images",
+      "SOC-trap false health: 0 / 40 synthetic cases",
+      "Real photos: Not yet evaluated; simplified original drawings only"
+    ],
+    "model_sha256": "d94082106f7e5c0bf92051154e7ccd5f9dd3547f6e171106960ac01056b210ad"
+  },
+  "synthetic-odometer": {
+    "source": "docs/ml/synthetic-prototype-eval.json",
+    "sha256": "36b0f9b01d91c2b786dddd1dcf1b0c0435e11dde84bc209f792e5f27b32ea718",
+    "label": "Synthetic-trained CPU prototype evaluation. Same-generator held-out drawings, not real-photo validation.",
+    "metrics": [
+      "Same-generator synthetic held-out images: 280",
+      "Synthetic scene accuracy: 99.64%",
+      "Synthetic region mAP50 (all four classes): 89.11%",
+      "Synthetic odometer exact match: 45.00% on 20 images",
+      "SOC-trap false health: 0 / 40 synthetic cases",
+      "Real photos: Not yet evaluated; simplified original drawings only"
+    ],
+    "model_sha256": "d94082106f7e5c0bf92051154e7ccd5f9dd3547f6e171106960ac01056b210ad"
+  },
+  "synthetic-lamps": {
+    "source": "docs/ml/synthetic-prototype-eval.json",
+    "sha256": "36b0f9b01d91c2b786dddd1dcf1b0c0435e11dde84bc209f792e5f27b32ea718",
+    "label": "Synthetic-trained CPU prototype evaluation. Same-generator held-out drawings, not real-photo validation.",
+    "metrics": [
+      "Same-generator synthetic held-out images: 280",
+      "Synthetic scene accuracy: 99.64%",
+      "Synthetic region mAP50 (all four classes): 89.11%",
+      "Synthetic odometer exact match: 45.00% on 20 images",
+      "SOC-trap false health: 0 / 40 synthetic cases",
+      "Real photos: Not yet evaluated; simplified original drawings only"
+    ],
+    "model_sha256": "d94082106f7e5c0bf92051154e7ccd5f9dd3547f6e171106960ac01056b210ad"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "document": "Battery Timeline Product Requirements Document",
+  "baseline_commit": "2ab252f3a10763db49fdc055654fcc3a3e72dbcf",
+  "pdf_pages": 50,
+  "outline_entries": 50,
+  "link_annotations": 71,
+  "all_section_titles_present": true,
+  "replacement_characters_in_extracted_text": false,
+  "layout_bounds_checked": true,
+  "rendered_pages": 50,
+  "visual_review": "All 50 pages as contact sheets; full-size mobile layout, architecture, mutation API and traceability pages inspected.",
+  "renderer_lint_and_format": "passed",
+  "pdf_sha256": "5b291417fdbcc0eabd840f2f7ac1406772a36eb4b4c9c59fe4f174b3b2c08d07"
+}
