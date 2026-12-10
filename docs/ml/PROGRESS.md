@@ -175,3 +175,14 @@ Hosted-mode follow-up verified managed PostgreSQL URL handling, secure cookies a
 ### December 10 · operational dashboard
 
 Decisions taken without asking: reuse the reference interface and its existing visit links for role-specific tasks. Use the saved appraisal revision for the newer-evidence indicator. Keep local model configuration inactive under the no-LLM rule. Latest full checks: 348 Python tests and 12 Chromium journeys passed. Ruff, TypeScript and production build passed. Frontend formatting continues to flag 12 reference files.
+
+### Configured model connection
+The user explicitly requested enabling the supplied provider. Replaced hard-disabled adapters with AI_ENABLED opt-in. Fixture mode still disables provider calls. Local backend health is OK. No Ollama listener is available at port 11434, and no Ollama executable was found. Actual inference remains blocked on installing/running the configured provider.
+
+### Prototype deadline fallback
+User requested skipping unavailable features ahead of the prototype round. Disabled the unavailable local model with AI_ENABLED=false and restored DATA_MODE=fixture for deterministic public-data behavior. Existing manual capture and browser/local OCR remain the capture paths. The provider integration is optional.
+
+### Pre-push feature review
+User requested pushing working features only. Removed the unverified provider opt-in implementation from this release. The photo/chat model adapters retain their disabled behavior. Local AI_ENABLED=false and DATA_MODE=fixture. Browser/manual capture remains available. Full release checks are in progress.
+
+Pre-push checks completed: 348 API/vision tests and 12 Chromium journeys passed, zero skipped browser tests. Ruff, Python formatting, frontend formatting, typecheck and production build passed. PDF matched its saved values and exact version QR, with internal valuation absent. See docs/prototype-release-checks.json. Unverified provider opt-in changes were removed and fixture mode retained.

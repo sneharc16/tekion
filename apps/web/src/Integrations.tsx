@@ -13,48 +13,77 @@ export function parseCsv(text: string): Row[] {
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (quoted) {
-      if (c === '"' && text[i + 1] === '"') (field += '"'), i++;
+      if (c === '"' && text[i + 1] === '"') ((field += '"'), i++);
       else if (c === '"') quoted = false;
       else field += c;
     } else if (c === '"') quoted = true;
-    else if (c === ",") row.push(field), (field = "");
+    else if (c === ",") (row.push(field), (field = ""));
     else if (c === "\n" || c === "\r") {
       if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field), lines.push(row), (row = []), (field = "");
+      (row.push(field), lines.push(row), (row = []), (field = ""));
     } else field += c;
   }
-  if (field || row.length) row.push(field), lines.push(row);
+  if (field || row.length) (row.push(field), lines.push(row));
   const [head, ...body] = lines.filter((l) => l.some((v) => v.trim()));
   if (!head) return [];
-  return body.map((l) => Object.fromEntries(head.map((h, i) => [h.trim(), (l[i] ?? "").trim()])));
+  return body.map((l) =>
+    Object.fromEntries(head.map((h, i) => [h.trim(), (l[i] ?? "").trim()])),
+  );
 }
 
 type Validation = {
   cars: number;
   median_age_years: number;
-  dashboard_to_independent: { coverage: number; target: number; mean_abs_error: number };
+  dashboard_to_independent: {
+    coverage: number;
+    target: number;
+    mean_abs_error: number;
+  };
   prior_only: { coverage: number };
-  ageing: { loss_per_year: number; ci95: [number, number]; prior_loss_per_year: number };
+  ageing: {
+    loss_per_year: number;
+    ci95: [number, number];
+    prior_loss_per_year: number;
+  };
   bms_gap: { mean: number; within_3_points: number; p10: number; p90: number };
-  curve: { years: [number, number]; cars: number; median: number; p10: number; p90: number; prior: number }[];
+  curve: {
+    years: [number, number];
+    cars: number;
+    median: number;
+    p10: number;
+    p90: number;
+    prior: number;
+  }[];
   source: { label: string; url: string; licence: string };
   note: string;
 };
 
 /** The forecast checked against 2,742 real used EVs it was never fitted on. */
 export function RealWorldCheck({ api }: { api: Api }) {
-  const q = useQuery({ queryKey: ["real-world"], queryFn: () => api<Validation>("/validation/real-world"), staleTime: Infinity });
+  const q = useQuery({
+    queryKey: ["real-world"],
+    queryFn: () => api<Validation>("/validation/real-world"),
+    staleTime: Infinity,
+  });
   if (q.isError) return null;
   const d = q.data;
-  if (!d) return <section className="card backtest-card" aria-busy="true">Loading real-world check…</section>;
+  if (!d)
+    return (
+      <section className="card backtest-card" aria-busy="true">
+        Loading real-world check…
+      </section>
+    );
   return (
     <section className="card backtest-card" aria-labelledby="realworld-title">
       <h2 id="realworld-title">Checked on real used EVs</h2>
       <div className="backtest-figures">
         <div>
-          <strong>{Math.round(d.dashboard_to_independent.coverage * 100)}%</strong>
+          <strong>
+            {Math.round(d.dashboard_to_independent.coverage * 100)}%
+          </strong>
           <small>
-            of independent battery tests fell inside the 80% range set from the car's own reading (target{" "}
+            of independent battery tests fell inside the 80% range set from the
+            car's own reading (target{" "}
             {Math.round(d.dashboard_to_independent.target * 100)}%)
           </small>
         </div>
@@ -86,8 +115,17 @@ export function RealWorldCheck({ api }: { api: Api }) {
               </th>
               <td>{c.cars}</td>
               <td>
-                <span className="rw-band" role="img" aria-label={`${c.p10} to ${c.p90}%`}>
-                  <i style={{ left: `${(c.p10 - 70) * (100 / 35)}%`, width: `${(c.p90 - c.p10) * (100 / 35)}%` }} />
+                <span
+                  className="rw-band"
+                  role="img"
+                  aria-label={`${c.p10} to ${c.p90}%`}
+                >
+                  <i
+                    style={{
+                      left: `${(c.p10 - 70) * (100 / 35)}%`,
+                      width: `${(c.p90 - c.p10) * (100 / 35)}%`,
+                    }}
+                  />
                   <b style={{ left: `${(c.prior - 70) * (100 / 35)}%` }} />
                 </span>
               </td>
@@ -98,9 +136,11 @@ export function RealWorldCheck({ api }: { api: Api }) {
         </tbody>
       </table>
       <p className="muted">
-        These cars lose {d.ageing.loss_per_year} points a year (95% range {d.ageing.ci95.join("–")}), slower than the
-        prior's {d.ageing.prior_loss_per_year}, so the prior is on the cautious side. Car-reported health was within 3
-        points of the independent test for {Math.round(d.bms_gap.within_3_points * 100)}% of cars. {d.note}
+        These cars lose {d.ageing.loss_per_year} points a year (95% range{" "}
+        {d.ageing.ci95.join("–")}), slower than the prior's{" "}
+        {d.ageing.prior_loss_per_year}, so the prior is on the cautious side.
+        Car-reported health was within 3 points of the independent test for{" "}
+        {Math.round(d.bms_gap.within_3_points * 100)}% of cars. {d.note}
       </p>
       <p className="muted">
         Data:{" "}
@@ -128,13 +168,36 @@ type Status = {
   mode: "exports" | "apc";
   apc: { configured: boolean; missing: string[]; note: string };
   imported_vehicles: number;
-  last_import: { created: number; updated: number; skipped: number; problems: { row: number; reason: string }[]; filename: string | null; at: string } | null;
+  last_import: {
+    created: number;
+    updated: number;
+    skipped: number;
+    problems: { row: number; reason: string }[];
+    filename: string | null;
+    at: string;
+  } | null;
   calibration: Calibration;
-  outbox: { id: string; vehicle: string; stock: string; created_at: string; delivered: boolean; channel: string; reason?: string }[];
+  outbox: {
+    id: string;
+    vehicle: string;
+    stock: string;
+    created_at: string;
+    delivered: boolean;
+    channel: string;
+    reason?: string;
+  }[];
   outbox_count: number;
 };
 
-function CsvButton({ label, onRows, busy }: { label: string; onRows: (rows: Row[], name: string) => void; busy: boolean }) {
+function CsvButton({
+  label,
+  onRows,
+  busy,
+}: {
+  label: string;
+  onRows: (rows: Row[], name: string) => void;
+  busy: boolean;
+}) {
   return (
     <label className={"btn secondary csv-button" + (busy ? " is-busy" : "")}>
       {busy ? "Importing…" : label}
@@ -155,7 +218,10 @@ function CsvButton({ label, onRows, busy }: { label: string; onRows: (rows: Row[
 /** Tekion DMS connection: exports in, appraisals out, market calibration of the battery price. */
 export function TekionConnector({ api }: { api: Api }) {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["tekion"], queryFn: () => api<Status>("/integrations/tekion") });
+  const q = useQuery({
+    queryKey: ["tekion"],
+    queryFn: () => api<Status>("/integrations/tekion"),
+  });
   const [message, setMessage] = useState("");
   const done = (text: string) => {
     setMessage(text);
@@ -163,13 +229,23 @@ export function TekionConnector({ api }: { api: Api }) {
   };
   const fail = (e: unknown) => setMessage(String((e as Error).message || e));
   const inventory = useMutation({
-    mutationFn: (b: { rows: Row[]; filename: string }) => api<any>("/integrations/tekion/inventory", b),
-    onSuccess: (r) => done(`Inventory imported: ${r.created} new, ${r.updated} updated, ${r.skipped} skipped.`),
+    mutationFn: (b: { rows: Row[]; filename: string }) =>
+      api<any>("/integrations/tekion/inventory", b),
+    onSuccess: (r) =>
+      done(
+        `Inventory imported: ${r.created} new, ${r.updated} updated, ${r.skipped} skipped.`,
+      ),
     onError: fail,
   });
   const deals = useMutation({
-    mutationFn: (b: { rows: Row[]; filename: string }) => api<Calibration>("/integrations/tekion/deals", b),
-    onSuccess: (r) => done(r.status === "calibrated" ? `Market rate set from ${r.sales} sales.` : r.reason || "Not enough evidence."),
+    mutationFn: (b: { rows: Row[]; filename: string }) =>
+      api<Calibration>("/integrations/tekion/deals", b),
+    onSuccess: (r) =>
+      done(
+        r.status === "calibrated"
+          ? `Market rate set from ${r.sales} sales.`
+          : r.reason || "Not enough evidence.",
+      ),
     onError: fail,
   });
   const clear = useMutation({
@@ -189,7 +265,9 @@ export function TekionConnector({ api }: { api: Api }) {
         <>
           <p>
             <span className={"badge " + (d.mode === "apc" ? "green" : "amber")}>
-              {d.mode === "apc" ? "Live: Tekion APC" : "Connected by DMS export"}
+              {d.mode === "apc"
+                ? "Live: Tekion APC"
+                : "Connected by DMS export"}
             </span>
           </p>
           <p className="muted">
@@ -200,8 +278,16 @@ export function TekionConnector({ api }: { api: Api }) {
 
           <h3>Bring data in</h3>
           <div className="tekion-actions">
-            <CsvButton label="Import inventory CSV" busy={inventory.isPending} onRows={(rows, filename) => inventory.mutate({ rows, filename })} />
-            <CsvButton label="Import closed EV deals CSV" busy={deals.isPending} onRows={(rows, filename) => deals.mutate({ rows, filename })} />
+            <CsvButton
+              label="Import inventory CSV"
+              busy={inventory.isPending}
+              onRows={(rows, filename) => inventory.mutate({ rows, filename })}
+            />
+            <CsvButton
+              label="Import closed EV deals CSV"
+              busy={deals.isPending}
+              onRows={(rows, filename) => deals.mutate({ rows, filename })}
+            />
           </div>
           <p className="muted small">
             Synthetic samples to try:{" "}
@@ -221,7 +307,9 @@ export function TekionConnector({ api }: { api: Api }) {
           )}
           {d.last_import?.problems.length ? (
             <details>
-              <summary>{d.last_import.skipped} rows skipped in the last import</summary>
+              <summary>
+                {d.last_import.skipped} rows skipped in the last import
+              </summary>
               <ul>
                 {d.last_import.problems.map((p) => (
                   <li key={p.row}>
@@ -238,18 +326,26 @@ export function TekionConnector({ api }: { api: Api }) {
               <div className="backtest-figures tekion-figures">
                 <div>
                   <strong>${c.per_point?.toLocaleString()}</strong>
-                  <small>per health point, from {c.sales} of your EV sales</small>
+                  <small>
+                    per health point, from {c.sales} of your EV sales
+                  </small>
                 </div>
                 <div>
                   <strong>
-                    ${c.interval?.[0].toLocaleString()}–${c.interval?.[1].toLocaleString()}
+                    ${c.interval?.[0].toLocaleString()}–$
+                    {c.interval?.[1].toLocaleString()}
                   </strong>
                   <small>80% range</small>
                 </div>
               </div>
               <p className="muted small">
-                Price fitted on age, mileage, model and battery health (R² {c.r2}). Appraisals now use this rate.{" "}
-                <button className="link-button" onClick={() => clear.mutate()} disabled={clear.isPending}>
+                Price fitted on age, mileage, model and battery health (R²{" "}
+                {c.r2}). Appraisals now use this rate.{" "}
+                <button
+                  className="link-button"
+                  onClick={() => clear.mutate()}
+                  disabled={clear.isPending}
+                >
                   Use policy rate instead
                 </button>
               </p>
@@ -268,13 +364,19 @@ export function TekionConnector({ api }: { api: Api }) {
               {d.outbox.map((o) => (
                 <li key={o.id}>
                   <span>{o.stock}</span>
-                  <span className={"badge " + (o.delivered ? "green" : "amber")}>{o.delivered ? "Delivered" : "In outbox"}</span>
+                  <span
+                    className={"badge " + (o.delivered ? "green" : "amber")}
+                  >
+                    {o.delivered ? "Delivered" : "In outbox"}
+                  </span>
                   <small>{new Date(o.created_at).toLocaleString()}</small>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="muted">None yet. Use “Send to Tekion” on a vehicle's appraisal.</p>
+            <p className="muted">
+              None yet. Use “Send to Tekion” on a vehicle's appraisal.
+            </p>
           )}
           {!d.apc.configured && <p className="muted small">{d.apc.note}</p>}
         </>
@@ -284,15 +386,28 @@ export function TekionConnector({ api }: { api: Api }) {
 }
 
 /** Appraisal desk action: hand the battery appraisal to the DMS deal. */
-export function SendToTekion({ id, ready, api }: { id: string; ready: boolean; api: Api }) {
+export function SendToTekion({
+  id,
+  ready,
+  api,
+}: {
+  id: string;
+  ready: boolean;
+  api: Api;
+}) {
   const qc = useQueryClient();
   const m = useMutation({
-    mutationFn: () => api<{ delivered: boolean }>(`/vehicles/${id}/tekion/push`, {}),
+    mutationFn: () =>
+      api<{ delivered: boolean }>(`/vehicles/${id}/tekion/push`, {}),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["tekion"] }),
   });
   return (
     <div className="tekion-send">
-      <button className="btn secondary" onClick={() => m.mutate()} disabled={!ready || m.isPending}>
+      <button
+        className="btn secondary"
+        onClick={() => m.mutate()}
+        disabled={!ready || m.isPending}
+      >
         {m.isPending ? "Sending…" : "Send to Tekion"}
       </button>
       <small aria-live="polite">

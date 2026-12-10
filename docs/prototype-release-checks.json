@@ -1,0 +1,29 @@
+{
+  "backend_and_vision": {
+    "passed": 348,
+    "warnings": 1
+  },
+  "chromium": {
+    "passed": 12,
+    "skipped": 0
+  },
+  "ruff": "passed",
+  "python_format": "passed",
+  "frontend_format": "passed",
+  "typecheck": "passed",
+  "production_build": "passed",
+  "pdf": {
+    "pages": 2,
+    "matched_readings": 1,
+    "matched_capture_labels": 1,
+    "snapshot_values_match": true,
+    "qr_exact_version": true,
+    "internal_valuation_absent": true,
+    "warranty_heading_with_text": true
+  },
+  "limitations": [
+    "Optional browser-model chunk size warning",
+    "Hosted deployment and partner traffic unverified",
+    "External model adapters disabled; fixture public data"
+  ]
+}

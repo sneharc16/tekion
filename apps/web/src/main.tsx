@@ -272,7 +272,9 @@ async function api<T = any>(path: string, body?: unknown): Promise<T> {
         : r.status >= 500
           ? "The server could not complete this request. Try again shortly."
           : "");
-    throw Error(message ? `${message} (${r.status})` : `Request failed (${r.status})`);
+    throw Error(
+      message ? `${message} (${r.status})` : `Request failed (${r.status})`,
+    );
   }
   return r.json();
 }
@@ -419,8 +421,13 @@ let meterSeq = 0;
 // shows how wide the uncertainty is, with a tick at the 80% retail-confidence line.
 const RANGE_MIN = 50;
 const rangePos = (x: number) =>
-  ((Math.max(RANGE_MIN, Math.min(100, x)) - RANGE_MIN) / (100 - RANGE_MIN)) * 100;
-function HealthRange({ interval: r }: { interval: number[] | null | undefined }) {
+  ((Math.max(RANGE_MIN, Math.min(100, x)) - RANGE_MIN) / (100 - RANGE_MIN)) *
+  100;
+function HealthRange({
+  interval: r,
+}: {
+  interval: number[] | null | undefined;
+}) {
   const mid = r ? Math.round((r[0] + r[1]) / 2) : null;
   return (
     <div className="hrange" data-tone={healthTone(mid)}>
@@ -430,7 +437,11 @@ function HealthRange({ interval: r }: { interval: number[] | null | undefined })
       <span
         className="hrange-track"
         role="img"
-        aria-label={r ? `Likely health ${r[0]} to ${r[1]} percent` : "No health reading yet"}
+        aria-label={
+          r
+            ? `Likely health ${r[0]} to ${r[1]} percent`
+            : "No health reading yet"
+        }
         title="Likely health range (scale 50–100%). Tick marks the 80% retail-confidence line."
       >
         {r && (
@@ -672,10 +683,25 @@ function readLocalDraft(key: string) {
   }
 }
 function DashWelcome({ role, name }: { role: string; name: string }) {
-  const info: Record<string, { greeting: string; desc: string; Icon: typeof Briefcase }> = {
-    manager: { greeting: "Appraisal Desk", desc: "Review evidence, set pricing policy, and publish buyer reports.", Icon: Briefcase },
-    technician: { greeting: "Service Lane", desc: "Capture battery readings and build sourced evidence histories.", Icon: Wrench },
-    sales: { greeting: "Sales Floor", desc: "Browse vehicle health summaries and share published reports with buyers.", Icon: Users },
+  const info: Record<
+    string,
+    { greeting: string; desc: string; Icon: typeof Briefcase }
+  > = {
+    manager: {
+      greeting: "Appraisal Desk",
+      desc: "Review evidence, set pricing policy, and publish buyer reports.",
+      Icon: Briefcase,
+    },
+    technician: {
+      greeting: "Service Lane",
+      desc: "Capture battery readings and build sourced evidence histories.",
+      Icon: Wrench,
+    },
+    sales: {
+      greeting: "Sales Floor",
+      desc: "Browse vehicle health summaries and share published reports with buyers.",
+      Icon: Users,
+    },
   };
   const r = info[role] || info.manager;
   return (
@@ -685,7 +711,9 @@ function DashWelcome({ role, name }: { role: string; name: string }) {
   );
 }
 function Dashboard() {
-  const session = qc.getQueryData(["session"]) as { role: string; dealer_name: string; as_of: string } | undefined;
+  const session = qc.getQueryData(["session"]) as
+    | { role: string; dealer_name: string; as_of: string }
+    | undefined;
   const role = session?.role || "manager";
   const q = useQuery({
     queryKey: ["vehicles"],
@@ -697,18 +725,36 @@ function Dashboard() {
     enabled: role !== "technician",
   });
   if (q.isPending) return <Loading />;
-  if (q.isError) return <section className="card"><h2>Inventory could not load</h2><ErrorBox error={String(q.error)} /><button onClick={() => q.refetch()}>Retry inventory</button></section>;
+  if (q.isError)
+    return (
+      <section className="card">
+        <h2>Inventory could not load</h2>
+        <ErrorBox error={String(q.error)} />
+        <button onClick={() => q.refetch()}>Retry inventory</button>
+      </section>
+    );
   const items = q.data.items;
   const reports = rq.data || [];
-  const needing = items.filter((v) => v.assessment.quality === "limited").length;
-  const healthy = items.filter((v) => v.assessment.interval && v.assessment.interval[1] >= 85).length;
+  const needing = items.filter(
+    (v) => v.assessment.quality === "limited",
+  ).length;
+  const healthy = items.filter(
+    (v) => v.assessment.interval && v.assessment.interval[1] >= 85,
+  ).length;
   const noEvidence = items.filter((v) => !v.assessment.interval).length;
   const midpoints = items.flatMap((v) =>
-    v.assessment.interval ? [Math.round((v.assessment.interval[0] + v.assessment.interval[1]) / 2)] : [],
+    v.assessment.interval
+      ? [Math.round((v.assessment.interval[0] + v.assessment.interval[1]) / 2)]
+      : [],
   );
-  const avg = midpoints.length ? Math.round(midpoints.reduce((a, b) => a + b, 0) / midpoints.length) : 0;
-  const pct = (part: number, whole: number) => `${Math.round((part / Math.max(1, whole)) * 100)}%`;
-  const publishedReports = reports.filter((r) => r.status === "published").length;
+  const avg = midpoints.length
+    ? Math.round(midpoints.reduce((a, b) => a + b, 0) / midpoints.length)
+    : 0;
+  const pct = (part: number, whole: number) =>
+    `${Math.round((part / Math.max(1, whole)) * 100)}%`;
+  const publishedReports = reports.filter(
+    (r) => r.status === "published",
+  ).length;
   const draftReports = reports.filter((r) => r.status === "draft").length;
 
   const HEALTH_COLORS = ["#0e7a55", "#7fb89d", "#c58a1c", "#b42318"];
@@ -731,20 +777,30 @@ function Dashboard() {
   })();
   const makeDistribution = (() => {
     const counts: Record<string, number> = {};
-    items.forEach((v) => { counts[v.make] = (counts[v.make] || 0) + 1; });
-    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([make, count]) => ({ make, count }));
+    items.forEach((v) => {
+      counts[v.make] = (counts[v.make] || 0) + 1;
+    });
+    return Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([make, count]) => ({ make, count }));
   })();
   const monthlyReadings = (() => {
     // Keyed by YYYY-MM so months sort chronologically, then labelled for display.
     const months: Record<string, number> = {};
     items.forEach((v) => {
-      if (v.assessment.last) months[v.assessment.last.date.slice(0, 7)] = (months[v.assessment.last.date.slice(0, 7)] || 0) + 1;
+      if (v.assessment.last)
+        months[v.assessment.last.date.slice(0, 7)] =
+          (months[v.assessment.last.date.slice(0, 7)] || 0) + 1;
     });
     return Object.entries(months)
       .sort(([a], [b]) => a.localeCompare(b))
       .slice(-6)
       .map(([ym, count]) => ({
-        month: new Date(ym + "-15T12:00:00Z").toLocaleString("en-US", { month: "short", year: "numeric" }),
+        month: new Date(ym + "-15T12:00:00Z").toLocaleString("en-US", {
+          month: "short",
+          year: "numeric",
+        }),
         count,
       }));
   })();
@@ -752,15 +808,30 @@ function Dashboard() {
   if (role === "manager") {
     return (
       <div className="dash">
-        <DashWelcome role={role} name={session?.dealer_name || "Northline Motors"} />
+        <DashWelcome
+          role={role}
+          name={session?.dealer_name || "Northline Motors"}
+        />
         <DeskQueue vehicles={items} service={false} />
         <AiCopilot api={api} role={role} />
 
         <div className="dash-kpi-row">
-          <div className="dash-kpi"><span className="dash-kpi-num">{items.length}</span><span className="dash-kpi-label">EVs onboard</span></div>
-          <div className="dash-kpi"><span className="dash-kpi-num">{healthy}</span><span className="dash-kpi-label">Healthy packs</span></div>
-          <div className="dash-kpi accent"><span className="dash-kpi-num">{needing || 0}</span><span className="dash-kpi-label">Need review</span></div>
-          <div className="dash-kpi"><span className="dash-kpi-num">{avg}%</span><span className="dash-kpi-label">Avg health</span></div>
+          <div className="dash-kpi">
+            <span className="dash-kpi-num">{items.length}</span>
+            <span className="dash-kpi-label">EVs onboard</span>
+          </div>
+          <div className="dash-kpi">
+            <span className="dash-kpi-num">{healthy}</span>
+            <span className="dash-kpi-label">Healthy packs</span>
+          </div>
+          <div className="dash-kpi accent">
+            <span className="dash-kpi-num">{needing || 0}</span>
+            <span className="dash-kpi-label">Need review</span>
+          </div>
+          <div className="dash-kpi">
+            <span className="dash-kpi-num">{avg}%</span>
+            <span className="dash-kpi-label">Avg health</span>
+          </div>
         </div>
 
         <div className="dash-analytics">
@@ -768,8 +839,18 @@ function Dashboard() {
             <h3>Fleet health</h3>
             <ResponsiveContainer width="100%" height={220}>
               <PieChart>
-                <Pie data={healthBuckets} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value">
-                  {healthBuckets.map((_, i) => <Cell key={i} fill={HEALTH_COLORS[i]} />)}
+                <Pie
+                  data={healthBuckets}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={55}
+                  outerRadius={85}
+                  paddingAngle={3}
+                  dataKey="value"
+                >
+                  {healthBuckets.map((_, i) => (
+                    <Cell key={i} fill={HEALTH_COLORS[i]} />
+                  ))}
                 </Pie>
                 <Tooltip />
                 <Legend verticalAlign="bottom" height={36} />
@@ -779,24 +860,46 @@ function Dashboard() {
           <div className="dash-chart-card">
             <h3>Inventory by make</h3>
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={makeDistribution} layout="vertical" margin={{ left: 10, right: 20 }}>
+              <BarChart
+                data={makeDistribution}
+                layout="vertical"
+                margin={{ left: 10, right: 20 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis type="number" tick={{ fontSize: 12 }} />
-                <YAxis dataKey="make" type="category" width={80} tick={{ fontSize: 12 }} />
+                <YAxis
+                  dataKey="make"
+                  type="category"
+                  width={80}
+                  tick={{ fontSize: 12 }}
+                />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0e7a55" radius={[0, 3, 3, 0]} barSize={16} />
+                <Bar
+                  dataKey="count"
+                  fill="#0e7a55"
+                  radius={[0, 3, 3, 0]}
+                  barSize={16}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="dash-chart-card">
             <h3>Latest reading, by month</h3>
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={monthlyReadings} margin={{ left: -10, right: 10 }}>
+              <BarChart
+                data={monthlyReadings}
+                margin={{ left: -10, right: 10 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0e7a55" radius={[3, 3, 0, 0]} barSize={22} />
+                <Bar
+                  dataKey="count"
+                  fill="#0e7a55"
+                  radius={[3, 3, 0, 0]}
+                  barSize={22}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -806,27 +909,62 @@ function Dashboard() {
   }
 
   if (role === "technician") {
-    const needCapture = items.filter((v) => !v.assessment.interval || v.assessment.quality === "limited");
-    const recentlyRead = items.filter((v) => v.assessment.last && v.assessment.age_days != null && v.assessment.age_days <= 30);
+    const needCapture = items.filter(
+      (v) => !v.assessment.interval || v.assessment.quality === "limited",
+    );
+    const recentlyRead = items.filter(
+      (v) =>
+        v.assessment.last &&
+        v.assessment.age_days != null &&
+        v.assessment.age_days <= 30,
+    );
     return (
       <div className="dash">
-        <DashWelcome role={role} name={session?.dealer_name || "Northline Motors"} />
+        <DashWelcome
+          role={role}
+          name={session?.dealer_name || "Northline Motors"}
+        />
         <DeskQueue vehicles={items} service />
         <AiCopilot api={api} role={role} />
         <div className="dash-kpi-row">
-          <div className="dash-kpi"><span className="dash-kpi-num">{items.length}</span><span className="dash-kpi-label">EVs in lot</span></div>
-          <div className="dash-kpi accent"><span className="dash-kpi-num">{needCapture.length}</span><span className="dash-kpi-label">Need capture</span></div>
-          <div className="dash-kpi"><span className="dash-kpi-num">{recentlyRead.length}</span><span className="dash-kpi-label">Read this month</span></div>
-          <div className="dash-kpi"><span className="dash-kpi-num">{avg}%</span><span className="dash-kpi-label">Avg health</span></div>
+          <div className="dash-kpi">
+            <span className="dash-kpi-num">{items.length}</span>
+            <span className="dash-kpi-label">EVs in lot</span>
+          </div>
+          <div className="dash-kpi accent">
+            <span className="dash-kpi-num">{needCapture.length}</span>
+            <span className="dash-kpi-label">Need capture</span>
+          </div>
+          <div className="dash-kpi">
+            <span className="dash-kpi-num">{recentlyRead.length}</span>
+            <span className="dash-kpi-label">Read this month</span>
+          </div>
+          <div className="dash-kpi">
+            <span className="dash-kpi-num">{avg}%</span>
+            <span className="dash-kpi-label">Avg health</span>
+          </div>
         </div>
 
-        <div className="dash-analytics" style={{ gridTemplateColumns: "1fr 1fr" }}>
+        <div
+          className="dash-analytics"
+          style={{ gridTemplateColumns: "1fr 1fr" }}
+        >
           <div className="dash-chart-card">
             <h3>Fleet health</h3>
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
-                <Pie data={healthBuckets} cx="50%" cy="50%" innerRadius={50} outerRadius={78} paddingAngle={3} dataKey="value">
-                  {healthBuckets.map((_, i) => <Cell key={i} fill={HEALTH_COLORS[i]} />)}
+                <Pie
+                  data={healthBuckets}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={78}
+                  paddingAngle={3}
+                  dataKey="value"
+                >
+                  {healthBuckets.map((_, i) => (
+                    <Cell key={i} fill={HEALTH_COLORS[i]} />
+                  ))}
                 </Pie>
                 <Tooltip />
                 <Legend verticalAlign="bottom" height={36} />
@@ -836,12 +974,20 @@ function Dashboard() {
           <div className="dash-chart-card">
             <h3>Latest reading, by month</h3>
             <ResponsiveContainer width="100%" height={200}>
-              <BarChart data={monthlyReadings} margin={{ left: -10, right: 10 }}>
+              <BarChart
+                data={monthlyReadings}
+                margin={{ left: -10, right: 10 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0e7a55" radius={[3, 3, 0, 0]} barSize={22} />
+                <Bar
+                  dataKey="count"
+                  fill="#0e7a55"
+                  radius={[3, 3, 0, 0]}
+                  barSize={22}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -855,23 +1001,51 @@ function Dashboard() {
           <div className="table-wrap">
             <table className="tbl">
               <thead>
-                <tr><th>Vehicle</th><th>Pack</th><th className="num">Health</th><th className="num">Last reading</th><th>Action</th></tr>
+                <tr>
+                  <th>Vehicle</th>
+                  <th>Pack</th>
+                  <th className="num">Health</th>
+                  <th className="num">Last reading</th>
+                  <th>Action</th>
+                </tr>
               </thead>
               <tbody>
                 {items.slice(0, 10).map((v) => (
                   <tr key={v.id}>
-                    <td><strong>{v.year} {v.make} {v.model}</strong><br /><span className="body-small">{v.stock} · {v.miles.toLocaleString()} mi</span></td>
-                    <td><span className="prod-chip">{v.pack}</span></td>
-                    <td className="num">{v.assessment.interval ? `${v.assessment.interval[0]}–${v.assessment.interval[1]}%` : "—"}</td>
-                    <td className="num">{v.assessment.last ? date(v.assessment.last.date) : "—"}</td>
-                    <td><Link to={"/vehicles/" + v.id} className="btn-minimal">Open →</Link></td>
+                    <td>
+                      <strong>
+                        {v.year} {v.make} {v.model}
+                      </strong>
+                      <br />
+                      <span className="body-small">
+                        {v.stock} · {v.miles.toLocaleString()} mi
+                      </span>
+                    </td>
+                    <td>
+                      <span className="prod-chip">{v.pack}</span>
+                    </td>
+                    <td className="num">
+                      {v.assessment.interval
+                        ? `${v.assessment.interval[0]}–${v.assessment.interval[1]}%`
+                        : "—"}
+                    </td>
+                    <td className="num">
+                      {v.assessment.last ? date(v.assessment.last.date) : "—"}
+                    </td>
+                    <td>
+                      <Link to={"/vehicles/" + v.id} className="btn-minimal">
+                        Open →
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           {items.length > 10 && (
-            <Link to="/vehicles" className="dash-table-more">View all {items.length} vehicles <ArrowRight size={14} /></Link>
+            <Link to="/vehicles" className="dash-table-more">
+              View all {items.length} vehicles <ArrowRight size={14} />
+            </Link>
           )}
         </section>
       </div>
@@ -881,25 +1055,69 @@ function Dashboard() {
   // Sales role
   return (
     <div className="dash">
-      <DashWelcome role={role} name={session?.dealer_name || "Northline Motors"} />
+      <DashWelcome
+        role={role}
+        name={session?.dealer_name || "Northline Motors"}
+      />
       <section className="desk-work" aria-label="Report handoff">
-        <header><div><h2>Buyer reports</h2><p>{rq.isPending ? "Loading published reports…" : rq.isError ? "Reports could not load." : publishedReports ? `${publishedReports} published report${publishedReports === 1 ? "" : "s"} available for buyers.` : "A manager can publish a report from a vehicle appraisal."}</p></div><Link to="/reports" className="btn outline">Open report register <ArrowRight size={15}/></Link></header>
+        <header>
+          <div>
+            <h2>Buyer reports</h2>
+            <p>
+              {rq.isPending
+                ? "Loading published reports…"
+                : rq.isError
+                  ? "Reports could not load."
+                  : publishedReports
+                    ? `${publishedReports} published report${publishedReports === 1 ? "" : "s"} available for buyers.`
+                    : "A manager can publish a report from a vehicle appraisal."}
+            </p>
+          </div>
+          <Link to="/reports" className="btn outline">
+            Open report register <ArrowRight size={15} />
+          </Link>
+        </header>
       </section>
-        <AiCopilot api={api} role={role} />
+      <AiCopilot api={api} role={role} />
       <div className="dash-kpi-row">
-        <div className="dash-kpi"><span className="dash-kpi-num">{items.length}</span><span className="dash-kpi-label">Vehicles available</span></div>
-        <div className="dash-kpi"><span className="dash-kpi-num">{healthy}</span><span className="dash-kpi-label">Healthy packs</span></div>
-        <div className="dash-kpi"><span className="dash-kpi-num">{avg}%</span><span className="dash-kpi-label">Avg health</span></div>
-        <div className="dash-kpi"><span className="dash-kpi-num">{publishedReports}</span><span className="dash-kpi-label">Published reports</span></div>
+        <div className="dash-kpi">
+          <span className="dash-kpi-num">{items.length}</span>
+          <span className="dash-kpi-label">Vehicles available</span>
+        </div>
+        <div className="dash-kpi">
+          <span className="dash-kpi-num">{healthy}</span>
+          <span className="dash-kpi-label">Healthy packs</span>
+        </div>
+        <div className="dash-kpi">
+          <span className="dash-kpi-num">{avg}%</span>
+          <span className="dash-kpi-label">Avg health</span>
+        </div>
+        <div className="dash-kpi">
+          <span className="dash-kpi-num">{publishedReports}</span>
+          <span className="dash-kpi-label">Published reports</span>
+        </div>
       </div>
 
-      <div className="dash-analytics" style={{ gridTemplateColumns: "1fr 1fr" }}>
+      <div
+        className="dash-analytics"
+        style={{ gridTemplateColumns: "1fr 1fr" }}
+      >
         <div className="dash-chart-card">
           <h3>Fleet health</h3>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
-              <Pie data={healthBuckets} cx="50%" cy="50%" innerRadius={50} outerRadius={78} paddingAngle={3} dataKey="value">
-                {healthBuckets.map((_, i) => <Cell key={i} fill={HEALTH_COLORS[i]} />)}
+              <Pie
+                data={healthBuckets}
+                cx="50%"
+                cy="50%"
+                innerRadius={50}
+                outerRadius={78}
+                paddingAngle={3}
+                dataKey="value"
+              >
+                {healthBuckets.map((_, i) => (
+                  <Cell key={i} fill={HEALTH_COLORS[i]} />
+                ))}
               </Pie>
               <Tooltip />
               <Legend verticalAlign="bottom" height={36} />
@@ -909,12 +1127,26 @@ function Dashboard() {
         <div className="dash-chart-card">
           <h3>Inventory by make</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={makeDistribution} layout="vertical" margin={{ left: 10, right: 20 }}>
+            <BarChart
+              data={makeDistribution}
+              layout="vertical"
+              margin={{ left: 10, right: 20 }}
+            >
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
               <XAxis type="number" tick={{ fontSize: 12 }} />
-              <YAxis dataKey="make" type="category" width={80} tick={{ fontSize: 12 }} />
+              <YAxis
+                dataKey="make"
+                type="category"
+                width={80}
+                tick={{ fontSize: 12 }}
+              />
               <Tooltip />
-              <Bar dataKey="count" fill="#0e7a55" radius={[0, 3, 3, 0]} barSize={16} />
+              <Bar
+                dataKey="count"
+                fill="#0e7a55"
+                radius={[0, 3, 3, 0]}
+                barSize={16}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -929,18 +1161,45 @@ function Dashboard() {
           <div className="table-wrap">
             <table className="tbl">
               <thead>
-                <tr><th>Vehicle</th><th className="num">Health</th><th>Status</th><th>Generated</th><th>Action</th></tr>
+                <tr>
+                  <th>Vehicle</th>
+                  <th className="num">Health</th>
+                  <th>Status</th>
+                  <th>Generated</th>
+                  <th>Action</th>
+                </tr>
               </thead>
               <tbody>
-                {reports.filter((r) => r.status === "published").map((r) => (
-                  <tr key={r.id}>
-                    <td><strong>{r.payload.vehicle}</strong><br /><span className="body-small">v{r.payload.version} · VIN {r.payload.vin}</span></td>
-                    <td className="num">{r.payload.interval ? `${r.payload.interval[0]}–${r.payload.interval[1]}%` : "—"}</td>
-                    <td><Badge tone="teal">{r.status}</Badge></td>
-                    <td className="num">{date(r.payload.as_of)}</td>
-                    <td><Link to={"/reports/" + r.id + "/preview"} className="btn-minimal">View →</Link></td>
-                  </tr>
-                ))}
+                {reports
+                  .filter((r) => r.status === "published")
+                  .map((r) => (
+                    <tr key={r.id}>
+                      <td>
+                        <strong>{r.payload.vehicle}</strong>
+                        <br />
+                        <span className="body-small">
+                          v{r.payload.version} · VIN {r.payload.vin}
+                        </span>
+                      </td>
+                      <td className="num">
+                        {r.payload.interval
+                          ? `${r.payload.interval[0]}–${r.payload.interval[1]}%`
+                          : "—"}
+                      </td>
+                      <td>
+                        <Badge tone="teal">{r.status}</Badge>
+                      </td>
+                      <td className="num">{date(r.payload.as_of)}</td>
+                      <td>
+                        <Link
+                          to={"/reports/" + r.id + "/preview"}
+                          className="btn-minimal"
+                        >
+                          View →
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </div>
@@ -954,22 +1213,47 @@ function Dashboard() {
         <div className="table-wrap">
           <table className="tbl">
             <thead>
-              <tr><th>Vehicle</th><th className="num">Health</th><th className="num">Last reading</th><th>Action</th></tr>
+              <tr>
+                <th>Vehicle</th>
+                <th className="num">Health</th>
+                <th className="num">Last reading</th>
+                <th>Action</th>
+              </tr>
             </thead>
             <tbody>
               {items.slice(0, 10).map((v) => (
                 <tr key={v.id}>
-                  <td><strong>{v.year} {v.make} {v.model}</strong><br /><span className="body-small">{v.stock} · {v.miles.toLocaleString()} mi</span></td>
-                  <td className="num">{v.assessment.interval ? `${v.assessment.interval[0]}–${v.assessment.interval[1]}%` : "—"}</td>
-                  <td className="num">{v.assessment.last ? date(v.assessment.last.date) : "—"}</td>
-                  <td><Link to={"/vehicles/" + v.id} className="btn-minimal">Open →</Link></td>
+                  <td>
+                    <strong>
+                      {v.year} {v.make} {v.model}
+                    </strong>
+                    <br />
+                    <span className="body-small">
+                      {v.stock} · {v.miles.toLocaleString()} mi
+                    </span>
+                  </td>
+                  <td className="num">
+                    {v.assessment.interval
+                      ? `${v.assessment.interval[0]}–${v.assessment.interval[1]}%`
+                      : "—"}
+                  </td>
+                  <td className="num">
+                    {v.assessment.last ? date(v.assessment.last.date) : "—"}
+                  </td>
+                  <td>
+                    <Link to={"/vehicles/" + v.id} className="btn-minimal">
+                      Open →
+                    </Link>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         {items.length > 10 && (
-          <Link to="/vehicles" className="dash-table-more">View all {items.length} vehicles <ArrowRight size={14} /></Link>
+          <Link to="/vehicles" className="dash-table-more">
+            View all {items.length} vehicles <ArrowRight size={14} />
+          </Link>
         )}
       </section>
     </div>
@@ -1032,10 +1316,17 @@ function App() {
         <nav className="ws-nav" aria-label="Main navigation">
           {NAV.map(({ p, t, Icon }) => {
             const active =
-              loc.pathname === p || loc.pathname.startsWith(p + "/") ||
-              (p === "/work-queue" && (loc.pathname === "/" || loc.pathname.startsWith("/service/")));
+              loc.pathname === p ||
+              loc.pathname.startsWith(p + "/") ||
+              (p === "/work-queue" &&
+                (loc.pathname === "/" || loc.pathname.startsWith("/service/")));
             return (
-              <Link key={p} className={"ws-nav-item" + (active ? " active" : "")} to={p} aria-current={active ? "page" : undefined}>
+              <Link
+                key={p}
+                className={"ws-nav-item" + (active ? " active" : "")}
+                to={p}
+                aria-current={active ? "page" : undefined}
+              >
                 <Icon size={18} />
                 <span>{t}</span>
               </Link>
@@ -1069,7 +1360,10 @@ function App() {
             <Route path="/vehicles/:id" element={<Detail />} />
             <Route path="/service/:id/capture" element={<Capture />} />
             <Route path="/reports" element={<Reports />} />
-            <Route path="/circularity" element={<CircularityPage api={api} />} />
+            <Route
+              path="/circularity"
+              element={<CircularityPage api={api} />}
+            />
             <Route path="/reports/:id/preview" element={<Preview />} />
             <Route path="/settings/sources" element={<Sources />} />
             <Route path="*" element={<Navigate to="/work-queue" replace />} />
@@ -1079,10 +1373,17 @@ function App() {
       <nav className="ws-mobile-nav" aria-label="Main navigation">
         {NAV.map(({ p, t, Icon }) => {
           const active =
-            loc.pathname === p || loc.pathname.startsWith(p + "/") ||
-            (p === "/work-queue" && (loc.pathname === "/" || loc.pathname.startsWith("/service/")));
+            loc.pathname === p ||
+            loc.pathname.startsWith(p + "/") ||
+            (p === "/work-queue" &&
+              (loc.pathname === "/" || loc.pathname.startsWith("/service/")));
           return (
-            <Link key={p} className={"ws-mob-item" + (active ? " active" : "")} to={p} aria-current={active ? "page" : undefined}>
+            <Link
+              key={p}
+              className={"ws-mob-item" + (active ? " active" : "")}
+              to={p}
+              aria-current={active ? "page" : undefined}
+            >
               <Icon size={18} />
               <span>{t}</span>
             </Link>
@@ -1370,7 +1671,10 @@ function Detail() {
         policy_version: v.policy.version,
       });
       setNotice("Appraisal saved with an immutable evidence snapshot.");
-      await Promise.all([q.refetch(), qc.invalidateQueries({ queryKey: ["vehicles"] })]);
+      await Promise.all([
+        q.refetch(),
+        qc.invalidateQueries({ queryKey: ["vehicles"] }),
+      ]);
     } catch (e) {
       setError(String(e));
     } finally {
@@ -1747,20 +2051,30 @@ function Detail() {
                 <p>{v.recommendation.reason}</p>
                 {v.recommendation.pricing ? (
                   <p>
-                    In {v.recommendation.pricing.horizon_years} years this pack is forecast at{" "}
-                    {v.recommendation.pricing.health_at_horizon.map(Math.round).join("–")}% health. A typical car of
-                    this age would be about {v.recommendation.pricing.typical_at_horizon}%, which the
-                    starting appraisal already assumes. Each point of difference is worth{" "}
-                    {money(v.recommendation.pricing.per_point)} ({v.recommendation.pricing.per_point_basis}
+                    In {v.recommendation.pricing.horizon_years} years this pack
+                    is forecast at{" "}
+                    {v.recommendation.pricing.health_at_horizon
+                      .map(Math.round)
+                      .join("–")}
+                    % health. A typical car of this age would be about{" "}
+                    {v.recommendation.pricing.typical_at_horizon}%, which the
+                    starting appraisal already assumes. Each point of difference
+                    is worth {money(v.recommendation.pricing.per_point)} (
+                    {v.recommendation.pricing.per_point_basis}
                     {v.recommendation.pricing.source.url && (
                       <>
                         ;{" "}
-                        <a href={v.recommendation.pricing.source.url} target="_blank" rel="noreferrer">
+                        <a
+                          href={v.recommendation.pricing.source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
                           pack cost source
                         </a>
                       </>
                     )}
-                    ), capped at ±{money(v.policy.cap)}. Warranty does not add a premium.
+                    ), capped at ±{money(v.policy.cap)}. Warranty does not add a
+                    premium.
                   </p>
                 ) : (
                   <p>
@@ -1771,14 +2085,17 @@ function Detail() {
                   </p>
                 )}
                 <p>Base already includes battery: {v.included}.</p>
-                {!v.recommendation.pricing && v.life?.status === "projected" && v.life.thresholds[0] && (
-                  <p>
-                    Pack projection: the {v.life.thresholds[0].percent}% pricing
-                    reference is about {lifeRange(v.life.thresholds[0])} away at
-                    the observed rate. Remaining life informs the decision; it
-                    does not change the policy coefficients.
-                  </p>
-                )}
+                {!v.recommendation.pricing &&
+                  v.life?.status === "projected" &&
+                  v.life.thresholds[0] && (
+                    <p>
+                      Pack projection: the {v.life.thresholds[0].percent}%
+                      pricing reference is about{" "}
+                      {lifeRange(v.life.thresholds[0])} away at the observed
+                      rate. Remaining life informs the decision; it does not
+                      change the policy coefficients.
+                    </p>
+                  )}
               </details>
               <SendToTekion id={v.id} ready={!!h.interval} api={api} />
               <ValuationEditor key={v.id + v.revision} v={v} api={api} />
@@ -1981,7 +2298,10 @@ function Capture() {
   const readLocally = () =>
     runReader(async () => {
       setOcrProgress(0);
-      const { text, confidence } = await readInBrowser(await imageBlob(), setOcrProgress);
+      const { text, confidence } = await readInBrowser(
+        await imageBlob(),
+        setOcrProgress,
+      );
       return api("/extract/text", { text: text.slice(0, 10000), confidence });
     });
   async function save(e: React.FormEvent) {
@@ -2056,7 +2376,9 @@ function Capture() {
       </Link>
       <PageBanner
         label={`${isIntake ? "Acquisition intake" : "Service visit"} · ${visit.data?.ro || "Loading visit…"}`}
-        title={isIntake ? "Record an Intake Baseline" : "Capture a Battery Reading"}
+        title={
+          isIntake ? "Record an Intake Baseline" : "Capture a Battery Reading"
+        }
       >
         {isIntake
           ? "A baseline gives the Timeline a starting point. It is not dealer service history."
@@ -2099,337 +2421,350 @@ function Capture() {
         </div>
       ) : (
         <>
-        <VinCheck expected={q.data.vin} />
-        <form onSubmit={save}>
-          <div
-            className="capture-methods"
-            role="group"
-            aria-label="Input method"
-          >
-            <button
-              type="button"
-              aria-pressed={captureMethod === "manual"}
-              className={captureMethod === "manual" ? "selected" : ""}
-              onClick={() => setCaptureMethod("manual")}
+          <VinCheck expected={q.data.vin} />
+          <form onSubmit={save}>
+            <div
+              className="capture-methods"
+              role="group"
+              aria-label="Input method"
             >
-              <FileText size={19} /> Enter reading
-            </button>
-            <button
-              type="button"
-              aria-pressed={captureMethod === "photo"}
-              className={captureMethod === "photo" ? "selected" : ""}
-              onClick={() => setCaptureMethod("photo")}
-            >
-              <Upload size={19} /> Upload photo
-            </button>
-          </div>
-          <section
-            className="card"
-            hidden={captureMethod !== "photo" && !upload}
-          >
-            <div className="step-title">
-              <span>1</span>
-              <h2>Capture the evidence</h2>
-              <Badge>Manual review</Badge>
+              <button
+                type="button"
+                aria-pressed={captureMethod === "manual"}
+                className={captureMethod === "manual" ? "selected" : ""}
+                onClick={() => setCaptureMethod("manual")}
+              >
+                <FileText size={19} /> Enter reading
+              </button>
+              <button
+                type="button"
+                aria-pressed={captureMethod === "photo"}
+                className={captureMethod === "photo" ? "selected" : ""}
+                onClick={() => setCaptureMethod("photo")}
+              >
+                <Upload size={19} /> Upload photo
+              </button>
             </div>
-            <label className="upload">
-              <Upload size={25} />
-              <strong>Photograph or upload a diagnostic screen</strong>
-              <span>JPEG, PNG or WebP · up to 8 MB</span>
-              <input
-                aria-label="Upload diagnostic image"
-                type="file"
-                disabled={busy || extracting || uploading}
-                accept="image/png,image/jpeg,image/webp"
-                capture="environment"
-                onChange={async (e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  setUploading(true);
-                  if (prepared) URL.revokeObjectURL(prepared.url);
-                  // Formats the browser cannot decode still upload; they just skip the sharpness check.
-                  setPrepared(await prepareImage(file).catch(() => null));
-                  const form = new FormData();
-                  form.append("file", file);
-                  try {
-                    const uploaded = await api("/uploads", form);
-                    setUpload(uploaded);
-                    localStorage.setItem(
-                      key + "-attachment",
-                      JSON.stringify(uploaded),
-                    );
-                    const next = { ...f, measurement: "ambiguous", value: "" };
-                    setF(next);
-                    localStorage.setItem(key, JSON.stringify(next));
-                  } catch (err) {
-                    setError(String(err));
-                  } finally {
-                    setUploading(false);
-                  }
-                }}
-              />
-            </label>
-            {(uploading || extracting) && (
-              <p role="status">
-                {uploading
-                  ? "Storing the image…"
-                  : ocrProgress !== null
-                    ? `Reading in your browser… ${Math.round(ocrProgress * 100)}%`
-                    : "Reading the image. Review is required before confirmation."}
-              </p>
-            )}
-            {upload && (
-              <>
-                <img
-                  className="uploaded"
-                  src={prepared?.url || upload.url}
-                  alt="Original uploaded diagnostic evidence"
+            <section
+              className="card"
+              hidden={captureMethod !== "photo" && !upload}
+            >
+              <div className="step-title">
+                <span>1</span>
+                <h2>Capture the evidence</h2>
+                <Badge>Manual review</Badge>
+              </div>
+              <label className="upload">
+                <Upload size={25} />
+                <strong>Photograph or upload a diagnostic screen</strong>
+                <span>JPEG, PNG or WebP · up to 8 MB</span>
+                <input
+                  aria-label="Upload diagnostic image"
+                  type="file"
+                  disabled={busy || extracting || uploading}
+                  accept="image/png,image/jpeg,image/webp"
+                  capture="environment"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setUploading(true);
+                    if (prepared) URL.revokeObjectURL(prepared.url);
+                    // Formats the browser cannot decode still upload; they just skip the sharpness check.
+                    setPrepared(await prepareImage(file).catch(() => null));
+                    const form = new FormData();
+                    form.append("file", file);
+                    try {
+                      const uploaded = await api("/uploads", form);
+                      setUpload(uploaded);
+                      localStorage.setItem(
+                        key + "-attachment",
+                        JSON.stringify(uploaded),
+                      );
+                      const next = {
+                        ...f,
+                        measurement: "ambiguous",
+                        value: "",
+                      };
+                      setF(next);
+                      localStorage.setItem(key, JSON.stringify(next));
+                    } catch (err) {
+                      setError(String(err));
+                    } finally {
+                      setUploading(false);
+                    }
+                  }}
                 />
-                {prepared && (
-                  <p className={prepared.sharp ? "sharpness ok" : "sharpness blurry"}>
-                    {prepared.sharp
-                      ? "Photo is sharp enough to read."
-                      : "Photo looks blurry. Retake it closer and steadier for a reliable reading."}
-                  </p>
-                )}
-                <p className="warning">{upload.message}</p>
-                {upload.flags && upload.flags.length > 1 && (
-                  <ul className="review-flags">
-                    {upload.flags
-                      .filter((x) => x !== "Explicit confirmation required")
-                      .map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                  </ul>
-                )}
-                {upload.transcript && (
-                  <details>
-                    <summary>
-                      Review extracted text
-                      {upload.engine ? ` · read by ${upload.engine}` : ""}
-                    </summary>
-                    <pre className="ocr-transcript">{upload.transcript}</pre>
-                  </details>
-                )}
-                <div className="reader-buttons">
-                  {ai.data?.vision && (
-                    <button
-                      type="button"
-                      className="primary"
-                      disabled={busy || extracting || uploading}
-                      onClick={readWithAI}
-                    >
-                      <Sparkles size={16} /> Read with AI · {ai.data.model}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    disabled={busy || extracting || uploading}
-                    onClick={readLocally}
-                  >
-                    <ScanText size={16} /> Read in browser · Tesseract.js
-                  </button>
-                  {upload.extraction === "available" && (
-                    <button
-                      type="button"
-                      disabled={busy || extracting || uploading}
-                      onClick={() =>
-                        runReader(() => api("/attachments/" + upload.id + "/extract", {}))
+              </label>
+              {(uploading || extracting) && (
+                <p role="status">
+                  {uploading
+                    ? "Storing the image…"
+                    : ocrProgress !== null
+                      ? `Reading in your browser… ${Math.round(ocrProgress * 100)}%`
+                      : "Reading the image. Review is required before confirmation."}
+                </p>
+              )}
+              {upload && (
+                <>
+                  <img
+                    className="uploaded"
+                    src={prepared?.url || upload.url}
+                    alt="Original uploaded diagnostic evidence"
+                  />
+                  {prepared && (
+                    <p
+                      className={
+                        prepared.sharp ? "sharpness ok" : "sharpness blurry"
                       }
                     >
-                      Extract with configured OCR
-                    </button>
+                      {prepared.sharp
+                        ? "Photo is sharp enough to read."
+                        : "Photo looks blurry. Retake it closer and steadier for a reliable reading."}
+                    </p>
                   )}
-                </div>
-                <p className="muted reader-note">
-                  Readers only transcribe. Built-in rules decide what counts as battery
-                  health, so a charge-level screen is never recorded as health.
-                </p>
-              </>
-            )}
-            <p className="muted">
-              Review the original image against the fields below before
-              confirming.
-            </p>
-          </section>
-          <section className="card">
-            <div className="step-title">
-              <span>{captureMethod === "photo" || upload ? "2" : "1"}</span>
-              <h2>Review the reading</h2>
-            </div>
-            <div className="info">
-              Battery health is remaining usable capacity. Charge level is how
-              full the battery is right now.
-            </div>
-            <div className="form-grid">
-              <label>
-                Measurement type
-                <select
-                  value={f.measurement}
-                  onChange={(e) => change("measurement", e.target.value)}
-                >
-                  <option value="ambiguous">Select measurement type</option>
-                  <option value="health">
-                    Battery health / usable capacity
-                  </option>
-                  <option value="charge">State of charge</option>
-                </select>
-              </label>
-              <label>
-                Reading (%)
-                <input
-                  required
-                  type="number"
-                  min="0"
-                  max="100"
-                  step="0.01"
-                  inputMode="decimal"
-                  value={f.value}
-                  onChange={(e) => change("value", e.target.value)}
-                />
-              </label>
-              <label>
-                Reading date
-                <input
-                  required
-                  type="date"
-                  value={f.date}
-                  onChange={(e) => change("date", e.target.value)}
-                />
-              </label>
-              <label>
-                Odometer
-                <input
-                  required
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  inputMode="decimal"
-                  placeholder={String(q.data?.miles || "")}
-                  value={f.odometer}
-                  onChange={(e) => change("odometer", e.target.value)}
-                />
-              </label>
-              <label>
-                Distance unit
-                <select
-                  value={f.unit}
-                  onChange={(e) => change("unit", e.target.value)}
-                >
-                  <option value="mi">Miles (mi)</option>
-                  <option value="km">Kilometers (km)</option>
-                </select>
-              </label>
-              <label>
-                Source
-                <select
-                  value={f.source}
-                  onChange={(e) => change("source", e.target.value)}
-                >
-                  {[
-                    "OEM diagnostic tool",
-                    "OEM dashboard",
-                    "Independent test",
-                    "Manual transcription",
-                  ].map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <label>
-              Measurement method
-              <select
-                value={f.method || "BMS capacity estimate"}
-                onChange={(e) => change("method", e.target.value)}
-              >
-                <option>BMS capacity estimate</option>
-                <option>Measured usable energy</option>
-                <option value="unknown">Unknown — needs review</option>
-              </select>
-            </label>
-            <label>
-              Reference capacity
-              <select
-                value={f.reference_basis || "Original usable capacity"}
-                onChange={(e) => change("reference_basis", e.target.value)}
-              >
-                <option>Original usable capacity</option>
-                <option>Documented replacement reference</option>
-                <option value="unknown">Unknown — needs review</option>
-              </select>
-            </label>
-            <label>
-              Measurement basis
-              <select
-                value={f.basis}
-                onChange={(e) => change("basis", e.target.value)}
-              >
-                <option value="usable capacity">
-                  Usable capacity relative to reference
-                </option>
-                <option value="unknown">Unknown — needs review</option>
-              </select>
-            </label>
-            <details>
-              <summary>Optional measurement conditions</summary>
+                  <p className="warning">{upload.message}</p>
+                  {upload.flags && upload.flags.length > 1 && (
+                    <ul className="review-flags">
+                      {upload.flags
+                        .filter((x) => x !== "Explicit confirmation required")
+                        .map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                    </ul>
+                  )}
+                  {upload.transcript && (
+                    <details>
+                      <summary>
+                        Review extracted text
+                        {upload.engine ? ` · read by ${upload.engine}` : ""}
+                      </summary>
+                      <pre className="ocr-transcript">{upload.transcript}</pre>
+                    </details>
+                  )}
+                  <div className="reader-buttons">
+                    {ai.data?.vision && (
+                      <button
+                        type="button"
+                        className="primary"
+                        disabled={busy || extracting || uploading}
+                        onClick={readWithAI}
+                      >
+                        <Sparkles size={16} /> Read with AI · {ai.data.model}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      disabled={busy || extracting || uploading}
+                      onClick={readLocally}
+                    >
+                      <ScanText size={16} /> Read in browser · Tesseract.js
+                    </button>
+                    {upload.extraction === "available" && (
+                      <button
+                        type="button"
+                        disabled={busy || extracting || uploading}
+                        onClick={() =>
+                          runReader(() =>
+                            api("/attachments/" + upload.id + "/extract", {}),
+                          )
+                        }
+                      >
+                        Extract with configured OCR
+                      </button>
+                    )}
+                  </div>
+                  <p className="muted reader-note">
+                    Readers only transcribe. Built-in rules decide what counts
+                    as battery health, so a charge-level screen is never
+                    recorded as health.
+                  </p>
+                </>
+              )}
+              <p className="muted">
+                Review the original image against the fields below before
+                confirming.
+              </p>
+            </section>
+            <section className="card">
+              <div className="step-title">
+                <span>{captureMethod === "photo" || upload ? "2" : "1"}</span>
+                <h2>Review the reading</h2>
+              </div>
+              <div className="info">
+                Battery health is remaining usable capacity. Charge level is how
+                full the battery is right now.
+              </div>
               <div className="form-grid">
                 <label>
-                  Battery temperature (°C)
-                  <input
-                    type="number"
-                    min="-50"
-                    max="100"
-                    step="0.1"
-                    value={f.temperature_c || ""}
-                    onChange={(e) => change("temperature_c", e.target.value)}
-                  />
+                  Measurement type
+                  <select
+                    value={f.measurement}
+                    onChange={(e) => change("measurement", e.target.value)}
+                  >
+                    <option value="ambiguous">Select measurement type</option>
+                    <option value="health">
+                      Battery health / usable capacity
+                    </option>
+                    <option value="charge">State of charge</option>
+                  </select>
                 </label>
                 <label>
-                  State of charge at test (%)
+                  Reading (%)
                   <input
+                    required
                     type="number"
                     min="0"
                     max="100"
-                    value={f.soc_at_measurement || ""}
-                    onChange={(e) =>
-                      change("soc_at_measurement", e.target.value)
-                    }
+                    step="0.01"
+                    inputMode="decimal"
+                    value={f.value}
+                    onChange={(e) => change("value", e.target.value)}
+                  />
+                </label>
+                <label>
+                  Reading date
+                  <input
+                    required
+                    type="date"
+                    value={f.date}
+                    onChange={(e) => change("date", e.target.value)}
+                  />
+                </label>
+                <label>
+                  Odometer
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder={String(q.data?.miles || "")}
+                    value={f.odometer}
+                    onChange={(e) => change("odometer", e.target.value)}
+                  />
+                </label>
+                <label>
+                  Distance unit
+                  <select
+                    value={f.unit}
+                    onChange={(e) => change("unit", e.target.value)}
+                  >
+                    <option value="mi">Miles (mi)</option>
+                    <option value="km">Kilometers (km)</option>
+                  </select>
+                </label>
+                <label>
+                  Source
+                  <select
+                    value={f.source}
+                    onChange={(e) => change("source", e.target.value)}
+                  >
+                    {[
+                      "OEM diagnostic tool",
+                      "OEM dashboard",
+                      "Independent test",
+                      "Manual transcription",
+                    ].map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <label>
+                Measurement method
+                <select
+                  value={f.method || "BMS capacity estimate"}
+                  onChange={(e) => change("method", e.target.value)}
+                >
+                  <option>BMS capacity estimate</option>
+                  <option>Measured usable energy</option>
+                  <option value="unknown">Unknown — needs review</option>
+                </select>
+              </label>
+              <label>
+                Reference capacity
+                <select
+                  value={f.reference_basis || "Original usable capacity"}
+                  onChange={(e) => change("reference_basis", e.target.value)}
+                >
+                  <option>Original usable capacity</option>
+                  <option>Documented replacement reference</option>
+                  <option value="unknown">Unknown — needs review</option>
+                </select>
+              </label>
+              <label>
+                Measurement basis
+                <select
+                  value={f.basis}
+                  onChange={(e) => change("basis", e.target.value)}
+                >
+                  <option value="usable capacity">
+                    Usable capacity relative to reference
+                  </option>
+                  <option value="unknown">Unknown — needs review</option>
+                </select>
+              </label>
+              <details>
+                <summary>Optional measurement conditions</summary>
+                <div className="form-grid">
+                  <label>
+                    Battery temperature (°C)
+                    <input
+                      type="number"
+                      min="-50"
+                      max="100"
+                      step="0.1"
+                      value={f.temperature_c || ""}
+                      onChange={(e) => change("temperature_c", e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    State of charge at test (%)
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      value={f.soc_at_measurement || ""}
+                      onChange={(e) =>
+                        change("soc_at_measurement", e.target.value)
+                      }
+                    />
+                  </label>
+                </div>
+              </details>
+              <div className="notes-field">
+                <VoiceButton
+                  label="Dictate notes"
+                  onText={(t) =>
+                    change("notes", f.notes ? f.notes + " " + t : t)
+                  }
+                />
+                <label>
+                  Internal notes (optional)
+                  <textarea
+                    value={f.notes}
+                    onChange={(e) => change("notes", e.target.value)}
+                    placeholder="Measurement conditions, temperature, SOC, or source context if known"
                   />
                 </label>
               </div>
-            </details>
-            <div className="notes-field">
-              <VoiceButton
-                label="Dictate notes"
-                onText={(t) => change("notes", f.notes ? f.notes + " " + t : t)}
-              />
-              <label>
-                Internal notes (optional)
-                <textarea
-                  value={f.notes}
-                  onChange={(e) => change("notes", e.target.value)}
-                  placeholder="Measurement conditions, temperature, SOC, or source context if known"
-                />
-              </label>
+              <ErrorBox error={error} />
+            </section>
+            <div className="confirm-bar">
+              <span>Only confirmed health readings affect the assessment.</span>
+              <button
+                className="primary"
+                disabled={busy || extracting || uploading}
+              >
+                {busy
+                  ? "Saving and assessing…"
+                  : isIntake
+                    ? "Confirm baseline"
+                    : "Confirm and add to Timeline"}
+                <Check size={17} />
+              </button>
             </div>
-            <ErrorBox error={error} />
-          </section>
-          <div className="confirm-bar">
-            <span>Only confirmed health readings affect the assessment.</span>
-            <button
-              className="primary"
-              disabled={busy || extracting || uploading}
-            >
-              {busy
-                ? "Saving and assessing…"
-                : isIntake
-                  ? "Confirm baseline"
-                  : "Confirm and add to Timeline"}
-              <Check size={17} />
-            </button>
-          </div>
-        </form>
+          </form>
         </>
       )}
     </div>
@@ -2441,7 +2776,8 @@ const REPORT_STATUS = [
   { key: "expired", label: "Expired", color: "#c58a1c", tone: "amber" },
   { key: "revoked", label: "Revoked", color: "#b42318", tone: "red" },
 ];
-const statusInfo = (s: string) => REPORT_STATUS.find((x) => x.key === s) || REPORT_STATUS[1];
+const statusInfo = (s: string) =>
+  REPORT_STATUS.find((x) => x.key === s) || REPORT_STATUS[1];
 const QUALITY_ORDER = ["strong", "moderate", "limited"];
 
 function downloadCsv(name: string, rows: (string | number)[][]) {
@@ -2460,7 +2796,9 @@ function downloadCsv(name: string, rows: (string | number)[][]) {
 }
 
 function Reports() {
-  const session = qc.getQueryData(["session"]) as { role: string; as_of: string } | undefined;
+  const session = qc.getQueryData(["session"]) as
+    | { role: string; as_of: string }
+    | undefined;
   const role = session?.role || "manager";
   const q = useQuery({
     queryKey: ["reports"],
@@ -2474,15 +2812,22 @@ function Reports() {
   const [text, setText] = useState("");
   const reports = q.data || [];
   const vehicles = vq.data?.items || [];
-  const today = new Date((session?.as_of || new Date().toISOString().slice(0, 10)) + "T12:00:00Z");
+  const today = new Date(
+    (session?.as_of || new Date().toISOString().slice(0, 10)) + "T12:00:00Z",
+  );
   const daysLeft = (d?: string) =>
-    d ? Math.round((new Date(d + "T12:00:00Z").getTime() - today.getTime()) / 86_400_000) : null;
+    d
+      ? Math.round(
+          (new Date(d + "T12:00:00Z").getTime() - today.getTime()) / 86_400_000,
+        )
+      : null;
 
   // Latest version per vehicle decides coverage; older versions stay in the register.
   const latest = new Map<string, Report>();
   for (const r of reports) {
     const cur = latest.get(r.vehicle);
-    if (!cur || r.payload.version > cur.payload.version) latest.set(r.vehicle, r);
+    if (!cur || r.payload.version > cur.payload.version)
+      latest.set(r.vehicle, r);
   }
   const live = reports.filter((r) => r.status === "published");
   const liveByVehicle = new Set(live.map((r) => r.vehicle));
@@ -2491,8 +2836,12 @@ function Reports() {
     const n = daysLeft(r.payload.expires_on);
     return n !== null && n <= 30;
   });
-  const unreported = vehicles.filter((v) => v.recommendation?.interval && !liveByVehicle.has(v.id));
-  const coverage = vehicles.length ? Math.round((liveByVehicle.size / vehicles.length) * 100) : 0;
+  const unreported = vehicles.filter(
+    (v) => v.recommendation?.interval && !liveByVehicle.has(v.id),
+  );
+  const coverage = vehicles.length
+    ? Math.round((liveByVehicle.size / vehicles.length) * 100)
+    : 0;
 
   const statusData = REPORT_STATUS.map((s) => ({
     name: s.label,
@@ -2503,7 +2852,11 @@ function Reports() {
   const coverageData = makes.map((make) => {
     const own = vehicles.filter((v) => v.make === make);
     const withReport = own.filter((v) => liveByVehicle.has(v.id)).length;
-    return { make, "With live report": withReport, "No live report": own.length - withReport };
+    return {
+      make,
+      "With live report": withReport,
+      "No live report": own.length - withReport,
+    };
   });
   const qualityData = QUALITY_ORDER.map((quality) => ({
     quality: quality[0].toUpperCase() + quality.slice(1),
@@ -2513,15 +2866,31 @@ function Reports() {
   const needle = text.trim().toLowerCase();
   const rows = [...reports]
     .filter((r) =>
-      view === "all" ? true : view === "inactive" ? r.status === "expired" || r.status === "revoked" : r.status === view,
+      view === "all"
+        ? true
+        : view === "inactive"
+          ? r.status === "expired" || r.status === "revoked"
+          : r.status === view,
     )
-    .filter((r) => !needle || (r.payload.vehicle + " " + r.payload.vin).toLowerCase().includes(needle))
-    .sort((x, y) => y.payload.as_of.localeCompare(x.payload.as_of) || y.payload.version - x.payload.version);
+    .filter(
+      (r) =>
+        !needle ||
+        (r.payload.vehicle + " " + r.payload.vin)
+          .toLowerCase()
+          .includes(needle),
+    )
+    .sort(
+      (x, y) =>
+        y.payload.as_of.localeCompare(x.payload.as_of) ||
+        y.payload.version - x.payload.version,
+    );
   const count = (k: string) =>
     k === "all"
       ? reports.length
       : k === "inactive"
-        ? reports.filter((r) => r.status === "expired" || r.status === "revoked").length
+        ? reports.filter(
+            (r) => r.status === "expired" || r.status === "revoked",
+          ).length
         : reports.filter((r) => r.status === k).length;
   const views = [
     ["all", "All"],
@@ -2532,7 +2901,18 @@ function Reports() {
 
   function exportCsv() {
     downloadCsv("voltvault-battery-reports.csv", [
-      ["Vehicle", "VIN", "Version", "Status", "Health low %", "Health high %", "Evidence", "As of", "Expires", "Newer evidence"],
+      [
+        "Vehicle",
+        "VIN",
+        "Version",
+        "Status",
+        "Health low %",
+        "Health high %",
+        "Evidence",
+        "As of",
+        "Expires",
+        "Newer evidence",
+      ],
       ...rows.map((r) => [
         r.payload.vehicle,
         r.payload.vin,
@@ -2562,7 +2942,10 @@ function Reports() {
       return {
         id: "e" + r.id,
         title: r.payload.vehicle,
-        note: n < 0 ? `Expired ${-n} days ago.` : `Link expires in ${n} day${n === 1 ? "" : "s"}.`,
+        note:
+          n < 0
+            ? `Expired ${-n} days ago.`
+            : `Link expires in ${n} day${n === 1 ? "" : "s"}.`,
         to: "/reports/" + r.id + "/preview",
         action: "Review",
       };
@@ -2575,7 +2958,9 @@ function Reports() {
             note: `Including ${unreported
               .slice(0, 3)
               .map((v) => v.stock)
-              .join(", ")}. Open a vehicle and choose Preview battery report to create one.`,
+              .join(
+                ", ",
+              )}. Open a vehicle and choose Preview battery report to create one.`,
             to: "/vehicles?view=ready",
             action: "View vehicles",
           },
@@ -2589,7 +2974,11 @@ function Reports() {
         label="Buyer handoff"
         title="Battery Reports"
         actions={
-          <button className="button" onClick={exportCsv} disabled={!rows.length}>
+          <button
+            className="button"
+            onClick={exportCsv}
+            disabled={!rows.length}
+          >
             <Download size={16} /> Export CSV
           </button>
         }
@@ -2640,7 +3029,15 @@ function Reports() {
               <h3>Report status</h3>
               <ResponsiveContainer width="100%" height={220}>
                 <PieChart>
-                  <Pie data={statusData} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={2} dataKey="value">
+                  <Pie
+                    data={statusData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={55}
+                    outerRadius={85}
+                    paddingAngle={2}
+                    dataKey="value"
+                  >
                     {statusData.map((d) => (
                       <Cell key={d.name} fill={d.color} />
                     ))}
@@ -2653,14 +3050,38 @@ function Reports() {
             <div className="dash-chart-card">
               <h3>Coverage by make</h3>
               <ResponsiveContainer width="100%" height={220}>
-                <BarChart data={coverageData} layout="vertical" margin={{ left: 10, right: 20 }}>
+                <BarChart
+                  data={coverageData}
+                  layout="vertical"
+                  margin={{ left: 10, right: 20 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12 }} />
-                  <YAxis dataKey="make" type="category" width={80} tick={{ fontSize: 12 }} />
+                  <XAxis
+                    type="number"
+                    allowDecimals={false}
+                    tick={{ fontSize: 12 }}
+                  />
+                  <YAxis
+                    dataKey="make"
+                    type="category"
+                    width={80}
+                    tick={{ fontSize: 12 }}
+                  />
                   <Tooltip />
                   <Legend verticalAlign="bottom" height={30} />
-                  <Bar dataKey="With live report" stackId="c" fill="#0e7a55" barSize={16} />
-                  <Bar dataKey="No live report" stackId="c" fill="#c9d1cd" radius={[0, 3, 3, 0]} barSize={16} />
+                  <Bar
+                    dataKey="With live report"
+                    stackId="c"
+                    fill="#0e7a55"
+                    barSize={16}
+                  />
+                  <Bar
+                    dataKey="No live report"
+                    stackId="c"
+                    fill="#c9d1cd"
+                    radius={[0, 3, 3, 0]}
+                    barSize={16}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -2672,7 +3093,13 @@ function Reports() {
                   <XAxis dataKey="quality" tick={{ fontSize: 12 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                   <Tooltip />
-                  <Bar dataKey="count" name="Reports" fill="#0e7a55" radius={[3, 3, 0, 0]} barSize={28} />
+                  <Bar
+                    dataKey="count"
+                    name="Reports"
+                    fill="#0e7a55"
+                    radius={[3, 3, 0, 0]}
+                    barSize={28}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -2697,7 +3124,9 @@ function Reports() {
                   </li>
                 ))}
               </ul>
-              {attention.length > 6 && <p className="muted">And {attention.length - 6} more.</p>}
+              {attention.length > 6 && (
+                <p className="muted">And {attention.length - 6} more.</p>
+              )}
             </section>
           )}
 
@@ -2705,7 +3134,11 @@ function Reports() {
             <div className="toolbar">
               <div className="segments">
                 {views.map(([k, label]) => (
-                  <button key={k} className={view === k ? "selected" : ""} onClick={() => setView(k)}>
+                  <button
+                    key={k}
+                    className={view === k ? "selected" : ""}
+                    onClick={() => setView(k)}
+                  >
                     {label} <span>{count(k)}</span>
                   </button>
                 ))}
@@ -2743,7 +3176,9 @@ function Reports() {
                         <td>
                           <strong>{r.payload.vehicle}</strong>
                           <br />
-                          <span className="body-small">VIN {r.payload.vin}</span>
+                          <span className="body-small">
+                            VIN {r.payload.vin}
+                          </span>
                           {r.newer_evidence && r.status === "published" && (
                             <>
                               {" "}
@@ -2755,20 +3190,32 @@ function Reports() {
                         <td>
                           <Badge tone={st.tone}>{st.label}</Badge>
                         </td>
-                        <td>{r.payload.interval ? interval(r.payload.interval) : "—"}</td>
+                        <td>
+                          {r.payload.interval
+                            ? interval(r.payload.interval)
+                            : "—"}
+                        </td>
                         <td className="cap">{r.payload.quality}</td>
                         <td>{date(r.payload.as_of)}</td>
                         <td>
-                          {r.payload.expires_on ? date(r.payload.expires_on) : "—"}
-                          {n !== null && n >= 0 && n <= 30 && r.status === "published" && (
-                            <>
-                              <br />
-                              <span className="body-small">in {n} days</span>
-                            </>
-                          )}
+                          {r.payload.expires_on
+                            ? date(r.payload.expires_on)
+                            : "—"}
+                          {n !== null &&
+                            n >= 0 &&
+                            n <= 30 &&
+                            r.status === "published" && (
+                              <>
+                                <br />
+                                <span className="body-small">in {n} days</span>
+                              </>
+                            )}
                         </td>
                         <td>
-                          <Link className="btn-minimal" to={"/reports/" + r.id + "/preview"}>
+                          <Link
+                            className="btn-minimal"
+                            to={"/reports/" + r.id + "/preview"}
+                          >
                             Preview
                           </Link>
                         </td>
@@ -2997,7 +3444,10 @@ function Sources() {
         Know where the evidence comes from, and where its limits are.
       </PageBanner>
       <div className="settings-grid">
-        <section className="card real-data-card" aria-labelledby="real-data-title">
+        <section
+          className="card real-data-card"
+          aria-labelledby="real-data-title"
+        >
           <h2 id="real-data-title">Real data behind the numbers</h2>
           <Badge tone="teal">Published, real-world sources</Badge>
           <p>
@@ -3007,7 +3457,12 @@ function Sources() {
           <ul className="dataset-list">
             {q.data?.datasets?.map((d: any) => (
               <li key={d.title}>
-                <a href={d.url} target="_blank" rel="noreferrer" title={d.source}>
+                <a
+                  href={d.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={d.source}
+                >
                   {d.title} ↗
                 </a>
                 <span>{d.scale}</span>
@@ -3044,7 +3499,9 @@ function Sources() {
           <h3>Live services</h3>
           {q.data?.sources.map((s: any) => (
             <p key={s.title}>
-              <a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a>
+              <a href={s.url} target="_blank" rel="noreferrer">
+                {s.title} ↗
+              </a>
               <small>{s.status}</small>
             </p>
           ))}
@@ -3184,13 +3641,43 @@ function Sparkline() {
 function HeroBattery() {
   const bars = [92, 88, 85, 79, 74];
   return (
-    <svg className="hero-batt" viewBox="0 0 200 120" fill="none" aria-hidden="true">
-      <rect x="10" y="20" width="160" height="90" rx="14" stroke="#2be3a1" strokeWidth="2.5" opacity="0.4" />
-      <rect x="170" y="45" width="12" height="30" rx="4" fill="#2be3a1" opacity="0.3" />
+    <svg
+      className="hero-batt"
+      viewBox="0 0 200 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="10"
+        y="20"
+        width="160"
+        height="90"
+        rx="14"
+        stroke="#2be3a1"
+        strokeWidth="2.5"
+        opacity="0.4"
+      />
+      <rect
+        x="170"
+        y="45"
+        width="12"
+        height="30"
+        rx="4"
+        fill="#2be3a1"
+        opacity="0.3"
+      />
       {bars.map((h, i) => (
-        <rect key={i} x={24 + i * 28} y={94 - h * 0.7} width={18} height={h * 0.7} rx={4}
+        <rect
+          key={i}
+          x={24 + i * 28}
+          y={94 - h * 0.7}
+          width={18}
+          height={h * 0.7}
+          rx={4}
           fill={`rgba(43,227,161,${0.3 + i * 0.15})`}
-          className="hero-bar" style={{ animationDelay: `${i * 0.12}s` }} />
+          className="hero-bar"
+          style={{ animationDelay: `${i * 0.12}s` }}
+        />
       ))}
       <path d="M24 90 L150 90" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
     </svg>
@@ -3203,9 +3690,17 @@ const PREVIEWS = [
     img: "/img/app-dashboard.jpg",
     alt: "VoltVault dashboard with test-next recommendations, circularity, second-life supply and fleet health",
     points: [
-      { title: "Test these next", text: "Ranked by decision value", at: [19.8, 33.2] },
+      {
+        title: "Test these next",
+        text: "Ranked by decision value",
+        at: [19.8, 33.2],
+      },
       { title: "Circularity", text: "CO\u2082e kept in use", at: [46.4, 33.2] },
-      { title: "Second-life supply", text: "MWh below 70%, by year", at: [73, 33.2] },
+      {
+        title: "Second-life supply",
+        text: "MWh below 70%, by year",
+        at: [73, 33.2],
+      },
     ],
   },
   {
@@ -3214,9 +3709,21 @@ const PREVIEWS = [
     img: "/img/app-appraisal.jpg",
     alt: "VoltVault vehicle page with health range, projected life, Bayesian forecast and the appraisal offer",
     points: [
-      { title: "Health range", text: "With an evidence grade", at: [19.7, 27.5] },
-      { title: "Remaining life", text: "Years to 80% and 70%", at: [19.7, 67.7] },
-      { title: "Offer", text: "Battery-adjusted, reason shown", at: [73.3, 30.8] },
+      {
+        title: "Health range",
+        text: "With an evidence grade",
+        at: [19.7, 27.5],
+      },
+      {
+        title: "Remaining life",
+        text: "Years to 80% and 70%",
+        at: [19.7, 67.7],
+      },
+      {
+        title: "Offer",
+        text: "Battery-adjusted, reason shown",
+        at: [73.3, 30.8],
+      },
     ],
   },
 ];
@@ -3225,7 +3732,11 @@ function ProductPreview() {
   const view = PREVIEWS.find((p) => p.id === active)!;
   return (
     <div className="lp-preview">
-      <div className="lp-preview-tabs" role="tablist" aria-label="Product preview">
+      <div
+        className="lp-preview-tabs"
+        role="tablist"
+        aria-label="Product preview"
+      >
         {PREVIEWS.map((p) => (
           <button
             key={p.id}
@@ -3240,7 +3751,12 @@ function ProductPreview() {
           </button>
         ))}
       </div>
-      <div className="lp-preview-body" role="tabpanel" id="lp-preview-panel" aria-labelledby={`lp-tab-${active}`}>
+      <div
+        className="lp-preview-body"
+        role="tabpanel"
+        id="lp-preview-panel"
+        aria-labelledby={`lp-tab-${active}`}
+      >
         <figure className="lp-browser">
           <div className="lp-browser-bar" aria-hidden="true">
             <i />
@@ -3251,7 +3767,12 @@ function ProductPreview() {
           <div className="lp-browser-shot">
             <img src={view.img} alt={view.alt} />
             {view.points.map((pt, i) => (
-              <span key={pt.title} className="lp-pin" style={{ left: pt.at[0] + "%", top: pt.at[1] + "%" }} aria-hidden="true">
+              <span
+                key={pt.title}
+                className="lp-pin"
+                style={{ left: pt.at[0] + "%", top: pt.at[1] + "%" }}
+                aria-hidden="true"
+              >
                 {i + 1}
               </span>
             ))}
@@ -3283,47 +3804,131 @@ function SDGWheel({ size = 80 }: { size?: number }) {
     { n: 13, c: "#48773E", l: "Climate Action" },
   ];
   const r = size / 2 - 4;
-  const cx = size / 2, cy = size / 2;
+  const cx = size / 2,
+    cy = size / 2;
   const slice = (2 * Math.PI) / goals.length;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="sdg-wheel" aria-label="UN SDG alignment">
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      className="sdg-wheel"
+      aria-label="UN SDG alignment"
+    >
       {goals.map((g, i) => {
         const a1 = i * slice - Math.PI / 2;
         const a2 = (i + 1) * slice - Math.PI / 2;
-        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const x1 = cx + r * Math.cos(a1),
+          y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2),
+          y2 = cy + r * Math.sin(a2);
         return (
-          <path key={g.n}
+          <path
+            key={g.n}
             d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`}
-            fill={g.c} opacity="0.85" />
+            fill={g.c}
+            opacity="0.85"
+          />
         );
       })}
       <circle cx={cx} cy={cy} r={r * 0.45} fill="var(--forest)" />
-      <text x={cx} y={cy + 1} textAnchor="middle" dominantBaseline="middle"
-        fill="#fff" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">SDG</text>
+      <text
+        x={cx}
+        y={cy + 1}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fill="#fff"
+        fontSize="10"
+        fontWeight="700"
+        fontFamily="var(--font-mono)"
+      >
+        SDG
+      </text>
     </svg>
   );
 }
 /** "Charged orbit": a tilted cell with energy orbiting it. `tile` puts it on ink for light
  * backgrounds; `animated` makes the charge breathe and the spark orbit (off for reduced motion). */
-function VoltVaultLogo({ size = 32, tile = false, animated = false }: { size?: number; tile?: boolean; animated?: boolean }) {
+function VoltVaultLogo({
+  size = 32,
+  tile = false,
+  animated = false,
+}: {
+  size?: number;
+  tile?: boolean;
+  animated?: boolean;
+}) {
   const g = "vv" + React.useId().replace(/:/g, "");
   const motion =
-    animated && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    animated &&
+    !(
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    );
   const orbit = "M44 24A20 7.2 0 1 1 4 24A20 7.2 0 1 1 44 24";
   const mark = (
     <>
-      <ellipse cx="24" cy="24" rx="20" ry="7.2" transform="rotate(-22 24 24)" stroke="#36E3CF" strokeWidth="2.2" opacity=".45" />
+      <ellipse
+        cx="24"
+        cy="24"
+        rx="20"
+        ry="7.2"
+        transform="rotate(-22 24 24)"
+        stroke="#36E3CF"
+        strokeWidth="2.2"
+        opacity=".45"
+      />
       <g transform="rotate(18 24 24)">
-        <rect x="21.2" y="6.6" width="5.6" height="3.6" rx="1.3" fill={`url(#${g})`} />
-        <rect x="17.6" y="9.6" width="12.8" height="29" rx="4.6" fill={`url(#${g})`} />
-        <rect x="20.8" y="22" width="6.4" height="13" rx="2" fill="#0c1512" opacity=".28">
-          {motion && <animate attributeName="y" values="33;14;33" dur="3s" repeatCount="indefinite" />}
-          {motion && <animate attributeName="height" values="2;21;2" dur="3s" repeatCount="indefinite" />}
+        <rect
+          x="21.2"
+          y="6.6"
+          width="5.6"
+          height="3.6"
+          rx="1.3"
+          fill={`url(#${g})`}
+        />
+        <rect
+          x="17.6"
+          y="9.6"
+          width="12.8"
+          height="29"
+          rx="4.6"
+          fill={`url(#${g})`}
+        />
+        <rect
+          x="20.8"
+          y="22"
+          width="6.4"
+          height="13"
+          rx="2"
+          fill="#0c1512"
+          opacity=".28"
+        >
+          {motion && (
+            <animate
+              attributeName="y"
+              values="33;14;33"
+              dur="3s"
+              repeatCount="indefinite"
+            />
+          )}
+          {motion && (
+            <animate
+              attributeName="height"
+              values="2;21;2"
+              dur="3s"
+              repeatCount="indefinite"
+            />
+          )}
         </rect>
       </g>
       <g transform="rotate(-22 24 24)">
-        <path d="M4 24A20 7.2 0 0 0 44 24" stroke="#36E3CF" strokeWidth="2.2" strokeLinecap="round" />
+        <path
+          d="M4 24A20 7.2 0 0 0 44 24"
+          stroke="#36E3CF"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
         {motion ? (
           <circle r="2.7" fill="#E2FF4F">
             <animateMotion dur="2.6s" repeatCount="indefinite" path={orbit} />
@@ -3335,9 +3940,23 @@ function VoltVaultLogo({ size = 32, tile = false, animated = false }: { size?: n
     </>
   );
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" role="img" aria-label="VoltVault logo">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      fill="none"
+      role="img"
+      aria-label="VoltVault logo"
+    >
       <defs>
-        <linearGradient id={g} x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={g}
+          x1="6"
+          y1="6"
+          x2="42"
+          y2="42"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop stopColor="#E2FF4F" />
           <stop offset=".55" stopColor="#8CF27E" />
           <stop offset="1" stopColor="#36E3CF" />
@@ -3372,32 +3991,110 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
     }
   }
   const STEPS = [
-    { num: "01", icon: Camera, title: "Capture", desc: "Record battery health at every visit" },
-    { num: "02", icon: TrendingUp, title: "Timeline", desc: "Build a sourced, auditable history" },
-    { num: "03", icon: Gauge, title: "Appraise", desc: "Turn evidence into a fair offer" },
-    { num: "04", icon: QrCode, title: "Report", desc: "Hand the buyer verifiable proof" },
+    {
+      num: "01",
+      icon: Camera,
+      title: "Capture",
+      desc: "Record battery health at every visit",
+    },
+    {
+      num: "02",
+      icon: TrendingUp,
+      title: "Timeline",
+      desc: "Build a sourced, auditable history",
+    },
+    {
+      num: "03",
+      icon: Gauge,
+      title: "Appraise",
+      desc: "Turn evidence into a fair offer",
+    },
+    {
+      num: "04",
+      icon: QrCode,
+      title: "Report",
+      desc: "Hand the buyer verifiable proof",
+    },
   ];
   const THEME = [
-    { icon: GreenServer, title: "EV Readiness Advisor for Dealers", desc: "Score a dealership's readiness for EV sales and service and recommend an investment roadmap", ours: false },
-    { icon: CarbonFlag, title: "Carbon Footprint Tracker for Dealer Operations", desc: "Track and visualize emissions from dealership operations, with reduction recommendations", ours: false },
-    { icon: PartsIcon, title: "Circular Parts Marketplace", desc: "Match recyclable or reconditioned parts across a dealer network", ours: false },
-    { icon: PaperNote, title: "Paperless Deal Jacket Impact Tracker", desc: "Quantify paper and ink savings from e-contracting adoption", ours: false },
-    { icon: BatteryFlash, title: "EV Trade-In Battery Health Estimator", desc: "Estimate a trade-in EV's battery health and remaining life from diagnostic and service history data, for fairer trade-in valuation and resale pricing", ours: true },
-    { icon: RouteIcon, title: "Green Delivery Route Optimizer", desc: "Optimize routing for loaner, shuttle and delivery vehicles, favoring EVs", ours: false },
+    {
+      icon: GreenServer,
+      title: "EV Readiness Advisor for Dealers",
+      desc: "Score a dealership's readiness for EV sales and service and recommend an investment roadmap",
+      ours: false,
+    },
+    {
+      icon: CarbonFlag,
+      title: "Carbon Footprint Tracker for Dealer Operations",
+      desc: "Track and visualize emissions from dealership operations, with reduction recommendations",
+      ours: false,
+    },
+    {
+      icon: PartsIcon,
+      title: "Circular Parts Marketplace",
+      desc: "Match recyclable or reconditioned parts across a dealer network",
+      ours: false,
+    },
+    {
+      icon: PaperNote,
+      title: "Paperless Deal Jacket Impact Tracker",
+      desc: "Quantify paper and ink savings from e-contracting adoption",
+      ours: false,
+    },
+    {
+      icon: BatteryFlash,
+      title: "EV Trade-In Battery Health Estimator",
+      desc: "Estimate a trade-in EV's battery health and remaining life from diagnostic and service history data, for fairer trade-in valuation and resale pricing",
+      ours: true,
+    },
+    {
+      icon: RouteIcon,
+      title: "Green Delivery Route Optimizer",
+      desc: "Optimize routing for loaner, shuttle and delivery vehicles, favoring EVs",
+      ours: false,
+    },
   ];
   const SDGS = [
-    { n: 7, title: "Affordable & Clean Energy", color: "#FCC30B", desc: "Supporting EV adoption through transparent battery health data" },
-    { n: 9, title: "Industry, Innovation & Infrastructure", color: "#F36D25", desc: "Deterministic assessment engine for automotive retail" },
-    { n: 11, title: "Sustainable Cities & Communities", color: "#F99D26", desc: "Extending EV battery life reduces urban waste" },
-    { n: 12, title: "Responsible Consumption & Production", color: "#CF8D2A", desc: "Evidence-based decisions reduce premature battery disposal" },
-    { n: 13, title: "Climate Action", color: "#48773E", desc: "Keeping used EVs on the road lowers carbon footprint" },
+    {
+      n: 7,
+      title: "Affordable & Clean Energy",
+      color: "#FCC30B",
+      desc: "Supporting EV adoption through transparent battery health data",
+    },
+    {
+      n: 9,
+      title: "Industry, Innovation & Infrastructure",
+      color: "#F36D25",
+      desc: "Deterministic assessment engine for automotive retail",
+    },
+    {
+      n: 11,
+      title: "Sustainable Cities & Communities",
+      color: "#F99D26",
+      desc: "Extending EV battery life reduces urban waste",
+    },
+    {
+      n: 12,
+      title: "Responsible Consumption & Production",
+      color: "#CF8D2A",
+      desc: "Evidence-based decisions reduce premature battery disposal",
+    },
+    {
+      n: 13,
+      title: "Climate Action",
+      color: "#48773E",
+      desc: "Keeping used EVs on the road lowers carbon footprint",
+    },
   ];
   return (
     <div className="lp">
       <header className="lp-nav">
         <div className="lp-nav-inner">
           <Link className="lp-brand" to="/">
-            <VoltVaultLogo size={34} animated /> <span className="vv-word"><b>Volt</b>Vault</span>
+            <VoltVaultLogo size={34} animated />{" "}
+            <span className="vv-word">
+              <b>Volt</b>Vault
+            </span>
           </Link>
           <nav className="lp-nav-links">
             <a href="#problem">Problem</a>
@@ -3428,16 +4125,34 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
               <i aria-hidden="true" /> Built for the Tekion Tek-Qubit hackathon
             </span>
             <h1 className="lp-h1">
-              From service visit<br />
+              From service visit
+              <br />
               <span className="lp-h1-proof">to trade-in offer.</span>
             </h1>
             <p className="lp-hero-sub">
-              Capture a reading, review the appraisal, and open the buyer’s report for the same vehicle.
+              Capture a reading, review the appraisal, and open the buyer’s
+              report for the same vehicle.
             </p>
-            <div className="lp-desk-entry" role="group" aria-label="Demo workspaces">
+            <div
+              className="lp-desk-entry"
+              role="group"
+              aria-label="Demo workspaces"
+            >
               <span>Open a demo workspace</span>
-              <div>{ROLES.map((r) => <button key={r.role} disabled={!!openingRole} onClick={() => openDesk(r.role)}>{React.createElement(r.icon, {size: 16})}{openingRole === r.role ? "Opening…" : r.title}<ChevronRight size={14}/></button>)}</div>
-              <ErrorBox error={entryError}/>
+              <div>
+                {ROLES.map((r) => (
+                  <button
+                    key={r.role}
+                    disabled={!!openingRole}
+                    onClick={() => openDesk(r.role)}
+                  >
+                    {React.createElement(r.icon, { size: 16 })}
+                    {openingRole === r.role ? "Opening…" : r.title}
+                    <ChevronRight size={14} />
+                  </button>
+                ))}
+              </div>
+              <ErrorBox error={entryError} />
             </div>
           </div>
           <HeroPack />
@@ -3452,7 +4167,10 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
             <h2>Same EV, same age, different battery.</h2>
             <p>Trade-in desks price every pack as average.</p>
           </div>
-          <figure className="lp-batt-compare" aria-label="The same EV after 5 years: 92.5% battery health with mostly AC charging, 85% with heavy DC fast charging">
+          <figure
+            className="lp-batt-compare"
+            aria-label="The same EV after 5 years: 92.5% battery health with mostly AC charging, 85% with heavy DC fast charging"
+          >
             {[
               { label: "Mostly AC charging", value: 92.5 },
               { label: "Heavy DC fast charging", value: 85 },
@@ -3465,17 +4183,23 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
                 <b>{c.value}%</b>
               </div>
             ))}
-            <figcaption>
-              After 5 years, at Geotab's measured rates
-            </figcaption>
+            <figcaption>After 5 years, at Geotab's measured rates</figcaption>
           </figure>
           <div className="lp-problem-stats">
-            <a href="https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Banknote size={20} aria-hidden="true" />
               <strong>$7,000+</strong>
               <span>65 kWh pack at $108/kWh · BNEF</span>
             </a>
-            <a href="https://core.ac.uk/works/11117360" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://core.ac.uk/works/11117360"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Factory size={20} aria-hidden="true" />
               <strong>61–106 kg</strong>
               <span>CO₂e to make each kWh · IVL</span>
@@ -3484,16 +4208,25 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
         </div>
         <ul className="lp-brief-chips" aria-label="Theme 4 brief, answered">
           <li className="lead">Theme 4 brief</li>
-          <li><Gauge size={16} aria-hidden="true" /> Battery health</li>
-          <li><TrendingUp size={16} aria-hidden="true" /> Remaining life</li>
-          <li><BatteryCharging size={16} aria-hidden="true" /> Fair trade-in price</li>
+          <li>
+            <Gauge size={16} aria-hidden="true" /> Battery health
+          </li>
+          <li>
+            <TrendingUp size={16} aria-hidden="true" /> Remaining life
+          </li>
+          <li>
+            <BatteryCharging size={16} aria-hidden="true" /> Fair trade-in price
+          </li>
         </ul>
       </section>
 
       {/* ---- Visual banner ---- */}
       <section className="lp-photo-band" aria-labelledby="lp-photo-title">
         <div className="lp-photo-card">
-          <img src="/img/ev-phone.jpg" alt="Phone showing an EV charging app next to a charging car" />
+          <img
+            src="/img/ev-phone.jpg"
+            alt="Phone showing an EV charging app next to a charging car"
+          />
           <div className="lp-photo-text">
             <h2 id="lp-photo-title">Charge level is not battery health.</h2>
             <p>VoltVault checks the real capacity, then prices it.</p>
@@ -3511,9 +4244,15 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
         <div className="lp-pipeline">
           {STEPS.map((s, i) => (
             <React.Fragment key={s.num}>
-              {i > 0 && <div className="lp-pipe-arrow"><ChevronRight size={22} /></div>}
+              {i > 0 && (
+                <div className="lp-pipe-arrow">
+                  <ChevronRight size={22} />
+                </div>
+              )}
               <div className="lp-pipe-step">
-                <div className="lp-pipe-icon">{React.createElement(s.icon, { size: 24 })}</div>
+                <div className="lp-pipe-icon">
+                  {React.createElement(s.icon, { size: 24 })}
+                </div>
                 <strong>{s.title}</strong>
                 <span>{s.desc}</span>
               </div>
@@ -3527,17 +4266,38 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       <section id="theme" className="lp-section lp-section-dark">
         <div className="lp-theme-row">
           <div className="lp-theme-left">
-            <span className="kicker" style={{ color: "rgba(255,255,255,0.6)" }}>Theme 4: sustainability</span>
-            <h2 className="lp-h2" style={{ color: "#fff" }}>Green tech for automotive retail</h2>
-            <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 16, lineHeight: 1.6, marginTop: 8 }}>
-              Six problem statements. VoltVault is the live prototype for <strong style={{ color: "#fff" }}>EV Trade-In Battery Health Estimator</strong>.
+            <span className="kicker" style={{ color: "rgba(255,255,255,0.6)" }}>
+              Theme 4: sustainability
+            </span>
+            <h2 className="lp-h2" style={{ color: "#fff" }}>
+              Green tech for automotive retail
+            </h2>
+            <p
+              style={{
+                color: "rgba(255,255,255,0.65)",
+                fontSize: 16,
+                lineHeight: 1.6,
+                marginTop: 8,
+              }}
+            >
+              Six problem statements. VoltVault is the live prototype for{" "}
+              <strong style={{ color: "#fff" }}>
+                EV Trade-In Battery Health Estimator
+              </strong>
+              .
             </p>
-            <img src="/img/ev-wireframe.png" alt="Digital wireframe of an electric vehicle" className="lp-theme-img" />
+            <img
+              src="/img/ev-wireframe.png"
+              alt="Digital wireframe of an electric vehicle"
+              className="lp-theme-img"
+            />
           </div>
           <div className="lp-theme-cards">
             {THEME.map((t) => (
               <div className="lp-theme-chip" key={t.title}>
-                <span className="lp-theme-chip-icon">{React.createElement(t.icon as typeof Camera, { size: 18 })}</span>
+                <span className="lp-theme-chip-icon">
+                  {React.createElement(t.icon as typeof Camera, { size: 18 })}
+                </span>
                 <div className="lp-theme-chip-text">
                   <span>{t.title}</span>
                 </div>
@@ -3551,13 +4311,26 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       <section id="sdgs" className="lp-section lp-section-cream">
         <div className="lp-section-head">
           <h2 className="lp-h2">Aligned with 5 SDGs</h2>
-          <p style={{ maxWidth: 560, margin: "0 auto", color: "var(--muted)", fontSize: 16, lineHeight: 1.6 }}>
+          <p
+            style={{
+              maxWidth: 560,
+              margin: "0 auto",
+              color: "var(--muted)",
+              fontSize: 16,
+              lineHeight: 1.6,
+            }}
+          >
             Longer battery life. Decisions on evidence.
           </p>
         </div>
         <div className="lp-sdg-row">
           {[7, 9, 11, 12, 13].map((n) => (
-            <img key={n} src={`/img/sdg-${n}.png`} alt={`UN SDG ${n}`} className="lp-sdg-img" />
+            <img
+              key={n}
+              src={`/img/sdg-${n}.png`}
+              alt={`UN SDG ${n}`}
+              className="lp-sdg-img"
+            />
           ))}
         </div>
       </section>
@@ -3565,7 +4338,11 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       {/* ---- Impact numbers with visual ---- */}
       <section className="lp-section">
         <div className="lp-impact-hero">
-          <img src="/img/ev-solar-station.png" alt="EVs at solar charging station" className="lp-impact-img" />
+          <img
+            src="/img/ev-solar-station.png"
+            alt="EVs at solar charging station"
+            className="lp-impact-img"
+          />
           <div className="lp-impact-content">
             <h2 className="lp-h2">Built to be audited</h2>
             <div className="lp-proof">
@@ -3580,18 +4357,28 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
                 </div>
                 <div>
                   <strong>Hits its range on real cars</strong>
-                  <p>2,742 used EVs, checked against an independent battery test (target 80%).</p>
+                  <p>
+                    2,742 used EVs, checked against an independent battery test
+                    (target 80%).
+                  </p>
                 </div>
               </div>
               <div className="lp-proof-card">
-                <div className="lp-scale" role="img" aria-label="Average miss of 2 points on a 0 to 100 health scale">
+                <div
+                  className="lp-scale"
+                  role="img"
+                  aria-label="Average miss of 2 points on a 0 to 100 health scale"
+                >
                   <i />
                   <b />
                   <span>±2.0</span>
                 </div>
                 <div>
                   <strong>Misses by 2 points</strong>
-                  <p>Average error on cars it was never fitted on. Open data, CC BY 4.0.</p>
+                  <p>
+                    Average error on cars it was never fitted on. Open data, CC
+                    BY 4.0.
+                  </p>
                 </div>
               </div>
               <div className="lp-proof-card wide">
@@ -3599,7 +4386,13 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
                   <Check size={16} aria-hidden="true" /> 93 tests passing
                 </span>
                 <ul className="lp-chips" aria-label="What the tests cover">
-                  {["Evidence", "Pricing", "Forecast", "Privacy", "Tekion import"].map((c) => (
+                  {[
+                    "Evidence",
+                    "Pricing",
+                    "Forecast",
+                    "Privacy",
+                    "Tekion import",
+                  ].map((c) => (
                     <li key={c}>{c}</li>
                   ))}
                 </ul>
@@ -3607,7 +4400,12 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
               <div className="lp-proof-card wide">
                 <span className="lp-pass alt">Public data</span>
                 <ul className="lp-chips" aria-label="Public data sources">
-                  {["NHTSA vPIC", "NHTSA recalls", "EPA", "Used-EV battery tests"].map((c) => (
+                  {[
+                    "NHTSA vPIC",
+                    "NHTSA recalls",
+                    "EPA",
+                    "Used-EV battery tests",
+                  ].map((c) => (
                     <li key={c}>{c}</li>
                   ))}
                 </ul>
@@ -3621,17 +4419,36 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       <section id="roles" className="lp-section lp-section-cream">
         <div className="lp-section-head">
           <h2 className="lp-h2">Three roles, one workflow</h2>
-          <p style={{ maxWidth: 480, margin: "0 auto", color: "var(--muted)", fontSize: 16, lineHeight: 1.6 }}>
+          <p
+            style={{
+              maxWidth: 480,
+              margin: "0 auto",
+              color: "var(--muted)",
+              fontSize: 16,
+              lineHeight: 1.6,
+            }}
+          >
             Each role sees what its job needs, and nothing more.
           </p>
         </div>
         <div className="lp-roles">
           {ROLES.map((r) => (
-            <button className="lp-role" key={r.role} disabled={!!openingRole} onClick={() => openDesk(r.role)}>
-              <div className="lp-role-icon">{React.createElement(r.icon, { size: 22 })}</div>
+            <button
+              className="lp-role"
+              key={r.role}
+              disabled={!!openingRole}
+              onClick={() => openDesk(r.role)}
+            >
+              <div className="lp-role-icon">
+                {React.createElement(r.icon, { size: 22 })}
+              </div>
               <h3>{r.title}</h3>
               <ul className="lp-role-can">
-                {r.can.map((c) => <li key={c}><Check size={13} /> {c}</li>)}
+                {r.can.map((c) => (
+                  <li key={c}>
+                    <Check size={13} /> {c}
+                  </li>
+                ))}
               </ul>
             </button>
           ))}
@@ -3642,7 +4459,15 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       <section id="insights" className="lp-section">
         <div className="lp-section-head">
           <h2 className="lp-h2">Further reading</h2>
-          <p style={{ maxWidth: 520, margin: "0 auto", color: "var(--muted)", fontSize: 16, lineHeight: 1.6 }}>
+          <p
+            style={{
+              maxWidth: 520,
+              margin: "0 auto",
+              color: "var(--muted)",
+              fontSize: 16,
+              lineHeight: 1.6,
+            }}
+          >
             The published sources behind VoltVault's models.
           </p>
         </div>
@@ -3670,13 +4495,21 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
               url: "https://www.nrel.gov/transportation/battery-second-use-analysis.html",
             },
           ].map((article) => (
-            <a key={article.title} href={article.url} target="_blank" rel="noopener noreferrer" className="lp-news-card">
+            <a
+              key={article.title}
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lp-news-card"
+            >
               <img src={article.img} alt="" className="lp-news-img" />
               <div className="lp-news-body">
                 <span className="lp-news-tag">{article.tag}</span>
                 <h3>{article.title}</h3>
                 <p>{article.desc}</p>
-                <span className="lp-news-link">Read the source <ArrowRight size={14} /></span>
+                <span className="lp-news-link">
+                  Read the source <ArrowRight size={14} />
+                </span>
               </div>
             </a>
           ))}
@@ -3695,9 +4528,17 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
       <footer className="lp-footer">
         <div className="lp-footer-inner">
           <div className="lp-footer-brand">
-            <VoltVaultLogo size={24} /> <span className="vv-word"><b>Volt</b>Vault</span>
+            <VoltVaultLogo size={24} />{" "}
+            <span className="vv-word">
+              <b>Volt</b>Vault
+            </span>
           </div>
-          <p>Independent Tek-Qubit hackathon concept, not affiliated with or endorsed by Tekion. Forecasts are built on and checked against real EV battery data (Geotab fleet study; 2,742 used-EV tests on Zenodo). The Northline Motors demo inventory is synthetic.</p>
+          <p>
+            Independent Tek-Qubit hackathon concept, not affiliated with or
+            endorsed by Tekion. Forecasts are built on and checked against real
+            EV battery data (Geotab fleet study; 2,742 used-EV tests on Zenodo).
+            The Northline Motors demo inventory is synthetic.
+          </p>
         </div>
       </footer>
     </div>
@@ -3733,10 +4574,16 @@ function Login({
       <div className="login-left">
         <div className="login-left-content">
           <VoltVaultLogo size={56} animated />
-          <h1 className="login-headline vv-word"><b>Volt</b>Vault</h1>
+          <h1 className="login-headline vv-word">
+            <b>Volt</b>Vault
+          </h1>
           <p className="login-lead">EV battery evidence workspace</p>
           <HeroBattery />
-          <Link className="btn outline" to="/" style={{ alignSelf: "flex-start", marginTop: 16 }}>
+          <Link
+            className="btn outline"
+            to="/"
+            style={{ alignSelf: "flex-start", marginTop: 16 }}
+          >
             <ArrowLeft size={15} /> Home
           </Link>
         </div>
@@ -3751,7 +4598,12 @@ function Login({
           )}
           <div className="login-roles">
             {ROLES.map((r) => (
-              <button key={r.role} className="login-role-btn" disabled={!!busy} onClick={() => pick(r.role)}>
+              <button
+                key={r.role}
+                className="login-role-btn"
+                disabled={!!busy}
+                onClick={() => pick(r.role)}
+              >
                 <div className="login-role-icon">
                   {React.createElement(r.icon, { size: 20 })}
                 </div>
