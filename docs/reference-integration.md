@@ -36,3 +36,7 @@ Remaining evaluation work includes the larger Council casebook, synthetic apprai
 Set `DATABASE_URL` on the host to the managed PostgreSQL connection string, including the provider's TLS parameters. The API accepts `postgres://`, `postgresql://` and `postgresql+psycopg://` with the bundled psycopg driver. Set `PUBLIC_BASE_URL` to the exact public HTTPS origin used by buyers and `SESSION_SECRET` to a private random value of at least 32 characters. Hosted staff cookies use Secure automatically.
 
 The hosted entry point was exercised locally with a disposable PostgreSQL 18.6 database, a `postgres://` connection and an HTTPS test origin. A manager published a synthetic report. An anonymous client retrieved the snapshot, QR image and PDF. Both the web QR and the printed PDF QR decoded to the exact public URL for that version. The SQLite and vision suites passed 348 tests. All 11 Chromium journeys passed. Ruff, typecheck and the production build passed; frontend formatting continues to flag the 12 inherited reference files.
+
+### December 10 worklist update
+
+The frontend equality recorded above applies to the December 9 integration checkpoint. The current local build opens a role-specific operational worklist for managers and technicians. Managers can see when a saved appraisal has newer evidence. Sales enters the report register. The worklist browser test covers filtering, a search with no matches, recovery, and opening the matching service visit.

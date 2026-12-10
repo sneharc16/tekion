@@ -135,6 +135,10 @@ def test_shadow_role_boundaries_decision_snapshot_and_public_exclusion(monkeypat
     )
     assert decision.status_code == 200, decision.text
     assert decision.json()["shadow"]["method"] == "kalman-v2-shadow"
+    saved_row = next(
+        row for row in c.get("/api/vehicles?limit=100").json()["items"] if row["id"] == key
+    )
+    assert saved_row["last_appraisal"] == {"at": decision.json()["at"], "newer_evidence": False}
     snapshot = c.post("/api/vehicles/shadow-test-vehicle/reports", json={}).json()["payload"]
     assert "shadow" not in json.dumps(snapshot) and "kalman" not in json.dumps(snapshot)
     c.post("/api/session", json={"role": "technician"})

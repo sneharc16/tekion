@@ -171,3 +171,7 @@ Council Build 2 complete: VoI/counterfactuals/reading trials and two additive sy
 JPEGs now share the dealer metadata transaction and database backup. Existing disk uploads can be copied with the idempotent backfill. See [integration audit](../reference-integration.md) for verification and deployment prerequisites. The earlier native OCR smoke attempt reported provider unavailable inside the sandbox. The installed in-process OCR provider read the synthetic 92% health sample in the fresh-process test.
 
 Hosted-mode follow-up verified managed PostgreSQL URL handling, secure cookies and matching public and printed QR links. See [release settings and checks](../reference-integration.md).
+
+### December 10 · operational dashboard
+
+Decisions taken without asking: reuse the reference interface and its existing visit links for role-specific tasks. Use the saved appraisal revision for the newer-evidence indicator. Keep local model configuration inactive under the no-LLM rule. Latest full checks: 348 Python tests and 12 Chromium journeys passed. Ruff, TypeScript and production build passed. Frontend formatting continues to flag 12 reference files.

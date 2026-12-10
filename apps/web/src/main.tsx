@@ -57,6 +57,7 @@ import { HeroPack } from "./HeroBattery";
 import { VinCheck } from "./vin";
 import { Assistant, VoiceButton } from "./Assistant";
 import { CircularityCard, CircularityPage, type PackPlan } from "./Circularity";
+import { DeskQueue } from "./DeskQueue";
 import { AiCopilot } from "./AiCopilot";
 import { LandingAI } from "./LandingAI";
 import { PageBanner } from "./PageBanner";
@@ -274,6 +275,19 @@ async function api<T = any>(path: string, body?: unknown): Promise<T> {
     throw Error(message ? `${message} (${r.status})` : `Request failed (${r.status})`);
   }
   return r.json();
+}
+async function fetchInventory() {
+  const items: Vehicle[] = [];
+  let total: number;
+  do {
+    const page = await api<{ items: Vehicle[]; total: number }>(
+      "/vehicles?limit=100&offset=" + items.length,
+    );
+    total = page.total;
+    items.push(...page.items);
+    if (!page.items.length) break;
+  } while (items.length < total);
+  return { items, total };
 }
 const money = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -675,7 +689,7 @@ function Dashboard() {
   const role = session?.role || "manager";
   const q = useQuery({
     queryKey: ["vehicles"],
-    queryFn: () => api<{ items: Vehicle[]; total: number }>("/vehicles"),
+    queryFn: fetchInventory,
   });
   const rq = useQuery({
     queryKey: ["reports"],
@@ -683,7 +697,8 @@ function Dashboard() {
     enabled: role !== "technician",
   });
   if (q.isPending) return <Loading />;
-  const items = q.data?.items || [];
+  if (q.isError) return <section className="card"><h2>Inventory could not load</h2><ErrorBox error={String(q.error)} /><button onClick={() => q.refetch()}>Retry inventory</button></section>;
+  const items = q.data.items;
   const reports = rq.data || [];
   const needing = items.filter((v) => v.assessment.quality === "limited").length;
   const healthy = items.filter((v) => v.assessment.interval && v.assessment.interval[1] >= 85).length;
@@ -738,6 +753,7 @@ function Dashboard() {
     return (
       <div className="dash">
         <DashWelcome role={role} name={session?.dealer_name || "Northline Motors"} />
+        <DeskQueue vehicles={items} service={false} />
         <AiCopilot api={api} role={role} />
 
         <div className="dash-kpi-row">
@@ -785,47 +801,6 @@ function Dashboard() {
             </ResponsiveContainer>
           </div>
         </div>
-
-
-        {needing > 0 && (
-          <section className="dash-alert-card">
-            <div className="dash-alert-icon"><Clock size={18} /></div>
-            <div>
-              <strong>{needing} vehicle{needing > 1 ? "s" : ""} need{needing === 1 ? "s" : ""} attention</strong>
-              <small>Limited evidence — capture more readings or review existing evidence</small>
-            </div>
-            <Link to="/vehicles?view=needs" className="btn-minimal">Review →</Link>
-          </section>
-        )}
-
-        <section className="dash-table-section">
-          <div className="section-title">
-            <h2>Recent vehicles</h2>
-            <Badge>{items.length} in inventory</Badge>
-          </div>
-          <div className="table-wrap">
-            <table className="tbl">
-              <thead>
-                <tr><th>Vehicle</th><th>Pack</th><th className="num">Health</th><th className="num">Last reading</th><th>Appraisal</th><th>Action</th></tr>
-              </thead>
-              <tbody>
-                {items.slice(0, 10).map((v) => (
-                  <tr key={v.id}>
-                    <td><strong>{v.year} {v.make} {v.model}</strong><br /><span className="body-small">{v.stock} · {v.miles.toLocaleString()} mi</span></td>
-                    <td><span className="prod-chip">{v.pack}</span></td>
-                    <td className="num">{v.assessment.interval ? `${v.assessment.interval[0]}–${v.assessment.interval[1]}%` : "—"}</td>
-                    <td className="num">{v.assessment.last ? date(v.assessment.last.date) : "—"}</td>
-                    <td>{v.recommendation?.interval ? <Badge tone="teal">Ready</Badge> : <Badge tone="amber">Pending</Badge>}</td>
-                    <td><Link to={"/vehicles/" + v.id} className="btn-minimal">Open →</Link></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {items.length > 10 && (
-            <Link to="/vehicles" className="dash-table-more">View all {items.length} vehicles <ArrowRight size={14} /></Link>
-          )}
-        </section>
       </div>
     );
   }
@@ -836,6 +811,7 @@ function Dashboard() {
     return (
       <div className="dash">
         <DashWelcome role={role} name={session?.dealer_name || "Northline Motors"} />
+        <DeskQueue vehicles={items} service />
         <AiCopilot api={api} role={role} />
         <div className="dash-kpi-row">
           <div className="dash-kpi"><span className="dash-kpi-num">{items.length}</span><span className="dash-kpi-label">EVs in lot</span></div>
@@ -871,31 +847,6 @@ function Dashboard() {
           </div>
         </div>
 
-        {needCapture.length > 0 && (
-          <section className="dash-table-section">
-            <div className="section-title">
-              <h2>Capture queue</h2>
-              <Badge tone="amber">{needCapture.length} pending</Badge>
-            </div>
-            <div className="table-wrap">
-              <table className="tbl">
-                <thead>
-                  <tr><th>Vehicle</th><th>Pack</th><th>Status</th><th>Action</th></tr>
-                </thead>
-                <tbody>
-                  {needCapture.slice(0, 10).map((v) => (
-                    <tr key={v.id}>
-                      <td><strong>{v.year} {v.make} {v.model}</strong><br /><span className="body-small">{v.stock} · {v.miles.toLocaleString()} mi</span></td>
-                      <td><span className="prod-chip">{v.pack}</span></td>
-                      <td>{!v.assessment.interval ? <Badge tone="amber">No evidence</Badge> : <Badge tone="amber">Limited</Badge>}</td>
-                      <td><Link to={v.assessment.count ? "/vehicles/" + v.id : "/service/" + v.id + "/capture"} className="btn-minimal">{v.assessment.count ? "Open →" : "Capture →"}</Link></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
         <section className="dash-table-section">
           <div className="section-title">
             <h2>All vehicles</h2>
@@ -931,6 +882,9 @@ function Dashboard() {
   return (
     <div className="dash">
       <DashWelcome role={role} name={session?.dealer_name || "Northline Motors"} />
+      <section className="desk-work" aria-label="Report handoff">
+        <header><div><h2>Buyer reports</h2><p>{rq.isPending ? "Loading published reports…" : rq.isError ? "Reports could not load." : publishedReports ? `${publishedReports} published report${publishedReports === 1 ? "" : "s"} available for buyers.` : "A manager can publish a report from a vehicle appraisal."}</p></div><Link to="/reports" className="btn outline">Open report register <ArrowRight size={15}/></Link></header>
+      </section>
         <AiCopilot api={api} role={role} />
       <div className="dash-kpi-row">
         <div className="dash-kpi"><span className="dash-kpi-num">{items.length}</span><span className="dash-kpi-label">Vehicles available</span></div>
@@ -1141,7 +1095,7 @@ function App() {
 function Queue({ all = false }: { all?: boolean }) {
   const q = useQuery({
     queryKey: ["vehicles"],
-    queryFn: () => api<{ items: Vehicle[]; total: number }>("/vehicles"),
+    queryFn: fetchInventory,
   });
   const [sp, setSp] = useSearchParams();
   const filter = sp.get("view") || (all ? "all" : "needs");
@@ -1416,7 +1370,7 @@ function Detail() {
         policy_version: v.policy.version,
       });
       setNotice("Appraisal saved with an immutable evidence snapshot.");
-      await q.refetch();
+      await Promise.all([q.refetch(), qc.invalidateQueries({ queryKey: ["vehicles"] })]);
     } catch (e) {
       setError(String(e));
     } finally {
@@ -2514,7 +2468,7 @@ function Reports() {
   });
   const vq = useQuery({
     queryKey: ["vehicles"],
-    queryFn: () => api<{ items: Vehicle[]; total: number }>("/vehicles"),
+    queryFn: fetchInventory,
   });
   const [view, setView] = useState("all");
   const [text, setText] = useState("");
@@ -3403,6 +3357,20 @@ function VoltVaultLogo({ size = 32, tile = false, animated = false }: { size?: n
 function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
   const nav = useNavigate();
   const go = () => nav("/login");
+  const [openingRole, setOpeningRole] = useState("");
+  const [entryError, setEntryError] = useState("");
+  async function openDesk(role: string) {
+    setOpeningRole(role);
+    setEntryError("");
+    try {
+      await api("/session", { role });
+      qc.clear();
+      window.location.assign(role === "sales" ? "/reports" : "/work-queue");
+    } catch (error) {
+      setEntryError(String(error));
+      setOpeningRole("");
+    }
+  }
   const STEPS = [
     { num: "01", icon: Camera, title: "Capture", desc: "Record battery health at every visit" },
     { num: "02", icon: TrendingUp, title: "Timeline", desc: "Build a sourced, auditable history" },
@@ -3460,34 +3428,17 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
               <i aria-hidden="true" /> Built for the Tekion Tek-Qubit hackathon
             </span>
             <h1 className="lp-h1">
-              Know your EV battery.<br />
-              <span className="lp-h1-proof">Trust the proof.</span>
+              From service visit<br />
+              <span className="lp-h1-proof">to trade-in offer.</span>
             </h1>
             <p className="lp-hero-sub">
-              Battery health, remaining life and a fair trade-in price. Every number sourced.
+              Capture a reading, review the appraisal, and open the buyer’s report for the same vehicle.
             </p>
-            <div className="lp-hero-cta">
-              <button className="btn primary lg" onClick={go}>
-                <BatteryCharging size={19} /> Try the live demo
-              </button>
-              <button className="btn outline lg" onClick={() => document.getElementById("ai")?.scrollIntoView({ behavior: "smooth" })}>
-                See the AI
-              </button>
+            <div className="lp-desk-entry" role="group" aria-label="Demo workspaces">
+              <span>Open a demo workspace</span>
+              <div>{ROLES.map((r) => <button key={r.role} disabled={!!openingRole} onClick={() => openDesk(r.role)}>{React.createElement(r.icon, {size: 16})}{openingRole === r.role ? "Opening…" : r.title}<ChevronRight size={14}/></button>)}</div>
+              <ErrorBox error={entryError}/>
             </div>
-            <ul className="lp-hero-proof" aria-label="Proof points">
-              <li>
-                <ShieldCheck size={16} aria-hidden="true" />
-                <span><strong>81%</strong> on 2,742 real EVs</span>
-              </li>
-              <li>
-                <Plug size={16} aria-hidden="true" />
-                <span><strong>Tekion</strong> DMS connected</span>
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span><strong>93</strong> tests passing</span>
-              </li>
-            </ul>
           </div>
           <HeroPack />
         </div>
@@ -3676,7 +3627,7 @@ function Landing({ sessionExpired }: { sessionExpired?: boolean }) {
         </div>
         <div className="lp-roles">
           {ROLES.map((r) => (
-            <button className="lp-role" key={r.role} onClick={go}>
+            <button className="lp-role" key={r.role} disabled={!!openingRole} onClick={() => openDesk(r.role)}>
               <div className="lp-role-icon">{React.createElement(r.icon, { size: 22 })}</div>
               <h3>{r.title}</h3>
               <ul className="lp-role-can">

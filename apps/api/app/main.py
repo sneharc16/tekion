@@ -331,10 +331,21 @@ def vehicles(a=Depends(actor), s=Depends(db), offset: int = 0, limit: int = 50):
     if offset < 0 or not 1 <= limit <= 100:
         fail("pagination", "Invalid page range")
     vs = sorted(all_records(s, "vehicle", a["dealer"]), key=lambda v: v["stock"])
-    return {
-        "items": [staff_summary(detail(s, v, a), a["role"]) for v in vs[offset : offset + limit]],
-        "total": len(vs),
-    }
+    items = [staff_summary(detail(s, v, a), a["role"]) for v in vs[offset : offset + limit]]
+    if a["role"] == "manager":
+        latest = {}
+        for decision in all_records(s, "decision", a["dealer"]):
+            previous = latest.get(decision["vehicle"])
+            if previous is None or decision["at"] > previous["at"]:
+                latest[decision["vehicle"]] = decision
+        for item in items:
+            decision = latest.get(item["id"])
+            if decision:
+                item["last_appraisal"] = {
+                    "at": decision["at"],
+                    "newer_evidence": decision["revision"] != item["revision"],
+                }
+    return {"items": items, "total": len(vs)}
 
 
 def _circularity_one(v, base, events):
